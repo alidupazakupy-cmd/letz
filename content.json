@@ -104,5 +104,21 @@
   }
  ],
  "imgv": 0,
- "pages": []
+ "pages": [
+  {
+   "h": "Destination: Faroe Islands",
+   "slug": "vote",
+   "p": "Zaglosuj na swojego faworyta!",
+   "body": "",
+   "menu": true
+  }
+ ],
+ "tiles": [
+  {
+   "h": "VOTE NOW - DESTINATION: FAROE ISLANDS",
+   "p": "zaglosuj teraz na swojego faworyta!",
+   "url": ""
+  }
+ ],
+ "bars": []
 }
