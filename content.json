@@ -57,33 +57,33 @@
  "sched": [
   {
    "t": "06:00",
-   "h": "Dzień dobry, Luksemburgu",
-   "p": "Magazyn poranny"
+   "h": "[Powtórka] Europe Song Contest 26 - Wyniki Półfinałów",
+   "p": "Wyniki Półfinałów EurSC 26"
   },
   {
    "t": "08:00",
-   "h": "Kuchnia Wielkiego Księstwa",
-   "p": "Program kulinarny"
-  },
-  {
-   "t": "12:00",
-   "h": "Lëtz Aktuell",
-   "p": "Serwis informacyjny"
-  },
-  {
-   "t": "15:00",
-   "h": "Granice bez granic",
-   "p": "Reportaż o osobach dojeżdżających do pracy"
+   "h": "[Retransmisja] Koncerty Izabeli Kisio-Skorupy",
+   "p": "Utalentowana Izka na WIELKIEJ SCENIE!"
   },
   {
    "t": "18:00",
-   "h": "Panorama dnia",
-   "p": "Główne wydanie"
+   "h": "Asia Song Contest - Wyniki Wielkiego Finału",
+   "p": "Wyniki Wielkiego Finału ASC"
   },
   {
-   "t": "20:30",
-   "h": "Wieczór z filmem",
-   "p": "Film fabularny"
+   "t": "21:00",
+   "h": "Europe Song Contest: Second Chance - wyniki pierwszego półfinału",
+   "p": "wyniki pierwszego półfinału EurSC: Second Chance"
+  },
+  {
+   "t": "21:30",
+   "h": "Rzetelnym okiem Izabeli",
+   "p": "Program publicystyczny"
+  },
+  {
+   "t": "0:00",
+   "h": "Rafalala Show",
+   "p": "Nocny talk-show o charakterze erotycznym, w którym prowadząca bez tabu rozmawiała z gośćmi i widzami o seksie oraz tematach obyczajowych."
   }
  ],
  "shows": [
