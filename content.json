@@ -25,7 +25,8 @@
   "f3h": "",
   "f3a": "",
   "f3b": "",
-  "fine": "Lëtz to projekt koncepcyjny, niezwiązany z żadnym istniejącym nadawcą."
+  "fine": "Lëtz to projekt koncepcyjny, niezwiązany z żadnym istniejącym nadawcą.",
+  "stream": "https://youtu.be/X9hC4USKous?si=77XquoqQZsiR0HyA"
  },
  "news": [
   {
@@ -95,5 +96,6 @@
    "p": "Program śniadaniowy."
   }
  ],
- "imgv": 0
+ "imgv": 0,
+ "pages": []
 }
