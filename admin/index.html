@@ -67,6 +67,36 @@ var LISTS=[['news','Wiadomości',[['t','Data i godzina'],['h','Tytuł'],['p','Tr
 ['sched','Ramówka (godziny w formacie 20:30)',[['t','Godzina'],['h','Nazwa programu'],['p','Opis']],{t:'22:00',h:'Nowy program',p:'Opis'}],
 ['shows','Programy',[['h','Nazwa'],['p','Opis',1]],{h:'Nowy program',p:'Opis'}]];
 var IM=[['logo.png','Logo','image/png',640],['hero.jpg','Okno transmisji (wzór z logo)','image/jpeg',1500],['pat.jpg','Tło i pasek (sam wzór)','image/jpeg',1500]];
+var live=[],MARK='<!-- letz-panel -->',RES=['admin','assets','ramowka','wiadomosci','programy','kontakt'];
+function slugify(s){return (s||'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function body(t){return (t||'').replace(/\r/g,'').split(/\n\s*\n/).map(function(b){b=b.trim();if(!b)return '';
+ if(b.indexOf('## ')===0){var l=b.split('\n'),h='<h2>'+esc(l.shift().slice(3))+'</h2>';return h+(l.length?body(l.join('\n')):'')}
+ return '<p>'+esc(b).replace(/\n/g,'<br>').replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g,'<a href="$&">$&</a>')+'</p>'}).join('')}
+function page(p){var T=C.texts,k=function(tag,n){return '<'+tag+' data-k="'+n+'">'+esc(T[n])+'</'+tag+'>'};
+ var cols=[1,2,3].map(function(i){return '<div>'+k('h3','f'+i+'h')+k('p','f'+i+'a')+k('p','f'+i+'b')+'</div>'}).join('');
+ return '<!DOCTYPE html>\n'+MARK+'\n<html lang="pl"><head><meta charset="utf-8"><title>'+esc(p.h)+' – Lëtz</title><meta name="description" content="'+esc(p.p)+'"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap"><link rel="stylesheet" href="/assets/style.css"></head><body><section class="hero sub"><div class="bg"><i class="sh s1"></i><i class="sh s2"></i><img src="/assets/pat.jpg" alt=""></div><div class="pill"><a href="/" aria-label="Lëtz – strona główna"><img src="/assets/logo.png" alt="Lëtz"></a><nav aria-label="Główna"><a href="/ramowka/">Ramówka</a><a href="/wiadomosci/">Wiadomości</a><a href="/programy/">Programy</a><a class="cta" href="/kontakt/">Kontakt</a></nav></div><div class="wrap"><div class="intro sub"><h1>'+esc(p.h)+'</h1><p>'+esc(p.p)+'</p></div></div></section><main class="wrap"><section class="sec page">'+body(p.body)+'</section></main><div class="band"><img src="/assets/pat.jpg" alt=""></div><footer id="kontakt"><div class="wrap"><div class="cols">'+cols+'</div>'+k('p','fine').replace('<p ','<p class="fine" ')+'</div></footer><script src="/assets/main.js"></scr'+'ipt></body></html>\n'}
+function getFile(path){return gh(path+'?ts='+Date.now()).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error(r.status);return r.json()})}
+function syncPages(){var seen={},bad='';C.pages.forEach(function(p){p.slug=slugify(p.slug||p.h);
+  if(!p.slug)bad='Każda strona musi mieć adres.';else if(RES.indexOf(p.slug)>=0||seen[p.slug])bad='Adres „'+p.slug+'” jest już zajęty. Wybierz inny.';seen[p.slug]=1});
+ if(bad)return Promise.reject(new Error(bad));
+ var chain=Promise.resolve();
+ C.pages.forEach(function(p){chain=chain.then(function(){var path=p.slug+'/index.html',b=enc(page(p));return getFile(path).then(function(f){
+   if(f){if(dec(f.content).indexOf(MARK)<0)throw new Error('Pod adresem „'+p.slug+'” jest już inna strona.');if(f.content.replace(/\s/g,'')===b)return}
+   return put(path,b,f&&f.sha,'Strona '+p.slug+' (panel)').then(function(r){if(!r.ok)throw new Error(r.status);if(live.indexOf(p.slug)<0)live.push(p.slug)})})})});
+ live.filter(function(s){return !seen[s]}).forEach(function(s){chain=chain.then(function(){var path=s+'/index.html';return getFile(path).then(function(f){
+   if(!f||dec(f.content).indexOf(MARK)<0)return;return gh(path,{method:'DELETE',body:JSON.stringify({message:'Usunięta strona '+s+' (panel)',sha:f.sha})}).then(function(r){if(!r.ok)throw new Error(r.status)})})})});
+ return chain.then(function(){live=Object.keys(seen)})}
+function pagesCard(){var c=el('section','card'),box=el('div');c.append(el('h2',null,'Własne strony'),el('p',null,'Nowa strona dostaje wygląd pozostałych podstron. W treści pusta linia zaczyna nowy akapit, a „## ” na początku linii robi śródtytuł. Po zapisaniu strona pojawi się po około minucie.'),box);
+ function changed(){dirty=true;msg('Niezapisane zmiany')}
+ function draw(){box.textContent='';C.pages.forEach(function(p,i){var d=el('div','item'),a=el('p');
+  function addr(){a.textContent='Adres: '+location.host.replace('xn--ltz-jma','lëtz')+'/'+(slugify(p.slug||p.h)||'…')+'/'}
+  d.append(fld('Tytuł',p.h,function(v){p.h=v;addr()}),fld('Adres po ukośniku, np. nowastrona',p.slug,function(v){p.slug=v;addr()}),a,fld('Opis pod tytułem',p.p,function(v){p.p=v}),fld('Treść',p.body,function(v){p.body=v},1));addr();
+  var l=el('label'),x=el('input');x.type='checkbox';x.checked=!!p.menu;x.onchange=function(){p.menu=x.checked;changed()};l.append(x,' Pokaż w menu');
+  var r=el('div','row'),dl=el('button','g s','Usuń stronę');dl.onclick=function(){if(confirm('Usunąć tę stronę?')){C.pages.splice(i,1);changed();draw()}};
+  if(live.indexOf(p.slug)>=0){var o=el('a',null,'Otwórz stronę');o.href='/'+p.slug+'/';o.target='_blank';o.style.color='inherit';r.append(o)}
+  r.append(dl);d.append(l,r);box.append(d)})}
+ draw();var add=el('button','p','+ Dodaj stronę');add.onclick=function(){C.pages.push({h:'Nowa strona',slug:'',p:'',body:'',menu:true});changed();draw()};c.append(add);return c}
 function build(){var ed=$('ed');ed.textContent='';
  TF.forEach(function(g){var c=el('section','card');c.append(el('h2',null,g[0]));var gr=el('div');g[1].forEach(function(f){gr.append(fld(f[1],C.texts[f[0]],function(v){C.texts[f[0]]=v},f[2]))});c.append(gr);ed.append(c)});
  LISTS.forEach(function(L){var c=el('section','card'),box=el('div');c.append(el('h2',null,L[1]),box);
@@ -75,16 +105,17 @@ function build(){var ed=$('ed');ed.textContent='';
    [['↑ Wyżej',-1],['↓ Niżej',1]].forEach(function(b){var x=el('button','g s',b[0]);x.onclick=function(){var j=i+b[1];if(j<0||j>=C[L[0]].length)return;var a=C[L[0]];var t=a[i];a[i]=a[j];a[j]=t;dirty=true;msg('Niezapisane zmiany');draw()};r.append(x)});
    var dl=el('button','g s','Usuń');dl.onclick=function(){if(confirm('Usunąć tę pozycję?')){C[L[0]].splice(i,1);dirty=true;msg('Niezapisane zmiany');draw()}};r.append(dl);d.append(r);box.append(d)})}
   draw();var add=el('button','p','+ Dodaj');add.onclick=function(){C[L[0]].push(JSON.parse(JSON.stringify(L[3])));dirty=true;msg('Niezapisane zmiany');draw()};c.append(add);ed.append(c)});
+ ed.append(pagesCard());
  var c=el('section','card');c.append(el('h2',null,'Obrazy'),el('p',null,'Wybierz nowy plik, aby podmienić obraz. Zapisuje się od razu i widać go na stronie po około minucie.'));
  var g=el('div','imgs');IM.forEach(function(m){var d=el('div'),im=el('img');im.src='/assets/'+m[0]+'?'+Date.now();im.alt='';var l=el('label',null,m[1]),f=el('input');f.type='file';f.accept='image/*';
   f.onchange=function(){upload(m,f.files[0],im);f.value=''};d.append(im,l,f);g.append(d)});c.append(g);ed.append(c)}
-function load(){return gh('content.json?ts='+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){sha=j.sha;C=JSON.parse(dec(j.content));C.texts=C.texts||{};['news','sched','shows'].forEach(function(k){C[k]=C[k]||[]})})}
+function load(){return gh('content.json?ts='+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){sha=j.sha;C=JSON.parse(dec(j.content));C.texts=C.texts||{};['news','sched','shows'].forEach(function(k){C[k]=C[k]||[]});C.pages=C.pages||[];live=C.pages.map(function(p){return p.slug})})}
 function put(path,b64,s,note){var body={message:note,content:b64};if(s)body.sha=s;return gh(path,{method:'PUT',body:JSON.stringify(body)})}
 function save(){var b=$('save');b.disabled=true;msg('Zapisuję…');
  function go(retry){return put('content.json',enc(JSON.stringify(C,null,1)),sha,'Aktualizacja treści (panel)').then(function(r){
   if((r.status===409||r.status===422)&&retry){return gh('content.json?ts='+Date.now()).then(function(x){return x.json()}).then(function(j){sha=j.sha;return go(false)})}
   if(!r.ok)throw new Error(r.status);return r.json().then(function(j){sha=j.content.sha;dirty=false;msg('Zapisano. Zmiany będą widoczne na stronie za ok. minutę.','ok')})})}
- go(true).catch(function(e){msg('Nie udało się zapisać (błąd '+e.message+'). Sprawdź token i uprawnienia.','err')}).then(function(){b.disabled=false})}
+ return syncPages().then(function(){return go(true)}).catch(function(e){msg(/^\d+$/.test(e.message)?'Nie udało się zapisać (błąd '+e.message+'). Sprawdź token i uprawnienia.':e.message,'err')}).then(function(){b.disabled=false})}
 function upload(m,f,im){if(!f)return;msg('Wysyłam obraz…');
  createImageBitmap(f).then(function(bm){var r=Math.min(1,m[3]/bm.width),c=document.createElement('canvas');c.width=Math.round(bm.width*r);c.height=Math.round(bm.height*r);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL(m[2],.85).split(',')[1]})
  .then(function(b64){return gh('assets/'+m[0]+'?ts='+Date.now()).then(function(r){return r.ok?r.json():{}}).then(function(j){return put('assets/'+m[0],b64,j.sha,'Nowy obraz: '+m[0]+' (panel)')})})
