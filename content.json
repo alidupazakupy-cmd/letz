@@ -108,7 +108,7 @@
   {
    "h": "Destination: Faroe Islands",
    "slug": "vote",
-   "p": "Zaglosuj na swojego faworyta!",
+   "p": "Zagłosuj na swojego faworyta!",
    "body": "",
    "menu": true
   }
@@ -116,9 +116,11 @@
  "tiles": [
   {
    "h": "VOTE NOW - DESTINATION: FAROE ISLANDS",
-   "p": "zaglosuj teraz na swojego faworyta!",
+   "p": "zagłosuj teraz na swojego faworyta!",
    "url": "/vote/"
   }
  ],
- "bars": []
+ "bars": [],
+ "voteApi": "",
+ "votes": []
 }

@@ -65,9 +65,11 @@ var TF=[['Strona główna',[['stream','Adres transmisji lub filmu (YouTube albo 
 ['Kontakt i stopka',[['f1h','Kolumna 1: tytuł'],['f1a','Kolumna 1: tekst'],['f1b','Kolumna 1: e-mail'],['f2h','Kolumna 2: tytuł'],['f2a','Kolumna 2: tekst'],['f2b','Kolumna 2: e-mail'],['f3h','Kolumna 3: tytuł'],['f3a','Kolumna 3: tekst 1'],['f3b','Kolumna 3: tekst 2'],['fine','Dopisek na dole',1]]]];
 var LISTS=[['bars','Pasek informacyjny na górze',[['tag','Etykieta, np. PILNE'],['text','Treść paska'],['url','Odnośnik po kliknięciu (może być pusty)'],['page','Gdzie pokazać']],{tag:'PILNE',text:'Treść informacji',url:'',page:''}],['tiles','Klocki na stronie głównej',[['h','Tytuł'],['p','Opis',1],['url','Dokąd prowadzi, np. /nowastrona/']],{h:'Nowy klocek',p:'',url:''}],['news','Wiadomości',[['t','Data i godzina'],['h','Tytuł'],['p','Treść',1]],{t:'Dziś',h:'Nowy tytuł',p:'Treść wiadomości'}],
 ['sched','Ramówka (godziny w formacie 20:30)',[['t','Godzina'],['h','Nazwa programu'],['p','Opis'],['v','Film z YouTube o tej godzinie (wklej link)']],{t:'22:00',h:'Nowy program',p:'Opis',v:''}],
-['shows','Programy',[['h','Nazwa'],['p','Opis',1]],{h:'Nowy program',p:'Opis'}]];
+['shows','Programy',[['h','Nazwa'],['p','Opis',1]],{h:'Nowy program',p:'Opis'}],
+['votes','Głosowanie – Destination: Faroe Islands (osoby do wyboru)',[['n','Imię'],['s','Podtytuł'],['img','Zdjęcie']],{n:'Imię',s:'Podtytuł',img:''}]];
 var IM=[['logo.png','Logo','image/png',640],['hero.jpg','Okno transmisji (wzór z logo)','image/jpeg',1500],['pat.jpg','Tło i pasek (sam wzór)','image/jpeg',1500]];
 var live=[],MARK='<!-- letz-panel -->',RES=['admin','assets','ramowka','wiadomosci','programy','kontakt'];
+function vid(){return 'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function slugify(s){return (s||'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function body(t){return (t||'').replace(/\r/g,'').split(/\n\s*\n/).map(function(b){b=b.trim();if(!b)return '';
@@ -87,6 +89,32 @@ function syncPages(){var seen={},bad='';C.pages.forEach(function(p){p.slug=slugi
  live.filter(function(s){return !seen[s]}).forEach(function(s){chain=chain.then(function(){var path=s+'/index.html';return getFile(path).then(function(f){
    if(!f||dec(f.content).indexOf(MARK)<0)return;return gh(path,{method:'DELETE',body:JSON.stringify({message:'Usunięta strona '+s+' (panel)',sha:f.sha})}).then(function(r){if(!r.ok)throw new Error(r.status)})})})});
  return chain.then(function(){live=Object.keys(seen)})}
+function photo(it){var w=el('div'),l=el('label',null,'Zdjęcie (opcjonalne)'),im=el('img'),f=el('input'),rm=el('button','g s','Usuń zdjęcie');
+ im.alt='';im.style.cssText='width:120px;height:120px;object-fit:cover;border-radius:12px;margin:6px 0';rm.style.marginTop='6px';
+ function sync(src){var on=!!it.img;im.style.display=on?'block':'none';rm.style.display=on?'inline-block':'none';if(on)im.src=src||it.img}
+ f.type='file';f.accept='image/*';
+ f.onchange=function(){var file=f.files[0];f.value='';if(!file)return;msg('Wysyłam zdjęcie…');var prev='';
+  createImageBitmap(file).then(function(bm){var r=Math.min(1,700/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*r);c.height=Math.round(bm.height*r);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);prev=c.toDataURL('image/jpeg',.85);return prev.split(',')[1]})
+  .then(function(b64){var path='assets/vote/'+it.id+'.jpg';return gh(path+'?ts='+Date.now()).then(function(r){return r.ok?r.json():{}}).then(function(j){return put(path,b64,j.sha,'Zdjęcie do głosowania (panel)')}).then(function(r){if(!r.ok)throw new Error(r.status);it.img='/'+path+'?v='+Date.now();sync(prev);dirty=true;msg('Zdjęcie wysłane. Kliknij „Zapisz zmiany”.')})})
+  .catch(function(e){msg('Nie udało się wysłać zdjęcia ('+e.message+')','err')})};
+ rm.onclick=function(){it.img='';sync();dirty=true;msg('Niezapisane zmiany')};
+ sync();w.append(l,im,f,rm);return w}
+function voteKey(){try{return localStorage.getItem('letz_votekey')||''}catch(e){return ''}}
+function voteCard(){var c=el('section','card'),out=el('div'),k=el('input'),kl=el('label',null,'Klucz administratora (ten ustawiony przy instalacji serwera; zostaje tylko w tej przeglądarce)');
+ c.append(el('h2',null,'Głosowanie: wyniki i ustawienia'),el('p',null,'Wyniki widzisz tylko tutaj. Odwiedzający widzą jedynie listę osób i przycisk głosowania. Osoby do wyboru dodajesz w sekcji powyżej.'));
+ c.append(fld('Adres serwera głosowania, np. https://letz-vote.twojanazwa.workers.dev',C.voteApi,function(v){C.voteApi=v.trim()}));
+ k.type='password';k.autocomplete='off';k.value=voteKey();k.oninput=function(){try{localStorage.setItem('letz_votekey',k.value)}catch(e){}};c.append(kl,k);
+ var r=el('div','row'),sh=el('button','p','Pokaż wyniki'),rs=el('button','g s','Wyzeruj głosy');r.append(sh,rs);c.append(r,out);
+ function call(path){var api=(C.voteApi||'').trim().replace(/\/$/,'');if(!api){out.textContent='Najpierw wpisz adres serwera głosowania.';return Promise.reject()}
+  return fetch(api+path,{method:'POST',headers:{'X-Admin-Key':k.value}}).then(function(x){if(x.status===401)throw new Error('Zły klucz administratora.');if(!x.ok)throw new Error('Błąd serwera ('+x.status+').');return x.json()})}
+ function show(){out.textContent='Pobieram…';call('/results').then(function(j){var m={},tot=0,rows=[];(j.counts||[]).forEach(function(x){m[x.id]=x.n;tot+=x.n});
+  C.votes.forEach(function(v){rows.push({n:v.n,s:v.s,c:m[v.id]||0});delete m[v.id]});Object.keys(m).forEach(function(id){rows.push({n:'(usunięta opcja)',s:'',c:m[id]})});
+  rows.sort(function(a,b){return b.c-a.c});out.textContent='';out.append(el('p',null,'Oddanych głosów: '+tot));
+  rows.forEach(function(x){var d=el('div','item'),b=el('div');b.style.cssText='height:10px;border-radius:6px;background:var(--pink);margin-top:8px;width:'+(tot?Math.round(x.c/tot*100):0)+'%';
+   d.append(el('strong',null,x.n+(x.s?' – '+x.s:'')),el('div',null,x.c+' ('+(tot?Math.round(x.c/tot*100):0)+'%)'),b);out.append(d)})}).catch(function(e){if(e)out.textContent=e.message||'Nie udało się pobrać wyników.'})}
+ sh.onclick=show;
+ rs.onclick=function(){if(!confirm('Na pewno wyzerować WSZYSTKIE głosy? Tego nie da się cofnąć, a wszyscy będą mogli głosować od nowa.'))return;call('/reset').then(show).catch(function(e){if(e)out.textContent=e.message})};
+ return c}
 function pagesCard(){var c=el('section','card'),box=el('div');c.append(el('h2',null,'Własne strony'),el('p',null,'Nowa strona dostaje wygląd pozostałych podstron. W treści pusta linia zaczyna nowy akapit, a „## ” na początku linii robi śródtytuł. Po zapisaniu strona pojawi się po około minucie.'),box);
  function changed(){dirty=true;msg('Niezapisane zmiany')}
  function draw(){box.textContent='';C.pages.forEach(function(p,i){var d=el('div','item'),a=el('p');
@@ -103,16 +131,16 @@ function where(it,label){var w=el('div'),s=el('select');s.style.cssText='width:1
 function build(){var ed=$('ed');ed.textContent='';
  TF.forEach(function(g){var c=el('section','card');c.append(el('h2',null,g[0]));var gr=el('div');g[1].forEach(function(f){gr.append(fld(f[1],C.texts[f[0]],function(v){C.texts[f[0]]=v},f[2]))});c.append(gr);ed.append(c)});
  LISTS.forEach(function(L){var c=el('section','card'),box=el('div');c.append(el('h2',null,L[1]),box);
-  function draw(){box.textContent='';C[L[0]].forEach(function(it,i){var d=el('div','item');L[2].forEach(function(f){if(f[0]==='page'){d.append(where(it,f[1]));return}d.append(fld(f[1],it[f[0]],function(v){it[f[0]]=v},f[2]))});
+  function draw(){box.textContent='';C[L[0]].forEach(function(it,i){var d=el('div','item');L[2].forEach(function(f){if(f[0]==='page'){d.append(where(it,f[1]));return}if(f[0]==='img'){d.append(photo(it));return}d.append(fld(f[1],it[f[0]],function(v){it[f[0]]=v},f[2]))});
    var r=el('div','row');
    [['↑ Wyżej',-1],['↓ Niżej',1]].forEach(function(b){var x=el('button','g s',b[0]);x.onclick=function(){var j=i+b[1];if(j<0||j>=C[L[0]].length)return;var a=C[L[0]];var t=a[i];a[i]=a[j];a[j]=t;dirty=true;msg('Niezapisane zmiany');draw()};r.append(x)});
    var dl=el('button','g s','Usuń');dl.onclick=function(){if(confirm('Usunąć tę pozycję?')){C[L[0]].splice(i,1);dirty=true;msg('Niezapisane zmiany');draw()}};r.append(dl);d.append(r);box.append(d)})}
-  draw();var add=el('button','p','+ Dodaj');add.onclick=function(){C[L[0]].push(JSON.parse(JSON.stringify(L[3])));dirty=true;msg('Niezapisane zmiany');draw()};c.append(add);ed.append(c)});
- ed.append(pagesCard());
+  draw();var add=el('button','p','+ Dodaj');add.onclick=function(){var nw=JSON.parse(JSON.stringify(L[3]));if(L[0]==='votes')nw.id=vid();C[L[0]].push(nw);dirty=true;msg('Niezapisane zmiany');draw()};c.append(add);ed.append(c)});
+ ed.append(voteCard());ed.append(pagesCard());
  var c=el('section','card');c.append(el('h2',null,'Obrazy'),el('p',null,'Wybierz nowy plik, aby podmienić obraz. Zapisuje się od razu i widać go na stronie po około minucie.'));
  var g=el('div','imgs');IM.forEach(function(m){var d=el('div'),im=el('img');im.src='/assets/'+m[0]+'?'+Date.now();im.alt='';var l=el('label',null,m[1]),f=el('input');f.type='file';f.accept='image/*';
   f.onchange=function(){upload(m,f.files[0],im);f.value=''};d.append(im,l,f);g.append(d)});c.append(g);ed.append(c)}
-function load(){return gh('content.json?ts='+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){sha=j.sha;C=JSON.parse(dec(j.content));C.texts=C.texts||{};['news','sched','shows','tiles','bars'].forEach(function(k){C[k]=C[k]||[]});C.pages=C.pages||[];live=C.pages.map(function(p){return p.slug})})}
+function load(){return gh('content.json?ts='+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){sha=j.sha;C=JSON.parse(dec(j.content));C.texts=C.texts||{};['news','sched','shows','tiles','bars','votes'].forEach(function(k){C[k]=C[k]||[]});C.voteApi=C.voteApi||'';C.votes.forEach(function(v){if(!v.id)v.id=vid()});C.pages=C.pages||[];live=C.pages.map(function(p){return p.slug})})}
 function put(path,b64,s,note){var body={message:note,content:b64};if(s)body.sha=s;return gh(path,{method:'PUT',body:JSON.stringify(body)})}
 function save(){var b=$('save');b.disabled=true;msg('Zapisuję…');
  function go(retry){return put('content.json',enc(JSON.stringify(C,null,1)),sha,'Aktualizacja treści (panel)').then(function(r){

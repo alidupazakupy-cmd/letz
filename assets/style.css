@@ -137,3 +137,13 @@ body{padding-bottom:0}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}.tile{display:block;border-radius:26px;padding:30px;min-height:180px;color:#111;text-decoration:none;overflow-wrap:anywhere;transition:transform .2s}.tile:hover{transform:translateY(-5px)}.tile h3{font-size:28px;margin-bottom:10px}.tile p{margin:0}.tile.t0{background:var(--pink)}.tile.t1{background:var(--blue)}.tile.t2{background:#fff;border:1px solid var(--line)}
 .ticker{display:flex;background:#111;color:#fff;font-size:17px;line-height:1.4}.ticker b{background:var(--pink);color:#111;padding:10px 16px;flex:none}.ticker .run{flex:1;min-width:0;overflow:hidden}.ticker .move{display:inline-flex;gap:60px;white-space:nowrap;padding:10px 0 10px 100%;animation:tick linear infinite}.ticker a{color:inherit}.ticker:hover .move,.ticker:focus-within .move{animation-play-state:paused}@keyframes tick{to{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){.ticker .move{animation:none;display:flex;flex-wrap:wrap;white-space:normal;gap:6px 30px;padding:10px 14px}}
+
+.vote{margin-top:34px}.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:14px;margin-bottom:22px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:2px solid var(--ink);border-radius:20px;padding:18px 22px;cursor:pointer;transition:transform .2s,background .2s}
+.opt img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;margin-bottom:14px;background:var(--line)}
+.opt strong{display:block;font-size:clamp(22px,3vw,30px);line-height:1.1;letter-spacing:-.01em}.opt small{display:block;color:var(--muted);font-size:16px;margin-top:5px}
+.opt:hover{background:color-mix(in srgb,var(--pink) 16%,var(--surface));transform:translateY(-4px)}
+.opt[aria-checked=true]{background:var(--pink);color:#111}.opt[aria-checked=true] small{color:#111;opacity:.8}
+.vote .btn{border:0;font:inherit;font-weight:600;cursor:pointer}.vote .btn:disabled{opacity:.4;cursor:default;transform:none;background:#111}
+.vmsg{margin:16px 0 0;font-weight:600}
+@media (prefers-reduced-motion:reduce){.opt{transition:none}.opt:hover{transform:none}}
