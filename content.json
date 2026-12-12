@@ -26,7 +26,7 @@
   "f3a": "",
   "f3b": "",
   "fine": "Lëtz to projekt koncepcyjny, niezwiązany z żadnym istniejącym nadawcą.",
-  "stream": "https://youtu.be/X9hC4USKous?si=77XquoqQZsiR0HyA"
+  "stream": ""
  },
  "news": [
   {
@@ -49,37 +49,44 @@
   {
    "t": "8:00",
    "h": "Lëtz Talk!",
-   "p": "Program śniadaniowy."
+   "p": "Program śniadaniowy.",
+   "v": "https://youtu.be/wY2nGoJS27c?si=hToRg7ic7vFdPyuh"
   },
   {
    "t": "12:00",
    "h": "[Powtórka] Europe Song Contest 26 - Wyniki Półfinałów",
-   "p": "Wyniki Półfinałów EurSC 26"
+   "p": "Wyniki Półfinałów EurSC 26",
+   "v": "https://youtu.be/Iey_qpn8PIA?si=tnhhVUjhScbV_ynL"
   },
   {
    "t": "12:30",
    "h": "[Retransmisja] Koncerty Izabeli Kisio-Skorupy",
-   "p": "Utalentowana Izka na WIELKIEJ SCENIE!"
+   "p": "Utalentowana Izka na WIELKIEJ SCENIE!",
+   "v": "https://youtu.be/YZupj6jVN78?si=togpLUy2e-6oavHL"
   },
   {
    "t": "18:00",
    "h": "Asia Song Contest - Wyniki Wielkiego Finału",
-   "p": "Wyniki Wielkiego Finału ASC"
+   "p": "Wyniki Wielkiego Finału ASC",
+   "v": "https://youtu.be/h3KnK2ILGCA?si=2t_TFni_jdAd96LR"
   },
   {
    "t": "21:00",
    "h": "Europe Song Contest: Second Chance - wyniki pierwszego półfinału",
-   "p": "wyniki pierwszego półfinału EurSC: Second Chance"
+   "p": "wyniki pierwszego półfinału EurSC: Second Chance",
+   "v": "https://youtu.be/QyNmf5f5DyM?si=FTK2uJt0RuZndMPY"
   },
   {
    "t": "21:30",
    "h": "Rzetelnym okiem Izabeli",
-   "p": "Program publicystyczny"
+   "p": "Program publicystyczny",
+   "v": "https://youtu.be/DZ29uOLwENI?si=105bilyOCnsGbMhV"
   },
   {
    "t": "0:00",
    "h": "Rafalala Show",
-   "p": "Nocny talk-show o charakterze erotycznym, w którym prowadząca bez tabu rozmawiała z gośćmi i widzami o seksie oraz tematach obyczajowych."
+   "p": "Nocny talk-show o charakterze erotycznym, w którym prowadząca bez tabu rozmawiała z gośćmi i widzami o seksie oraz tematach obyczajowych.",
+   "v": "https://youtu.be/9NwQK6Voxyo?si=v_HCmCuHE-VybSqY"
   }
  ],
  "shows": [
