@@ -106,7 +106,7 @@
  "imgv": 0,
  "pages": [
   {
-   "h": "Destination: Faroe Islands",
+   "h": "Destination: 27",
    "slug": "vote",
    "p": "Zagłosuj na swojego faworyta!",
    "body": "",
@@ -115,7 +115,7 @@
  ],
  "tiles": [
   {
-   "h": "VOTE NOW - DESTINATION: FAROE ISLANDS",
+   "h": "VOTE NOW - DESTINATION: 27",
    "p": "zagłosuj teraz na swojego faworyta!",
    "url": "/vote/"
   }
