@@ -122,5 +122,18 @@
  ],
  "bars": [],
  "voteApi": "https://letz-vote.alidupa-zakupy.workers.dev",
- "votes": []
+ "votes": [
+  {
+   "n": "Seweryn Labudda",
+   "s": "Debil",
+   "img": "/assets/vote/omxl1ersdaivor.jpg?v=1797117688467",
+   "id": "omxl1ersdaivor"
+  },
+  {
+   "n": "Michal Lonc",
+   "s": "Ok",
+   "img": "/assets/vote/omxl1ezj447scz.jpg?v=1797117703683",
+   "id": "omxl1ezj447scz"
+  }
+ ]
 }
