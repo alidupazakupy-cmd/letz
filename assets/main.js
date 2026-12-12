@@ -55,10 +55,10 @@ function vote(C){if(location.pathname.replace(/index\.html$/,'').replace(/\/?$/,
  try{localStorage.removeItem('letz_voted')}catch(e){}
  fetch(api+'/status').then(function(r){return r.json()}).then(function(j){if(j&&j.voted){mark();done('Twój głos został już oddany. Dziękujemy!')}}).catch(function(){});
  btn.onclick=function(){if(!sel)return;btn.disabled=true;msg.textContent='Wysyłam…';
-  fetch(api+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:sel})}).then(function(r){return r.status}).then(function(st){
-   if(st===200){mark();return done('Dziękujemy! Twój głos został oddany.')}
-   if(st===409){mark();return done('Z tego połączenia internetowego oddano już głos.')}
-   throw 0}).catch(function(){msg.textContent='Nie udało się oddać głosu. Spróbuj ponownie.';btn.disabled=false})}}
+  fetch(api+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:sel})}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {st:r.status,j:j||{}}})}).then(function(x){
+   if(x.st===200&&x.j.ok===true)return done('Dziękujemy! Twój głos został oddany.');
+   if(x.st===409)return done('Z tego połączenia internetowego oddano już głos.');
+   throw new Error('błąd '+x.st+(x.j.error?': '+x.j.error:''))}).catch(function(e){var m=(e&&e.message)||'';msg.textContent='Nie udało się oddać głosu ('+(m.indexOf('błąd')===0?m:'brak połączenia z serwerem')+'). Spróbuj ponownie.';btn.disabled=false})}}
 function icon(){if(document.querySelector('link[rel~="icon"]'))return;var l=document.createElement('link');l.rel='icon';l.href='/icon.png';document.head.append(l)}
 function init(C){tick();setInterval(tick,30000);
  var p=document.getElementById('play');if(p)p.onclick=function(){var cur=source(C);start(cur);if(cur)setInterval(function(){var n=source(C);if(n&&n!==cur){cur=n;start(n)}},15000)};
