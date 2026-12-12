@@ -50,15 +50,15 @@ function vote(C){if(location.pathname.replace(/index\.html$/,'').replace(/\/?$/,
  opts.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');if(/^\/assets\/vote\//.test(o.img||'')){var im=document.createElement('img');im.src=o.img;im.alt='';im.loading='lazy';b.append(im)}b.append(mk('strong',o.n));if((o.s||'').trim())b.append(mk('small',o.s));
   b.onclick=function(){sel=o.id;[].forEach.call(list.children,function(x){x.setAttribute('aria-checked',x===b?'true':'false')});btn.disabled=false};list.append(b)});
  function done(t){list.remove();btn.remove();msg.textContent=t}
- function mark(){try{localStorage.setItem('letz_voted','1')}catch(e){}}
+ function mark(){}
  box.append(list,btn,msg);
- try{if(localStorage.getItem('letz_voted'))done('Twój głos został już oddany. Dziękujemy!')}catch(e){}
+ try{localStorage.removeItem('letz_voted')}catch(e){}
  fetch(api+'/status').then(function(r){return r.json()}).then(function(j){if(j&&j.voted){mark();done('Twój głos został już oddany. Dziękujemy!')}}).catch(function(){});
  btn.onclick=function(){if(!sel)return;btn.disabled=true;msg.textContent='Wysyłam…';
-  fetch(api+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:sel})}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {s:r.status,e:j&&j.error||''}})}).then(function(x){
-   if(x.s===200){mark();return done('Dziękujemy! Twój głos został oddany.')}
-   if(x.s===409){mark();return done('Z tego połączenia internetowego oddano już głos.')}
-   throw x}).catch(function(x){msg.textContent='Nie udało się oddać głosu ('+(x&&x.s?'błąd '+x.s+(x.e?': '+x.e:''):'brak połączenia z serwerem głosowania')+'). Spróbuj ponownie.';btn.disabled=false})}}
+  fetch(api+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:sel})}).then(function(r){return r.status}).then(function(st){
+   if(st===200){mark();return done('Dziękujemy! Twój głos został oddany.')}
+   if(st===409){mark();return done('Z tego połączenia internetowego oddano już głos.')}
+   throw 0}).catch(function(){msg.textContent='Nie udało się oddać głosu. Spróbuj ponownie.';btn.disabled=false})}}
 function icon(){if(document.querySelector('link[rel~="icon"]'))return;var l=document.createElement('link');l.rel='icon';l.href='/icon.png';document.head.append(l)}
 function init(C){tick();setInterval(tick,30000);
  var p=document.getElementById('play');if(p)p.onclick=function(){var cur=source(C);start(cur);if(cur)setInterval(function(){var n=source(C);if(n&&n!==cur){cur=n;start(n)}},15000)};
