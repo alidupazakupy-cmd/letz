@@ -63,7 +63,7 @@ function fld(label,val,set,multi){var w=el('div'),l=el('label',null,label),i=el(
 var TF=[['Strona główna',[['stream','Adres transmisji lub filmu (YouTube albo .m3u8)'],['heroTitle','Nagłówek'],['heroText','Opis pod nagłówkiem',1],['b1','Przycisk 1'],['b2','Przycisk 2'],['nowLabel','Podpis nad tytułem programu'],['schedTitle','Tytuł ramówki'],['newsTitle','Tytuł sekcji wiadomości'],['showsTitle','Tytuł sekcji programów']]],
 ['Nagłówki podstron',[['ramT','Ramówka: tytuł'],['ramP','Ramówka: opis'],['wiaT','Wiadomości: tytuł'],['wiaP','Wiadomości: opis'],['proT','Programy: tytuł'],['proP','Programy: opis'],['konT','Kontakt: tytuł'],['konP','Kontakt: opis']]],
 ['Kontakt i stopka',[['f1h','Kolumna 1: tytuł'],['f1a','Kolumna 1: tekst'],['f1b','Kolumna 1: e-mail'],['f2h','Kolumna 2: tytuł'],['f2a','Kolumna 2: tekst'],['f2b','Kolumna 2: e-mail'],['f3h','Kolumna 3: tytuł'],['f3a','Kolumna 3: tekst 1'],['f3b','Kolumna 3: tekst 2'],['fine','Dopisek na dole',1]]]];
-var LISTS=[['news','Wiadomości',[['t','Data i godzina'],['h','Tytuł'],['p','Treść',1]],{t:'Dziś',h:'Nowy tytuł',p:'Treść wiadomości'}],
+var LISTS=[['bars','Pasek informacyjny na górze',[['tag','Etykieta, np. PILNE'],['text','Treść paska'],['url','Odnośnik po kliknięciu (może być pusty)'],['page','Gdzie pokazać']],{tag:'PILNE',text:'Treść informacji',url:'',page:''}],['tiles','Klocki na stronie głównej',[['h','Tytuł'],['p','Opis',1],['url','Dokąd prowadzi, np. /nowastrona/']],{h:'Nowy klocek',p:'',url:''}],['news','Wiadomości',[['t','Data i godzina'],['h','Tytuł'],['p','Treść',1]],{t:'Dziś',h:'Nowy tytuł',p:'Treść wiadomości'}],
 ['sched','Ramówka (godziny w formacie 20:30)',[['t','Godzina'],['h','Nazwa programu'],['p','Opis'],['v','Film z YouTube o tej godzinie (wklej link)']],{t:'22:00',h:'Nowy program',p:'Opis',v:''}],
 ['shows','Programy',[['h','Nazwa'],['p','Opis',1]],{h:'Nowy program',p:'Opis'}]];
 var IM=[['logo.png','Logo','image/png',640],['hero.jpg','Okno transmisji (wzór z logo)','image/jpeg',1500],['pat.jpg','Tło i pasek (sam wzór)','image/jpeg',1500]];
@@ -97,10 +97,13 @@ function pagesCard(){var c=el('section','card'),box=el('div');c.append(el('h2',n
   if(live.indexOf(p.slug)>=0){var o=el('a',null,'Otwórz stronę');o.href='/'+p.slug+'/';o.target='_blank';o.style.color='inherit';r.append(o)}
   r.append(dl);d.append(l,r);box.append(d)})}
  draw();var add=el('button','p','+ Dodaj stronę');add.onclick=function(){C.pages.push({h:'Nowa strona',slug:'',p:'',body:'',menu:true});changed();draw()};c.append(add);return c}
+function where(it,label){var w=el('div'),s=el('select');s.style.cssText='width:100%;font:inherit;padding:10px;border-radius:10px';
+ [['','Wszystkie strony'],['/','Tylko strona główna'],['/ramowka/','Tylko Ramówka'],['/wiadomosci/','Tylko Wiadomości'],['/programy/','Tylko Programy'],['/kontakt/','Tylko Kontakt']].concat((C.pages||[]).filter(function(p){return slugify(p.slug||p.h)}).map(function(p){return ['/'+slugify(p.slug||p.h)+'/','Tylko: '+p.h]})).forEach(function(o){var x=el('option',null,o[1]);x.value=o[0];s.append(x)});
+ s.value=it.page||'';s.onchange=function(){it.page=s.value;dirty=true;msg('Niezapisane zmiany')};w.append(el('label',null,label),s);return w}
 function build(){var ed=$('ed');ed.textContent='';
  TF.forEach(function(g){var c=el('section','card');c.append(el('h2',null,g[0]));var gr=el('div');g[1].forEach(function(f){gr.append(fld(f[1],C.texts[f[0]],function(v){C.texts[f[0]]=v},f[2]))});c.append(gr);ed.append(c)});
  LISTS.forEach(function(L){var c=el('section','card'),box=el('div');c.append(el('h2',null,L[1]),box);
-  function draw(){box.textContent='';C[L[0]].forEach(function(it,i){var d=el('div','item');L[2].forEach(function(f){d.append(fld(f[1],it[f[0]],function(v){it[f[0]]=v},f[2]))});
+  function draw(){box.textContent='';C[L[0]].forEach(function(it,i){var d=el('div','item');L[2].forEach(function(f){if(f[0]==='page'){d.append(where(it,f[1]));return}d.append(fld(f[1],it[f[0]],function(v){it[f[0]]=v},f[2]))});
    var r=el('div','row');
    [['↑ Wyżej',-1],['↓ Niżej',1]].forEach(function(b){var x=el('button','g s',b[0]);x.onclick=function(){var j=i+b[1];if(j<0||j>=C[L[0]].length)return;var a=C[L[0]];var t=a[i];a[i]=a[j];a[j]=t;dirty=true;msg('Niezapisane zmiany');draw()};r.append(x)});
    var dl=el('button','g s','Usuń');dl.onclick=function(){if(confirm('Usunąć tę pozycję?')){C[L[0]].splice(i,1);dirty=true;msg('Niezapisane zmiany');draw()}};r.append(dl);d.append(r);box.append(d)})}
@@ -109,7 +112,7 @@ function build(){var ed=$('ed');ed.textContent='';
  var c=el('section','card');c.append(el('h2',null,'Obrazy'),el('p',null,'Wybierz nowy plik, aby podmienić obraz. Zapisuje się od razu i widać go na stronie po około minucie.'));
  var g=el('div','imgs');IM.forEach(function(m){var d=el('div'),im=el('img');im.src='/assets/'+m[0]+'?'+Date.now();im.alt='';var l=el('label',null,m[1]),f=el('input');f.type='file';f.accept='image/*';
   f.onchange=function(){upload(m,f.files[0],im);f.value=''};d.append(im,l,f);g.append(d)});c.append(g);ed.append(c)}
-function load(){return gh('content.json?ts='+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){sha=j.sha;C=JSON.parse(dec(j.content));C.texts=C.texts||{};['news','sched','shows'].forEach(function(k){C[k]=C[k]||[]});C.pages=C.pages||[];live=C.pages.map(function(p){return p.slug})})}
+function load(){return gh('content.json?ts='+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){sha=j.sha;C=JSON.parse(dec(j.content));C.texts=C.texts||{};['news','sched','shows','tiles','bars'].forEach(function(k){C[k]=C[k]||[]});C.pages=C.pages||[];live=C.pages.map(function(p){return p.slug})})}
 function put(path,b64,s,note){var body={message:note,content:b64};if(s)body.sha=s;return gh(path,{method:'PUT',body:JSON.stringify(body)})}
 function save(){var b=$('save');b.disabled=true;msg('Zapisuję…');
  function go(retry){return put('content.json',enc(JSON.stringify(C,null,1)),sha,'Aktualizacja treści (panel)').then(function(r){
