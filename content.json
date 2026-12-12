@@ -17,15 +17,15 @@
   "konT": "Kontakt",
   "konP": "Napisz do redakcji albo zapytaj o program.",
   "f1h": "Redakcja",
-  "f1a": "Lëtz po polsku, Luksemburg-Kirchberg",
-  "f1b": "redakcja@letz.example",
+  "f1a": "Lëtz, Luksemburg-Kirchberg",
+  "f1b": "alidupa@buziaczek.pl",
   "f2h": "Dla widzów",
   "f2a": "Podpowiedzi, pytania do programów, napisy",
-  "f2b": "widzowie@letz.example",
-  "f3h": "Gdzie oglądać",
-  "f3a": "Transmisja w internecie i aplikacja mobilna",
-  "f3b": "Dostępne także w kablówkach partnerskich",
-  "fine": "Polska wersja Lëtz to projekt koncepcyjny, niezwiązany z żadnym istniejącym nadawcą."
+  "f2b": "alidupa@buziaczek.pl",
+  "f3h": "",
+  "f3a": "",
+  "f3b": "",
+  "fine": "Lëtz to projekt koncepcyjny, niezwiązany z żadnym istniejącym nadawcą."
  },
  "news": [
   {
