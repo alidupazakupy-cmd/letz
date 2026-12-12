@@ -46,12 +46,17 @@
  ],
  "sched": [
   {
-   "t": "06:00",
+   "t": "8:00",
+   "h": "Lëtz Talk!",
+   "p": "Program śniadaniowy."
+  },
+  {
+   "t": "12:00",
    "h": "[Powtórka] Europe Song Contest 26 - Wyniki Półfinałów",
    "p": "Wyniki Półfinałów EurSC 26"
   },
   {
-   "t": "08:00",
+   "t": "12:30",
    "h": "[Retransmisja] Koncerty Izabeli Kisio-Skorupy",
    "p": "Utalentowana Izka na WIELKIEJ SCENIE!"
   },
@@ -78,20 +83,16 @@
  ],
  "shows": [
   {
-   "h": "Lëtz Aktuell",
-   "p": "Najważniejsze wydarzenia dnia, po polsku."
+   "h": "Rzetelnym Okiem Izabeli",
+   "p": "Najważniejsze wydarzenia dnia, cięte komentarze prowadzącej, debaty, polityka, program wszechstronny."
   },
   {
-   "h": "Po luksembursku",
-   "p": "Podstawy języka w 10 minut."
+   "h": "Rafalala Show",
+   "p": "Nocny talk-show o charakterze erotycznym, w którym prowadząca bez tabu rozmawiała z gośćmi i widzami o seksie oraz tematach obyczajowych."
   },
   {
-   "h": "Granice bez granic",
-   "p": "Historie osób, które żyją w trzech krajach naraz."
-  },
-  {
-   "h": "Wieczór z filmem",
-   "p": "Kino europejskie z polskimi napisami."
+   "h": "Lëtz Talk!",
+   "p": "Program śniadaniowy."
   }
  ],
  "imgv": 0
