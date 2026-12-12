@@ -1,0 +1,108 @@
+{
+ "texts": {
+  "heroTitle": "Luksemburg po polsku, na żywo",
+  "heroText": "Wiadomości, reportaże i programy z Wielkiego Księstwa z polskim komentarzem. Oglądaj o każdej porze.",
+  "b1": "Zobacz ramówkę",
+  "b2": "Czytaj wiadomości",
+  "nowLabel": "Teraz w programie",
+  "schedTitle": "Ramówka na dziś",
+  "newsTitle": "Wiadomości z Luksemburga",
+  "showsTitle": "Nasze programy",
+  "ramT": "Ramówka",
+  "ramP": "Co oglądasz dziś na Lëtz. Trwający program jest podświetlony.",
+  "wiaT": "Wiadomości z Luksemburga",
+  "wiaP": "Najważniejsze tematy dnia z Wielkiego Księstwa.",
+  "proT": "Nasze programy",
+  "proP": "Informacje, język, reportaż i kino europejskie.",
+  "konT": "Kontakt",
+  "konP": "Napisz do redakcji albo zapytaj o program.",
+  "f1h": "Redakcja",
+  "f1a": "Lëtz po polsku, Luksemburg-Kirchberg",
+  "f1b": "redakcja@letz.example",
+  "f2h": "Dla widzów",
+  "f2a": "Podpowiedzi, pytania do programów, napisy",
+  "f2b": "widzowie@letz.example",
+  "f3h": "Gdzie oglądać",
+  "f3a": "Transmisja w internecie i aplikacja mobilna",
+  "f3b": "Dostępne także w kablówkach partnerskich",
+  "fine": "Polska wersja Lëtz to projekt koncepcyjny, niezwiązany z żadnym istniejącym nadawcą."
+ },
+ "news": [
+  {
+   "t": "Dziś, 09:40",
+   "h": "Wielkie Księstwo przyjęło budżet na 2027 rok",
+   "p": "Najwięcej środków na transport publiczny, mieszkalnictwo i szkoły. Sprawdzamy, co zmieni się dla mieszkańców i osób dojeżdżających z Polski."
+  },
+  {
+   "t": "Dziś, 08:15",
+   "h": "Pierwszy śnieg w Ardenach",
+   "p": "Służby ostrzegają kierowców na drogach na północy kraju."
+  },
+  {
+   "t": "Wczoraj, 19:20",
+   "h": "Nowa linia tramwaju do Kirchbergu",
+   "p": "Zmiany w rozkładach od przyszłego tygodnia."
+  },
+  {
+   "t": "Wczoraj, 16:05",
+   "h": "Kurs luksemburskiego dla nowych mieszkańców",
+   "p": "Ruszają zapisy na zajęcia wieczorne."
+  },
+  {
+   "t": "Wczoraj, 12:30",
+   "h": "Jarmark bożonarodzeniowy w stolicy",
+   "p": "Co zobaczyć i jak dojechać."
+  }
+ ],
+ "sched": [
+  {
+   "t": "06:00",
+   "h": "Dzień dobry, Luksemburgu",
+   "p": "Magazyn poranny"
+  },
+  {
+   "t": "08:00",
+   "h": "Kuchnia Wielkiego Księstwa",
+   "p": "Program kulinarny"
+  },
+  {
+   "t": "12:00",
+   "h": "Lëtz Aktuell",
+   "p": "Serwis informacyjny"
+  },
+  {
+   "t": "15:00",
+   "h": "Granice bez granic",
+   "p": "Reportaż o osobach dojeżdżających do pracy"
+  },
+  {
+   "t": "18:00",
+   "h": "Panorama dnia",
+   "p": "Główne wydanie"
+  },
+  {
+   "t": "20:30",
+   "h": "Wieczór z filmem",
+   "p": "Film fabularny"
+  }
+ ],
+ "shows": [
+  {
+   "h": "Lëtz Aktuell",
+   "p": "Najważniejsze wydarzenia dnia, po polsku."
+  },
+  {
+   "h": "Po luksembursku",
+   "p": "Podstawy języka w 10 minut."
+  },
+  {
+   "h": "Granice bez granic",
+   "p": "Historie osób, które żyją w trzech krajach naraz."
+  },
+  {
+   "h": "Wieczór z filmem",
+   "p": "Kino europejskie z polskimi napisami."
+  }
+ ],
+ "imgv": 0
+}

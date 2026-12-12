@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Panel – Lëtz</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#FFF8F9;--surface:#fff;--ink:#111;--muted:#5F5559;--line:#EBD7DB;--pink:#FF8FA3;--blue:#8FDEFF;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#171114;--surface:#221A1E;--ink:#F6EEF0;--muted:#B7A8AD;--line:#3A2C32}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Outfit,system-ui,sans-serif;padding-bottom:90px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{background:var(--pink);color:#111;padding:18px 0}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:26px;margin:0}h2{font-size:22px;margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px;color:var(--muted)}
+input[type=text],input[type=password],textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--pink);outline-offset:1px}
+button{font:600 16px Outfit,sans-serif;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;background:#111;color:#fff}
+button.p{background:var(--pink);color:#111}button.g{background:var(--line);color:var(--ink)}button.s{padding:6px 12px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:var(--bg)}
+.item .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.imgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.imgs div{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
+.imgs img{width:100%;height:110px;object-fit:contain;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:8px;display:block;margin-bottom:8px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#111;color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+#bar[hidden]{display:none}#msg{font-size:15px}
+.err{color:#d6336c;font-weight:600}.ok{color:#2b8a3e;font-weight:600}
+ol.st{padding-left:20px}ol.st li{margin:6px 0}
+@media (max-width:640px){.g2,.imgs{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap"><h1>Panel Lëtz</h1><div><a href="/" style="color:#111;font-weight:600;margin-right:14px">Zobacz stronę</a><button class="g s" id="out" hidden>Wyloguj</button></div></div></header>
+<main class="wrap">
+<section class="card" id="login">
+ <h2>Logowanie</h2>
+ <p>Panel zapisuje zmiany bezpośrednio w repozytorium strony na GitHubie. Potrzebuje do tego klucza dostępu (token), który wygenerujesz raz:</p>
+ <ol class="st">
+  <li>Wejdź na <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+  <li>Nazwa: np. „Lëtz panel”. Ważność (Expiration): np. 1 rok.</li>
+  <li>W <b>Repository access</b> wybierz <b>Only select repositories</b> i wskaż <b>letz</b>.</li>
+  <li>W <b>Permissions → Repository permissions</b> ustaw <b>Contents: Read and write</b>.</li>
+  <li>Kliknij <b>Generate token</b>, skopiuj go i wklej niżej. Token zostaje tylko w tej przeglądarce. Traktuj go jak hasło i nikomu go nie wysyłaj.</li>
+ </ol>
+ <label for="tk">Token</label><input type="password" id="tk" autocomplete="off" placeholder="github_pat_...">
+ <p><button class="p" id="go">Zaloguj</button> <span id="lerr" class="err"></span></p>
+</section>
+<div id="ed" hidden></div>
+</main>
+<div id="bar" hidden><span id="msg">Edytujesz stronę</span><button class="p" id="save">Zapisz zmiany</button></div>
+<script>
+(function(){
+var OWNER='alidupazakupy-cmd',REPO='letz',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/',C=null,sha='',dirty=false;
+function $(i){return document.getElementById(i)}
+function tok(){try{return localStorage.getItem('letz_token')||''}catch(e){return ''}}
+function setTok(v){try{if(v)localStorage.setItem('letz_token',v);else localStorage.removeItem('letz_token')}catch(e){}}
+function gh(path,opt){opt=opt||{};opt.headers={'Authorization':'Bearer '+tok(),'Accept':'application/vnd.github+json'};return fetch(API+path,opt)}
+function dec(b){return decodeURIComponent(escape(atob(b.replace(/\s/g,''))))}
+function enc(s){return btoa(unescape(encodeURIComponent(s)))}
+function msg(t,c){var m=$('msg');m.textContent=t;m.className=c||''}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function fld(label,val,set,multi){var w=el('div'),l=el('label',null,label),i=el(multi?'textarea':'input');if(!multi)i.type='text';i.value=val||'';i.oninput=function(){set(i.value);dirty=true;msg('Niezapisane zmiany')};w.append(l,i);return w}
+var TF=[['Strona główna',[['heroTitle','Nagłówek'],['heroText','Opis pod nagłówkiem',1],['b1','Przycisk 1'],['b2','Przycisk 2'],['nowLabel','Podpis nad tytułem programu'],['schedTitle','Tytuł ramówki'],['newsTitle','Tytuł sekcji wiadomości'],['showsTitle','Tytuł sekcji programów']]],
+['Nagłówki podstron',[['ramT','Ramówka: tytuł'],['ramP','Ramówka: opis'],['wiaT','Wiadomości: tytuł'],['wiaP','Wiadomości: opis'],['proT','Programy: tytuł'],['proP','Programy: opis'],['konT','Kontakt: tytuł'],['konP','Kontakt: opis']]],
+['Kontakt i stopka',[['f1h','Kolumna 1: tytuł'],['f1a','Kolumna 1: tekst'],['f1b','Kolumna 1: e-mail'],['f2h','Kolumna 2: tytuł'],['f2a','Kolumna 2: tekst'],['f2b','Kolumna 2: e-mail'],['f3h','Kolumna 3: tytuł'],['f3a','Kolumna 3: tekst 1'],['f3b','Kolumna 3: tekst 2'],['fine','Dopisek na dole',1]]]];
+var LISTS=[['news','Wiadomości',[['t','Data i godzina'],['h','Tytuł'],['p','Treść',1]],{t:'Dziś',h:'Nowy tytuł',p:'Treść wiadomości'}],
+['sched','Ramówka (godziny w formacie 20:30)',[['t','Godzina'],['h','Nazwa programu'],['p','Opis']],{t:'22:00',h:'Nowy program',p:'Opis'}],
+['shows','Programy',[['h','Nazwa'],['p','Opis',1]],{h:'Nowy program',p:'Opis'}]];
+var IM=[['logo.png','Logo','image/png',640],['hero.jpg','Okno transmisji (wzór z logo)','image/jpeg',1500],['pat.jpg','Tło i pasek (sam wzór)','image/jpeg',1500]];
+function build(){var ed=$('ed');ed.textContent='';
+ TF.forEach(function(g){var c=el('section','card');c.append(el('h2',null,g[0]));var gr=el('div');g[1].forEach(function(f){gr.append(fld(f[1],C.texts[f[0]],function(v){C.texts[f[0]]=v},f[2]))});c.append(gr);ed.append(c)});
+ LISTS.forEach(function(L){var c=el('section','card'),box=el('div');c.append(el('h2',null,L[1]),box);
+  function draw(){box.textContent='';C[L[0]].forEach(function(it,i){var d=el('div','item');L[2].forEach(function(f){d.append(fld(f[1],it[f[0]],function(v){it[f[0]]=v},f[2]))});
+   var r=el('div','row');
+   [['↑ Wyżej',-1],['↓ Niżej',1]].forEach(function(b){var x=el('button','g s',b[0]);x.onclick=function(){var j=i+b[1];if(j<0||j>=C[L[0]].length)return;var a=C[L[0]];var t=a[i];a[i]=a[j];a[j]=t;dirty=true;msg('Niezapisane zmiany');draw()};r.append(x)});
+   var dl=el('button','g s','Usuń');dl.onclick=function(){if(confirm('Usunąć tę pozycję?')){C[L[0]].splice(i,1);dirty=true;msg('Niezapisane zmiany');draw()}};r.append(dl);d.append(r);box.append(d)})}
+  draw();var add=el('button','p','+ Dodaj');add.onclick=function(){C[L[0]].push(JSON.parse(JSON.stringify(L[3])));dirty=true;msg('Niezapisane zmiany');draw()};c.append(add);ed.append(c)});
+ var c=el('section','card');c.append(el('h2',null,'Obrazy'),el('p',null,'Wybierz nowy plik, aby podmienić obraz. Zapisuje się od razu i widać go na stronie po około minucie.'));
+ var g=el('div','imgs');IM.forEach(function(m){var d=el('div'),im=el('img');im.src='/assets/'+m[0]+'?'+Date.now();im.alt='';var l=el('label',null,m[1]),f=el('input');f.type='file';f.accept='image/*';
+  f.onchange=function(){upload(m,f.files[0],im);f.value=''};d.append(im,l,f);g.append(d)});c.append(g);ed.append(c)}
+function load(){return gh('content.json?ts='+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){sha=j.sha;C=JSON.parse(dec(j.content));C.texts=C.texts||{};['news','sched','shows'].forEach(function(k){C[k]=C[k]||[]})})}
+function put(path,b64,s,note){var body={message:note,content:b64};if(s)body.sha=s;return gh(path,{method:'PUT',body:JSON.stringify(body)})}
+function save(){var b=$('save');b.disabled=true;msg('Zapisuję…');
+ function go(retry){return put('content.json',enc(JSON.stringify(C,null,1)),sha,'Aktualizacja treści (panel)').then(function(r){
+  if((r.status===409||r.status===422)&&retry){return gh('content.json?ts='+Date.now()).then(function(x){return x.json()}).then(function(j){sha=j.sha;return go(false)})}
+  if(!r.ok)throw new Error(r.status);return r.json().then(function(j){sha=j.content.sha;dirty=false;msg('Zapisano. Zmiany będą widoczne na stronie za ok. minutę.','ok')})})}
+ go(true).catch(function(e){msg('Nie udało się zapisać (błąd '+e.message+'). Sprawdź token i uprawnienia.','err')}).then(function(){b.disabled=false})}
+function upload(m,f,im){if(!f)return;msg('Wysyłam obraz…');
+ createImageBitmap(f).then(function(bm){var r=Math.min(1,m[3]/bm.width),c=document.createElement('canvas');c.width=Math.round(bm.width*r);c.height=Math.round(bm.height*r);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL(m[2],.85).split(',')[1]})
+ .then(function(b64){return gh('assets/'+m[0]+'?ts='+Date.now()).then(function(r){return r.ok?r.json():{}}).then(function(j){return put('assets/'+m[0],b64,j.sha,'Nowy obraz: '+m[0]+' (panel)')})})
+ .then(function(r){if(!r.ok)throw new Error(r.status);C.imgv=Date.now();return save()})
+ .then(function(){im.src='/assets/'+m[0]+'?'+Date.now()})
+ .catch(function(e){msg('Nie udało się wysłać obrazu ('+e.message+')','err')})}
+function enter(){$('login').hidden=true;$('ed').hidden=false;$('bar').hidden=false;$('out').hidden=false;build();msg('Edytujesz stronę')}
+function login(){$('lerr').textContent='';var v=$('tk').value.trim();if(v)setTok(v);if(!tok()){$('lerr').textContent='Wklej token.';return}
+ $('go').disabled=true;load().then(enter).catch(function(e){setTok('');$('lerr').textContent='Nie udało się zalogować (błąd '+e.message+'). Sprawdź token i to, czy ma dostęp do repozytorium letz z uprawnieniem Contents: Read and write.'}).then(function(){$('go').disabled=false})}
+$('go').onclick=login;$('tk').onkeydown=function(e){if(e.key==='Enter')login()};
+$('save').onclick=save;$('out').onclick=function(){setTok('');location.reload()};
+window.onbeforeunload=function(){return dirty?'Masz niezapisane zmiany':undefined};
+if(tok())login();
+})();
+</script></body></html>
