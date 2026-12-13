@@ -35,17 +35,17 @@
  },
  "news": [
   {
+   "t": "Dziś, 08:15",
+   "h": "Lëtz zorganizuję kolejne preselekcje do Europe Song Contest!",
+   "p": "",
+   "d": "2026-12-13T13:16"
+  },
+  {
    "t": "Dziś, 09:40",
    "h": "Seweryn zdradza przyczynę swojej głupoty \"Mama puszczała mi kanał Sueski\"",
    "p": "",
    "d": "2026-12-12T09:40",
    "url": "/artykuly/seweryn-zdradza-przyczyne-swojej-glupoty-mama-puszczala-mi-kanal-sueski/"
-  },
-  {
-   "t": "Dziś, 08:15",
-   "h": "Lëtz zorganizuję kolejne preselekcje do Europe Song Contest!",
-   "p": "",
-   "d": "2026-12-12T08:15"
   },
   {
    "t": "3 grudnia, 21:00",
@@ -176,6 +176,17 @@
  "castingApi": "https://letz-casting.alidupa-zakupy.workers.dev",
  "off": {},
  "articles": [
+  {
+   "id": "omxlt5ml2wb9a4",
+   "h": "Lëtz zorganizuję kolejne preselekcje do Europe Song Contest!",
+   "slug": "destination27",
+   "d": "2026-12-13T13:16",
+   "t": "",
+   "by": "",
+   "p": "",
+   "img": "/assets/articles/omxlt5ml2wb9a4.jpg?v=1797164349240",
+   "body": "Luksemburski nadawca Lëtz zapowiedział drugą odsłonę preselekcji „Destination: Luxembourg\".\n\n## Skąd zmiana formuły\n\nNa EurSC 25 Lëtz wybrało album „Monument Ordinaire” i zrobiło z niego preselekcje na sześć utworów, które nosiły tytuł płyty. Wygrał „Auf Wiedersehen”, ale w konkursie nie poszło najlepiej: piosenka nie awansowała do finału, zajmując 16. miejsce z 64 punktami. Ten wynik był głównym powodem, dla którego nadawca postanowił zmienić format.\n\nRok później powstało „Destination: Finland”, preselekcje na ESC 26. Wygrali Oklou i underscores z „Harvest Sky” i awansowali do finału.\n\n## Jak będzie wyglądać głosowanie\n\nLëtz wybierze kilka piosenek, a o zwycięzcy zdecydują widzowie. Głosowanie odbędzie się na stronie letz.media.pl/vote/. Wystarczy wejść na stronę i wskazać swojego faworyta. Każda osoba będzie mogła zagłosować tylko raz.\n\n## Preselekcje i Second Chance\n\nZamysł „Destination” jest taki, że przegrana w preselekcjach nie musi oznaczać końca drogi dla piosenki. Dobrym przykładem jest Europe Song Contest Second Chance, w którym wystąpili Haute & Freddy z „Film Noir”. Utwór zajął 2. miejsce w preselekcjach Lëtz i dzięki Second Chance dostał drugą szansę na konkursowej scenie.\n\nTerminy i listę piosenek nadawca ogłosi wkrótce."
+  },
   {
    "id": "omxlrcipdfohnc",
    "h": "Seweryn zdradza przyczynę swojej głupoty \"Mama puszczała mi kanał Sueski\"",
