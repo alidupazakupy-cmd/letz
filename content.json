@@ -38,7 +38,8 @@
    "t": "Dziś, 09:40",
    "h": "Seweryn zdradza przyczynę swojej głupoty \"Mama puszczała mi kanał Sueski\"",
    "p": "",
-   "d": "2026-12-12T09:40"
+   "d": "2026-12-12T09:40",
+   "url": "/artykuly/seweryn-zdradza-przyczyne-swojej-glupoty-mama-puszczala-mi-kanal-sueski/"
   },
   {
    "t": "Dziś, 08:15",
@@ -181,6 +182,19 @@
  ],
  "castingApi": "https://letz-casting.alidupa-zakupy.workers.dev",
  "off": {},
- "articles": [],
- "artMenu": false
+ "articles": [
+  {
+   "id": "omxlrcipdfohnc",
+   "h": "Seweryn zdradza przyczynę swojej głupoty \"Mama puszczała mi kanał Sueski\"",
+   "slug": "seweryn-zdradza-przyczyne-swojej-glupoty-mama-puszczala-mi-kanal-sueski",
+   "d": "2026-12-13T12:25",
+   "t": "",
+   "by": "",
+   "p": "",
+   "img": "",
+   "body": "",
+   "off": true
+  }
+ ],
+ "artMenu": true
 }
