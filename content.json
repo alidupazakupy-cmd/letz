@@ -26,7 +26,12 @@
   "f3a": "",
   "f3b": "",
   "fine": "Lëtz to projekt koncepcyjny, niezwiązany z żadnym istniejącym nadawcą.",
-  "stream": ""
+  "stream": "",
+  "artT": "Artykuły",
+  "artP": "Dłuższe teksty, felietony i reportaże.",
+  "f1u": "",
+  "f2u": "",
+  "f3u": ""
  },
  "news": [
   {
@@ -171,5 +176,8 @@
    "id": "omxl1ezj447scz"
   }
  ],
- "castingApi": "https://letz-casting.alidupa-zakupy.workers.dev"
+ "castingApi": "https://letz-casting.alidupa-zakupy.workers.dev",
+ "off": {},
+ "articles": [],
+ "artMenu": false
 }
