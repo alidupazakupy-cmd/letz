@@ -135,6 +135,11 @@
    "h": "WYBORY NA PREZYDENTA STAROGARDU",
    "p": "zagłosuj teraz na swojego faworyta!",
    "url": "/vote/"
+  },
+  {
+   "h": "CASTING DO \"Looking for Hookups ~ By Banshee\" ",
+   "p": "jesteś gejem? szukasz ruchania? zgloś sie już teraz!",
+   "url": "/looking-for-you/"
   }
  ],
  "bars": [
