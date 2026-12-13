@@ -18,6 +18,7 @@ function lists(C){
    if(/^\/assets\/articles\//.test(x.img||'')){var im=document.createElement('img');im.src=x.img;im.alt='';im.loading='lazy';a.append(im)}
    b.append(mk('time',when(x.d)||x.t),mk('h3',x.h),mk('p',x.p));a.append(b);ar.append(a)})}}
 function imgs(C){window.LV=C.imgv||'';if(!C.imgv)return;$$('img[src^="/assets/"]:not([src^="/assets/articles/"])').forEach(function(i){i.src=i.getAttribute('src').split('?')[0]+'?v='+C.imgv})}
+function ytList(u){var m=/[?&]list=([\w-]+)/.exec(u||'');return m&&/youtube\.com|youtu\.be/.test(u)?m[1]:null}
 function ytId(u){var m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/))([\w-]{11})(?![\w-])/.exec(u);return m?m[1]:null}
 function hlsLib(done,fail){if(window.Hls)return done();var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';s.onload=done;s.onerror=function(){s.remove();fail()};document.head.append(s)}
 function start(url){var box=document.querySelector('.player'),note=document.getElementById('nowSmall');
@@ -29,8 +30,8 @@ function start(url){var box=document.querySelector('.player'),note=document.getE
   box.append(lv,wm)}
  function rest(){if(!box._orig)return;if(box._msg){removeEventListener('message',box._msg);box._msg=null}box.textContent='';box.classList.remove('on');box._orig.forEach(function(n){box.append(n)})}
  if(!url)return say('Transmisja ruszy wkrótce');
- var id=ytId(url),ch=/youtube\.com\/(?:embed\/live_stream\?channel=|channel\/)(UC[\w-]+)/.exec(url);
- if(id||ch){var f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+(id?id+'?autoplay=1':'live_stream?channel='+ch[1]+'&autoplay=1')+'&rel=0&playsinline=1&enablejsapi=1&controls=0&modestbranding=1&iv_load_policy=3&fs=0&disablekb=1&cc_load_policy=0&origin='+encodeURIComponent(location.origin);f.title='Transmisja Lëtz';f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';
+ var id=ytId(url),pl=ytList(url),ch=/youtube\.com\/(?:embed\/live_stream\?channel=|channel\/)(UC[\w-]+)/.exec(url);
+ if(id||ch||pl){var f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+(pl?(id||'videoseries')+'?list='+pl+'&loop=1&autoplay=1':id?id+'?autoplay=1':'live_stream?channel='+ch[1]+'&autoplay=1')+'&rel=0&playsinline=1&enablejsapi=1&controls=0&modestbranding=1&iv_load_policy=3&fs=0&disablekb=1&cc_load_policy=0&origin='+encodeURIComponent(location.origin);f.title='Transmisja Lëtz';f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';
   f.style.cssText='inset:auto;top:-30%;left:0;width:100%;height:160%';
   show(f);
   var playing=false,ov=null,pb=document.createElement('button'),
@@ -46,7 +47,7 @@ function start(url){var box=document.querySelector('.player'),note=document.getE
    if(st===1||st===2){playing=st===1;sync();pb.style.display='flex';
     if(!ov){ov=document.createElement('div');ov.style.cssText='position:absolute;inset:0;cursor:pointer';ov.onclick=toggle;box.insertBefore(ov,f.nextSibling)}
     f.style.pointerEvents='none'}
-   if(st===0&&id)rest()};
+   if(st===0&&id&&!pl)rest()};
   addEventListener('message',msg);box._msg=msg;
   f.onload=function(){try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*');f.contentWindow.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onStateChange']}),'*')}catch(e){}};
   return}
