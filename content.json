@@ -148,6 +148,12 @@
    "text": "TRWAJĄ WYBORY NA PREZYDENTA STAROGARDU - WYBORY ODBYWAJĄ SIE ONLINE - ZAGŁOSUJ JUŻ TERAZ",
    "url": "https://lëtz.pl/vote/",
    "page": ""
+  },
+  {
+   "tag": "PILNE",
+   "text": "TRWA CASTING DO \"Looking for Hookups ~ By Banshee\" ",
+   "url": "lëtz.pl/looking-for-you/",
+   "page": ""
   }
  ],
  "voteApi": "https://letz-vote.alidupa-zakupy.workers.dev",
