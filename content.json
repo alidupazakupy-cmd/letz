@@ -37,21 +37,17 @@
   {
    "t": "Dziś, 09:40",
    "h": "Seweryn zdradza przyczynę swojej głupoty \"Mama puszczała mi kanał Sueski\"",
-   "p": "",
-   "d": "2026-12-12T09:40",
-   "url": "/artykuly/seweryn-zdradza-przyczyne-swojej-glupoty-mama-puszczala-mi-kanal-sueski/"
+   "p": "Seweryn jest uważany za bardzo... mało inteligentną jednostkę.. Zainteresowany zdradza dlaczeg..."
   },
   {
    "t": "Dziś, 08:15",
    "h": "Lëtz zorganizuję kolejne preselekcje do Europe Song Contest!",
-   "p": "Lëtz zorganizuje już 3 preselekcje. Nadawca zmienia System Glosowa...",
-   "d": "2026-12-12T08:15"
+   "p": "Lëtz zorganizuje już 3 preselekcje. Nadawca zmienia System Glosowa..."
   },
   {
    "t": "3 grudnia, 21:00",
    "h": "Luksemburg w finale!",
-   "p": "Luksemburg Dostał się do finału konkursu z piosenką *harvest sky*...",
-   "d": "2026-12-03T21:00"
+   "p": "Luksemburg Dostał się do finału konkursu z piosenką *harvest sky*..."
   }
  ],
  "sched": [
@@ -155,13 +151,13 @@
   {
    "tag": "PILNE",
    "text": "TRWAJĄ WYBORY NA PREZYDENTA STAROGARDU - WYBORY ODBYWAJĄ SIE ONLINE - ZAGŁOSUJ JUŻ TERAZ",
-   "url": "https://lëtz.pl/vote/",
+   "url": "/vote/",
    "page": ""
   },
   {
    "tag": "PILNE",
    "text": "TRWA CASTING DO \"Looking for Hookups ~ By Banshee\" ",
-   "url": "lëtz.pl/looking-for-you/",
+   "url": "/looking-for-you/",
    "page": ""
   }
  ],
@@ -182,18 +178,6 @@
  ],
  "castingApi": "https://letz-casting.alidupa-zakupy.workers.dev",
  "off": {},
- "articles": [
-  {
-   "id": "omxlphnxdu3euy",
-   "h": "Seweryn zdradza przyczynę swojej głupoty \"Mama puszczała mi kanał Sueski\"",
-   "slug": "seweryn-zdradza-przyczyne-swojej-glupoty-mama-puszczala-mi-kanal-sueski",
-   "d": "2026-12-12T09:40",
-   "t": "",
-   "by": "Apudila",
-   "p": "",
-   "img": "/assets/articles/omxlphnxdu3euy.jpg?v=1797158216391",
-   "body": "Seweryn, uważany przez znajomych za jednostkę, delikatnie mówiąc, intelektualnie oszczędną, zdecydował się na szczere wyznanie.\n\n„Inne dzieci oglądały bajki i programy edukacyjne. Mama mówiła, że mnie też puści kanał. No i puściła. Sueski” – wspomina ze wzrokiem utkwionym w dal, jakby wypatrywał kontenerowca.\n\nJak relacjonuje, seanse trwały od rana do wieczora. Fabuła nie należała do skomplikowanych: woda, piasek, statek. Potem długo nic i znowu statek.\n\n„Do siódmego roku życia myślałem, że główny bohater to tankowiec. Kibicowałem mu, żeby dopłynął. Zawsze dopływał. Żadnych zwrotów akcji” – tłumaczy.\n\nPrzełom nastąpił w 2021 roku, gdy w kanale utknął statek Ever Given.\n\n„Sześć dni siedziałem przed ekranem. Najlepszy sezon w historii. Płakałem, jak go ruszyli”.\n\nSkutki wieloletniego oglądania widać do dziś. Zapytany, ile to 7 razy 8, Seweryn odpowiada, że około 193 kilometrów. Na pytanie o stolicę Polski prosi o pytanie pomocnicze, najlepiej z Morza Czerwonego. Do sklepu chodzi wyłącznie w konwoju.\n\nMatka odpiera zarzuty. „Chciałam, żeby miał szerokie horyzonty. Kanał ma przecież otwarte oba końce” – mówiła za życia. Dodaje, że mogło być gorzej, bo sąsiadka puszczała synowi Rów Mariański i chłopak do dziś jest strasznie zamknięty w sobie.\n\nSpecjaliści od Seweryna (dwóch kolegów i szwagier) nie dają mu dużych szans na poprawę. Sam zainteresowany pozostaje jednak optymistą.\n\n„Zacząłem się dokształcać. Od poniedziałku oglądam Kanał Panamski. Tam są śluzy, więc wchodzę na wyższy poziom”."
-  }
- ],
- "artMenu": true
+ "articles": [],
+ "artMenu": false
 }
