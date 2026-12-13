@@ -131,28 +131,17 @@
    "slug": "vote",
    "p": "Zagłosuj na swojego faworyta!",
    "body": "",
-   "menu": true
+   "menu": false
   },
   {
    "h": "CASTING DO \"Looking for Hookups ~ By Banshee\" ",
    "slug": "looking-for-you",
    "p": "jesteś gejem? szukasz ruchania? zgloś sie już teraz!",
    "body": "",
-   "menu": true
+   "menu": false
   }
  ],
- "tiles": [
-  {
-   "h": "WYBORY NA PREZYDENTA STAROGARDU",
-   "p": "zagłosuj teraz na swojego faworyta!",
-   "url": "/vote/"
-  },
-  {
-   "h": "CASTING DO \"Looking for Hookups ~ By Banshee\" ",
-   "p": "jesteś gejem? szukasz ruchania? zgloś sie już teraz!",
-   "url": "/looking-for-you/"
-  }
- ],
+ "tiles": [],
  "bars": [
   {
    "tag": "PILNE",
