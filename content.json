@@ -142,8 +142,7 @@
    "slug": "looking-for-you",
    "p": "jesteś gejem? szukasz ruchania? zgloś sie już teraz!",
    "body": "",
-   "menu": false,
-   "off": true
+   "menu": true
   }
  ],
  "tiles": [],
