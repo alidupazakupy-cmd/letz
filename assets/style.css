@@ -147,3 +147,7 @@ body{padding-bottom:0}
 .vote .btn{border:0;font:inherit;font-weight:600;cursor:pointer}.vote .btn:disabled{opacity:.4;cursor:default;transform:none;background:#111}
 .vmsg{margin:16px 0 0;font-weight:600}
 @media (prefers-reduced-motion:reduce){.opt{transition:none}.opt:hover{transform:none}}
+.cast{display:grid;gap:18px;max-width:560px;position:relative}.cast label{display:grid;gap:6px;font-weight:600}
+.cast input:not([aria-hidden]),.cast textarea{font:inherit;font-weight:400;color:var(--ink);background:var(--surface);border:2px solid var(--ink);border-radius:16px;padding:12px 16px;width:100%}
+.cast textarea{resize:vertical;min-height:120px}.cast input::placeholder,.cast textarea::placeholder{color:var(--muted)}
+.cast .btn{border:0;font:inherit;font-weight:600;cursor:pointer;justify-self:start}.cast .btn:disabled{opacity:.4;cursor:default;transform:none;background:#111}

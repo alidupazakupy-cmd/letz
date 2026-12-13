@@ -83,6 +83,30 @@ function vote(C){if(location.pathname.replace(/index\.html$/,'').replace(/\/?$/,
    if(x.st===200&&x.j.ok===true)return done('Dziękujemy! Twój głos został oddany.');
    if(x.st===409)return done('Z tego połączenia internetowego oddano już głos.');
    throw new Error('błąd '+x.st+(x.j.error?': '+x.j.error:''))}).catch(function(e){var m=(e&&e.message)||'';msg.textContent='Nie udało się oddać głosu ('+(m.indexOf('błąd')===0?m:'brak połączenia z serwerem')+'). Spróbuj ponownie.';btn.disabled=false})}}
+function casting(C){if(location.pathname.replace(/index\.html$/,'').replace(/\/?$/,'/')!=='/looking-for-you/')return;
+ var host=document.querySelector('main .page');if(!host)return;
+ var api=((C&&C.castingApi)||'').trim().replace(/\/$/,''),mail=((C&&C.texts&&C.texts.f1b)||'').trim();
+ var f=document.createElement('form'),msg=mk('p',''),btn=mk('button','Wyślij zgłoszenie');f.className='cast';f.noValidate=false;
+ function fld(label,el,id){var l=document.createElement('label');l.htmlFor=id;l.append(mk('span',label));el.id=id;el.name=id;el.required=true;l.append(el);return l}
+ var dc=document.createElement('input');dc.type='text';dc.maxLength=60;dc.autocomplete='off';dc.placeholder='np. banshee#0001 albo banshee';
+ var age=document.createElement('input');age.type='number';age.min=18;age.max=99;age.inputMode='numeric';age.placeholder='min. 18';
+ var ab=document.createElement('textarea');ab.rows=5;ab.maxLength=600;ab.placeholder='Kilka zdań o sobie: kim jesteś, czego szukasz, dlaczego chcesz wziąć udział?';
+ var hp=document.createElement('input');hp.type='text';hp.name='website';hp.tabIndex=-1;hp.autocomplete='off';hp.setAttribute('aria-hidden','true');hp.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
+ btn.type='submit';btn.className='btn';msg.className='vmsg';msg.setAttribute('role','status');
+ f.append(fld('Nazwa na Discordzie',dc,'discord'),fld('Wiek (casting tylko dla osób pełnoletnich)',age,'age'),fld('Krótki opis o sobie',ab,'about'),hp,btn,msg);
+ var box=document.createElement('div');box.className='vote';box.append(f);host.append(box);
+ function done(t){f.textContent='';msg.textContent=t;f.append(msg)}
+ f.onsubmit=function(e){e.preventDefault();if(hp.value)return;
+  var d={discord:dc.value.trim(),age:parseInt(age.value,10),about:ab.value.trim()};
+  if(!d.discord||!d.about)return msg.textContent='Wypełnij wszystkie pola.';
+  if(!(d.age>=18))return msg.textContent='W castingu mogą wziąć udział tylko osoby pełnoletnie (18+).';
+  if(!api){if(!mail)return msg.textContent='Zgłoszenia nie zostały jeszcze uruchomione.';
+   location.href='mailto:'+mail+'?subject='+encodeURIComponent('Casting: Looking for Hookups')+'&body='+encodeURIComponent('Nazwa na Discordzie: '+d.discord+'\nWiek: '+d.age+'\n\nO mnie:\n'+d.about);
+   return msg.textContent='Otwieram program pocztowy. Jeśli nic się nie stało, napisz na '+mail+'.'}
+  btn.disabled=true;msg.textContent='Wysyłam…';
+  fetch(api+'/casting',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {st:r.status,j:j||{}}})}).then(function(x){
+   if(x.st===200&&x.j.ok===true)return done('Dziękujemy! Twoje zgłoszenie zostało wysłane. Odezwiemy się na Discordzie.');
+   throw new Error('błąd '+x.st)}).catch(function(){msg.textContent='Nie udało się wysłać zgłoszenia. Spróbuj ponownie.';btn.disabled=false})}}
 function icon(){if(document.querySelector('link[rel~="icon"]'))return;var l=document.createElement('link');l.rel='icon';l.href='/icon.png';document.head.append(l)}
 function init(C){tick();setInterval(tick,30000);
  var p=document.getElementById('play');var cur=null,timer=null;if(p)p.onclick=function(){cur=source(C);start(cur);if(cur&&!timer)timer=setInterval(function(){var n=source(C);if(n&&n!==cur){cur=n;start(n)}},15000)};
@@ -90,5 +114,5 @@ function init(C){tick();setInterval(tick,30000);
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
   $$('.sec h2,.strip h2,.sched,.news article,.show,.contact div,footer .cols>div').forEach(function(e){e.style.setProperty('--d',Math.min([].indexOf.call(e.parentNode.children,e),6)*80+'ms');e.classList.add('rv');io.observe(e)})}}
 icon();
-fetch('/content.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(C){if(C){try{texts(C);lists(C);imgs(C);menu(C);tiles(C);ticker(C);vote(C)}catch(e){}}init(C)});
+fetch('/content.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(C){if(C){try{texts(C);lists(C);imgs(C);menu(C);tiles(C);ticker(C);vote(C);casting(C)}catch(e){}}init(C)});
 })();
