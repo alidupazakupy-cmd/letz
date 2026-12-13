@@ -181,6 +181,18 @@
  ],
  "castingApi": "https://letz-casting.alidupa-zakupy.workers.dev",
  "off": {},
- "articles": [],
- "artMenu": false
+ "articles": [
+  {
+   "id": "omxlphnxdu3euy",
+   "h": "Seweryn zdradza przyczynę swojej głupoty \"Mama puszczała mi kanał Sueski\"",
+   "slug": "seweryn-zdradza-przyczyne-swojej-glupoty-mama-puszczala-mi-kanal-sueski",
+   "d": "2026-12-12T09:40",
+   "t": "",
+   "by": "Apudila",
+   "p": "Seweryn jest uważany za bardzo... mało inteligentną jednostkę.. Zainteresowany zdradza dlaczeg...",
+   "img": "/assets/articles/omxlphnxdu3euy.jpg?v=1797158216391",
+   "body": "Seweryn jest uważany za bardzo... mało inteligentną jednostkę.. Zainteresowany zdradza dlaczego. \n\"mama mi puszczała kanał sueski\" - odpowiedzial w wywiadzie seweryn"
+  }
+ ],
+ "artMenu": true
 }
