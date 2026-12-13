@@ -131,14 +131,16 @@
    "slug": "vote",
    "p": "Zagłosuj na swojego faworyta!",
    "body": "",
-   "menu": false
+   "menu": false,
+   "off": true
   },
   {
    "h": "CASTING DO \"Looking for Hookups ~ By Banshee\" ",
    "slug": "looking-for-you",
    "p": "jesteś gejem? szukasz ruchania? zgloś sie już teraz!",
    "body": "",
-   "menu": false
+   "menu": false,
+   "off": true
   }
  ],
  "tiles": [],
