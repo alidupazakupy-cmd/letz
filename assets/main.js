@@ -27,9 +27,19 @@ function start(url){var box=document.querySelector('.player'),note=document.getE
  if(id||ch){var f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+(id?id+'?autoplay=1':'live_stream?channel='+ch[1]+'&autoplay=1')+'&rel=0&playsinline=1&enablejsapi=1&controls=0&modestbranding=1&iv_load_policy=3&fs=0&disablekb=1&cc_load_policy=0&origin='+encodeURIComponent(location.origin);f.title='Transmisja Lëtz';f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';
   f.style.cssText='inset:auto;top:-30%;left:0;width:100%;height:160%';
   show(f);
+  var playing=false,ov=null,pb=document.createElement('button'),
+   IP='<svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+   IQ='<svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+  pb.type='button';pb.style.cssText='position:absolute;left:14px;bottom:14px;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:rgba(17,17,17,.72);cursor:pointer;align-items:center;justify-content:center;display:none';
+  function cmd(fn){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:[]}),'*')}catch(e){}}
+  function toggle(){cmd(playing?'pauseVideo':'playVideo')}
+  function sync(){pb.innerHTML=playing?IQ:IP;pb.setAttribute('aria-label',playing?'Pauza':'Wznów')}
+  pb.onclick=function(e){e.stopPropagation();toggle()};sync();box.append(pb);
   var msg=function(ev){if(ev.source!==f.contentWindow)return;var d=ev.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(e){return}}if(!d)return;
    var st=d.event==='onStateChange'?d.info:(d.event==='infoDelivery'&&d.info&&typeof d.info.playerState==='number'?d.info.playerState:null);
-   if(st===1)f.style.pointerEvents='none';
+   if(st===1||st===2){playing=st===1;sync();pb.style.display='flex';
+    if(!ov){ov=document.createElement('div');ov.style.cssText='position:absolute;inset:0;cursor:pointer';ov.onclick=toggle;box.insertBefore(ov,f.nextSibling)}
+    f.style.pointerEvents='none'}
    if(st===0&&id)rest()};
   addEventListener('message',msg);box._msg=msg;
   f.onload=function(){try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*');f.contentWindow.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onStateChange']}),'*')}catch(e){}};
