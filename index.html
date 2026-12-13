@@ -1,2 +1,250 @@
 <!DOCTYPE html>
-<html lang="pl"><head><meta charset="utf-8"><title>Lëtz</title><meta name="description" content="Wiadomości, reportaże i programy z Luksemburga po polsku. Transmisja na żywo i ramówka dnia."><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="icon" href="/icon.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap"><link rel="stylesheet" href="/assets/style.css"></head><body><section class="hero" id="na-zywo"><div class="bg"><i class="sh s1"></i><i class="sh s2"></i><img src="/assets/pat.jpg" alt=""></div><div class="pill"><a href="/" aria-label="Lëtz – strona główna"><img src="/assets/logo.png" alt="Lëtz"></a><nav aria-label="Główna"><a href="/ramowka/">Ramówka</a><a href="/wiadomosci/">Wiadomości</a><a href="/programy/">Programy</a><a class="cta" href="/kontakt/">Kontakt</a></nav></div><div class="wrap"><div class="intro"><img src="/assets/logo.png" alt="Lëtz"><h1 data-k="heroTitle">Luksemburg po polsku, na żywo</h1><p data-k="heroText">Wiadomości, reportaże i programy z Wielkiego Księstwa z polskim komentarzem. Oglądaj o każdej porze.</p><div class="btns"><a class="btn" href="/ramowka/"><span data-k="b1">Zobacz ramówkę</span></a><a class="btn alt" href="/wiadomosci/"><span data-k="b2">Czytaj wiadomości</span></a></div></div><div class="player"><img src="/assets/hero.jpg" alt="Lëtz – wzór i logo"><span class="live">NA ŻYWO</span><div class="shade"><small data-k="nowLabel" id="nowSmall">Teraz w programie</small><h2 id="nowTitle">–</h2></div><button class="play" id="play" aria-label="Oglądaj transmisję na żywo"><i></i></button></div></div></section><section class="strip"><div class="wrap"><h2 data-k="schedTitle">Ramówka na dziś</h2></div><ol class="sched" id="sched"><li><time>06:00</time><div><strong style="display:block">Dzień dobry, Luksemburgu</strong><small>Magazyn poranny</small></div></li><li><time>08:00</time><div><strong style="display:block">Kuchnia Wielkiego Księstwa</strong><small>Program kulinarny</small></div></li><li><time>12:00</time><div><strong style="display:block">Lëtz Aktuell</strong><small>Serwis informacyjny</small></div></li><li><time>15:00</time><div><strong style="display:block">Granice bez granic</strong><small>Reportaż o osobach dojeżdżających do pracy</small></div></li><li><time>18:00</time><div><strong style="display:block">Panorama dnia</strong><small>Główne wydanie</small></div></li><li><time>20:30</time><div><strong style="display:block">Wieczór z filmem</strong><small>Film fabularny</small></div></li></ol></section><main class="wrap"><section class="sec"><h2 data-k="newsTitle">Wiadomości z Luksemburga</h2><div class="news"><article><time>Dziś, 09:40</time><h3>Wielkie Księstwo przyjęło budżet na 2027 rok</h3><p>Najwięcej środków na transport publiczny, mieszkalnictwo i szkoły. Sprawdzamy, co zmieni się dla mieszkańców i osób dojeżdżających z Polski.</p></article><article><time>Dziś, 08:15</time><h3>Pierwszy śnieg w Ardenach</h3><p>Służby ostrzegają kierowców na drogach na północy kraju.</p></article><article><time>Wczoraj, 19:20</time><h3>Nowa linia tramwaju do Kirchbergu</h3><p>Zmiany w rozkładach od przyszłego tygodnia.</p></article><article><time>Wczoraj, 16:05</time><h3>Kurs luksemburskiego dla nowych mieszkańców</h3><p>Ruszają zapisy na zajęcia wieczorne.</p></article><article><time>Wczoraj, 12:30</time><h3>Jarmark bożonarodzeniowy w stolicy</h3><p>Co zobaczyć i jak dojechać.</p></article></div></section><section class="sec"><h2 data-k="showsTitle">Nasze programy</h2><div class="shows"><div class="show"><div class="th"><span>Lëtz Aktuell</span></div><p>Najważniejsze wydarzenia dnia, po polsku.</p></div><div class="show"><div class="th"><span>Po luksembursku</span></div><p>Podstawy języka w 10 minut.</p></div><div class="show"><div class="th"><span>Granice bez granic</span></div><p>Historie osób, które żyją w trzech krajach naraz.</p></div><div class="show"><div class="th"><span>Wieczór z filmem</span></div><p>Kino europejskie z polskimi napisami.</p></div></div></section></main><div class="band"><img src="/assets/pat.jpg" alt=""></div><footer id="kontakt"><div class="wrap"><div class="cols"><div><h3 data-k="f1h">Redakcja</h3><p data-k="f1a">Lëtz po polsku, Luksemburg-Kirchberg</p><p data-k="f1b">redakcja@letz.example</p></div><div><h3 data-k="f2h">Dla widzów</h3><p data-k="f2a">Podpowiedzi, pytania do programów, napisy</p><p data-k="f2b">widzowie@letz.example</p></div><div><h3 data-k="f3h">Gdzie oglądać</h3><p data-k="f3a">Transmisja w internecie i aplikacja mobilna</p><p data-k="f3b">Dostępne także w kablówkach partnerskich</p></div></div><p data-k="fine" class="fine">Polska wersja Lëtz to projekt koncepcyjny, niezwiązany z żadnym istniejącym nadawcą.</p></div></footer><script src="/assets/main.js"></script></body></html>
+<html lang="pl"><head><meta charset="utf-8"><title>Panel – Lëtz</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#FFF8F9;--surface:#fff;--ink:#111;--muted:#5F5559;--line:#EBD7DB;--pink:#FF8FA3;--blue:#8FDEFF;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#171114;--surface:#221A1E;--ink:#F6EEF0;--muted:#B7A8AD;--line:#3A2C32}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Outfit,system-ui,sans-serif;padding-bottom:90px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{background:var(--pink);color:#111;padding:18px 0}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:26px;margin:0}h2{font-size:22px;margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px;color:var(--muted)}
+input[type=text],input[type=password],textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--pink);outline-offset:1px}
+button{font:600 16px Outfit,sans-serif;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;background:#111;color:#fff}
+button.p{background:var(--pink);color:#111}button.g{background:var(--line);color:var(--ink)}button.s{padding:6px 12px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:var(--bg)}
+.item .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.imgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.imgs div{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
+.imgs img{width:100%;height:110px;object-fit:contain;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:8px;display:block;margin-bottom:8px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#111;color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+#bar[hidden]{display:none}#msg{font-size:15px}
+.err{color:#d6336c;font-weight:600}.ok{color:#2b8a3e;font-weight:600}
+ol.st{padding-left:20px}ol.st li{margin:6px 0}
+#tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:12px 18px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+#tabs button{flex:0 0 auto;background:var(--line);color:var(--ink);padding:8px 16px;font-size:15px}
+#tabs button[aria-current=true]{background:var(--pink);color:#111}
+@media (min-width:700px){#tabs{flex-wrap:wrap;overflow:visible}}
+@media (max-width:640px){.g2,.imgs{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap"><h1>Panel Lëtz</h1><div><a href="/" style="color:#111;font-weight:600;margin-right:14px">Zobacz stronę</a><button class="g s" id="out" hidden>Wyloguj</button></div></div></header>
+<main class="wrap">
+<section class="card" id="login">
+ <h2>Logowanie</h2>
+ <p>Panel zapisuje zmiany bezpośrednio w repozytorium strony na GitHubie. Potrzebuje do tego klucza dostępu (token), który wygenerujesz raz:</p>
+ <ol class="st">
+  <li>Wejdź na <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+  <li>Nazwa: np. „Lëtz panel”. Ważność (Expiration): np. 1 rok.</li>
+  <li>W <b>Repository access</b> wybierz <b>Only select repositories</b> i wskaż <b>letz</b>.</li>
+  <li>W <b>Permissions → Repository permissions</b> ustaw <b>Contents: Read and write</b>.</li>
+  <li>Kliknij <b>Generate token</b>, skopiuj go i wklej niżej. Token zostaje tylko w tej przeglądarce. Traktuj go jak hasło i nikomu go nie wysyłaj.</li>
+ </ol>
+ <label for="tk">Token</label><input type="password" id="tk" autocomplete="off" placeholder="github_pat_...">
+ <p><button class="p" id="go">Zaloguj</button> <span id="lerr" class="err"></span></p>
+</section>
+<div id="ed" hidden></div>
+</main>
+<div id="bar" hidden><span id="msg">Edytujesz stronę</span><button class="p" id="save">Zapisz zmiany</button></div>
+<script>
+(function(){
+var OWNER='alidupazakupy-cmd',REPO='letz',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/',C=null,sha='',dirty=false;
+function $(i){return document.getElementById(i)}
+function tok(){try{return localStorage.getItem('letz_token')||''}catch(e){return ''}}
+function setTok(v){try{if(v)localStorage.setItem('letz_token',v);else localStorage.removeItem('letz_token')}catch(e){}}
+function gh(path,opt){opt=opt||{};opt.headers={'Authorization':'Bearer '+tok(),'Accept':'application/vnd.github+json'};return fetch(API+path,opt)}
+function dec(b){return decodeURIComponent(escape(atob(b.replace(/\s/g,''))))}
+function enc(s){return btoa(unescape(encodeURIComponent(s)))}
+function msg(t,c){var m=$('msg');m.textContent=t;m.className=c||''}
+function nowLocal(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())}
+function absPl(d){var m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(d||'');if(!m)return '';return new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]).toLocaleString('pl-PL',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function dtfld(label,val,set){var w=el('div'),l=el('label',null,label),i=el('input'),b=el('button','g s','Ustaw na teraz');i.type='datetime-local';i.value=val||'';b.type='button';b.style.marginTop='6px';
+ i.oninput=function(){set(i.value);dirty=true;msg('Niezapisane zmiany')};b.onclick=function(){i.value=nowLocal();i.oninput()};w.append(l,i,b);return w}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function fld(label,val,set,multi,list){var w=el('div'),l=el('label',null,label),i=el(multi?'textarea':'input');if(!multi)i.type='text';if(list)i.setAttribute('list',list);i.value=val||'';i.oninput=function(){set(i.value);dirty=true;msg('Niezapisane zmiany')};w.append(l,i);return w}
+var TF=[['Strona główna',[['stream','Adres transmisji lub filmu (YouTube albo .m3u8)'],['heroTitle','Nagłówek'],['heroText','Opis pod nagłówkiem',1],['b1','Przycisk 1'],['b2','Przycisk 2'],['nowLabel','Podpis nad tytułem programu'],['schedTitle','Tytuł ramówki'],['newsTitle','Tytuł sekcji wiadomości'],['showsTitle','Tytuł sekcji programów']],'glowna'],
+['Nagłówek strony Ramówka',[['ramT','Tytuł'],['ramP','Opis pod tytułem']],'ramowka'],
+['Nagłówek strony Wiadomości',[['wiaT','Tytuł'],['wiaP','Opis pod tytułem']],'wiadomosci'],
+['Nagłówek strony Artykuły',[['artT','Tytuł'],['artP','Opis pod tytułem']],'artykuly'],
+['Nagłówek strony Programy',[['proT','Tytuł'],['proP','Opis pod tytułem']],'programy'],
+['Nagłówek strony Kontakt',[['konT','Tytuł'],['konP','Opis pod tytułem']],'kontakt'],
+['Kontakt i stopka',[['f1h','Kolumna 1: tytuł'],['f1a','Kolumna 1: tekst'],['f1b','Kolumna 1: e-mail'],['f1u','Kolumna 1: odnośnik po kliknięciu kwadratu na stronie Kontakt (może być pusty)',0,'links'],['f2h','Kolumna 2: tytuł'],['f2a','Kolumna 2: tekst'],['f2b','Kolumna 2: e-mail'],['f2u','Kolumna 2: odnośnik po kliknięciu kwadratu (może być pusty)',0,'links'],['f3h','Kolumna 3: tytuł'],['f3a','Kolumna 3: tekst 1'],['f3b','Kolumna 3: tekst 2'],['f3u','Kolumna 3: odnośnik po kliknięciu kwadratu (może być pusty)',0,'links'],['fine','Dopisek na dole',1]],'kontakt']];
+var LISTS=[['bars','Pasek informacyjny na górze',[['tag','Etykieta, np. PILNE'],['text','Treść paska'],['url','Odnośnik po kliknięciu (może być pusty)'],['page','Gdzie pokazać']],{tag:'PILNE',text:'Treść informacji',url:'',page:''}],['tiles','Klocki na stronie głównej',[['h','Tytuł'],['p','Opis',1],['url','Dokąd prowadzi po kliknięciu, np. /nowastrona/ albo https://…']],{h:'Nowy klocek',p:'',url:''}],['news','Wiadomości',[['d','Data i godzina z kalendarza (na stronie: Dziś, Wczoraj, 11 grudnia…)'],['t','Data jako tekst (używana tylko gdy nie wybrano daty z kalendarza)'],['h','Tytuł'],['p','Treść',1],['url','Odnośnik po kliknięciu kwadratu (może być pusty), np. /artykuly/moj-tekst/ albo https://…']],{d:'',t:'',h:'Nowy tytuł',p:'Treść wiadomości',url:''}],
+['sched','Ramówka (godziny w formacie 20:30)',[['t','Godzina'],['h','Nazwa programu'],['p','Opis'],['v','Film albo playlista z YouTube o tej godzinie (wklej link do filmu lub playlisty)'],['shuf','Playlista: odtwarzaj w losowej kolejności (shuffle)'],['url','Odnośnik po kliknięciu kwadratu (może być pusty), np. /artykuly/moj-tekst/ albo https://…']],{t:'22:00',h:'Nowy program',p:'Opis',v:'',shuf:false,url:''}],
+['shows','Programy',[['h','Nazwa'],['p','Opis',1],['url','Odnośnik po kliknięciu kwadratu (może być pusty), np. /artykuly/moj-tekst/ albo https://…']],{h:'Nowy program',p:'Opis',url:''}],
+['votes','Głosowanie – Destination: Faroe Islands (osoby do wyboru)',[['n','Imię'],['s','Podtytuł'],['img','Zdjęcie']],{n:'Imię',s:'Podtytuł',img:''}]];
+var IM=[['logo.png','Logo','image/png',640],['hero.jpg','Okno transmisji (wzór z logo)','image/jpeg',1500],['pat.jpg','Tło i pasek (sam wzór)','image/jpeg',1500],['watermark.png','Znak wodny na transmisji (logo w rogu)','image/png',640]];
+var live=[],removedImgs=[],MARK='<!-- letz-panel -->',RES=['admin','assets','artykuly','ramowka','wiadomosci','programy','kontakt'];
+function pagePath(p){return slugify(p.slug||p.h)+'/index.html'}
+function artPath(a){return 'artykuly/'+slugify(a.slug||a.h)+'/index.html'}
+function vid(){return 'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function slugify(s){return (s||'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function body(t){return (t||'').replace(/\r/g,'').split(/\n\s*\n/).map(function(b){b=b.trim();if(!b)return '';
+ if(b.indexOf('## ')===0){var l=b.split('\n'),h='<h2>'+esc(l.shift().slice(3))+'</h2>';return h+(l.length?body(l.join('\n')):'')}
+ return '<p>'+esc(b).replace(/\n/g,'<br>').replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g,'<a href="$&">$&</a>')+'</p>'}).join('')}
+function shell(o){var T=C.texts,k=function(tag,n){return '<'+tag+' data-k="'+n+'">'+esc(T[n])+'</'+tag+'>'};
+ var cols=[1,2,3].map(function(i){return '<div>'+k('h3','f'+i+'h')+k('p','f'+i+'a')+k('p','f'+i+'b')+'</div>'}).join('');
+ return '<!DOCTYPE html>\n'+MARK+'\n<html lang="pl"><head><meta charset="utf-8"><title>'+esc(o.title)+' – Lëtz</title><meta name="description" content="'+esc(o.desc)+'">'+(o.head||'')+'<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="icon" href="/icon.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap"><link rel="stylesheet" href="/assets/style.css"></head><body><section class="hero sub'+(o.cls||'')+'"><div class="bg"><i class="sh s1"></i><i class="sh s2"></i>'+(o.bg||'<img src="/assets/pat.jpg" alt="">')+'</div><div class="pill"><a href="/" aria-label="Lëtz – strona główna"><img src="/assets/logo.png" alt="Lëtz"></a><nav aria-label="Główna"><a href="/ramowka/">Ramówka</a><a href="/wiadomosci/">Wiadomości</a><a href="/programy/">Programy</a><a class="cta" href="/kontakt/">Kontakt</a></nav></div><div class="wrap"><div class="intro sub">'+o.intro+'</div></div></section><main class="wrap">'+o.main+'</main><div class="band"><img src="/assets/pat.jpg" alt=""></div><footer id="kontakt"><div class="wrap"><div class="cols">'+cols+'</div>'+k('p','fine').replace('<p ','<p class="fine" ')+'</div></footer><script src="/assets/main.js"></scr'+'ipt></body></html>\n'}
+function page(p){return shell({title:p.h,desc:p.p,intro:'<h1>'+esc(p.h)+'</h1><p>'+esc(p.p)+'</p>',main:'<section class="sec page">'+body(p.body)+'</section>'})}
+function offHtml(){return shell({title:'Strona niedostępna',desc:'Ta strona jest niedostępna.',head:'<meta name="robots" content="noindex,nofollow">',intro:'<h1>Ta strona jest niedostępna</h1><p>Strona jest obecnie wyłączona.</p>',main:'<section class="sec off"><a class="btn" href="/">Strona główna</a></section>'})}
+function articleHtml(a){var img=/^\/assets\/articles\//.test(a.img||'')?a.img:'',head='<meta property="og:type" content="article"><meta property="og:title" content="'+esc(a.h)+'"><meta property="og:description" content="'+esc(a.p)+'">'+(img?'<meta property="og:image" content="'+esc(location.origin+img)+'">':'');
+ return shell({title:a.h,desc:a.p,head:head,cls:' art',bg:img?'<img src="'+esc(img)+'" alt="" fetchpriority="high">':'',
+  intro:((a.d||a.t)?'<time'+(a.d?' data-d="'+esc(a.d)+'"':'')+'>'+esc(absPl(a.d)||a.t)+'</time>':'')+'<h1>'+esc(a.h)+'</h1>'+(a.p?'<p>'+esc(a.p)+'</p>':''),
+  main:'<article class="sec artbody">'+(a.by?'<p class="by">'+esc(a.by)+'</p>':'')+body(a.body)+'<p class="artback"><a class="btn alt" href="/artykuly/">Wszystkie artykuły</a></p></article>'})}
+function getFile(path){return gh(path+'?ts='+Date.now()).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error(r.status);return r.json()})}
+function entries(){var list=[],seen={},bad='';
+ C.pages.forEach(function(p){p.slug=slugify(p.slug||p.h);var path=p.slug+'/index.html';
+  if(!p.slug)bad=bad||'Każda strona musi mieć adres.';else if(RES.indexOf(p.slug)>=0||seen[path])bad=bad||'Adres „'+p.slug+'” jest już zajęty. Wybierz inny.';
+  seen[path]=1;list.push({path:path,name:p.slug,html:p.off?offHtml():page(p)})});
+ C.articles.forEach(function(a){a.slug=slugify(a.slug||a.h);var path='artykuly/'+a.slug+'/index.html';
+  if(!a.slug)bad=bad||'Każdy artykuł musi mieć adres.';else if(seen[path])bad=bad||'Adres artykułu „'+a.slug+'” jest już zajęty. Wybierz inny.';
+  seen[path]=1;list.push({path:path,name:'artykuly/'+a.slug,html:a.off?offHtml():articleHtml(a)})});
+ return {list:list,seen:seen,bad:bad}}
+function delFile(path,note,mark){return getFile(path).then(function(f){if(!f)return;if(mark&&dec(f.content).indexOf(MARK)<0)return;return gh(path,{method:'DELETE',body:JSON.stringify({message:note,sha:f.sha})}).then(function(r){if(!r.ok)throw new Error(r.status)})})}
+function syncPages(){var E=entries();if(E.bad)return Promise.reject(new Error(E.bad));var chain=Promise.resolve(),rm=removedImgs.slice();
+ E.list.forEach(function(e){chain=chain.then(function(){var b=enc(e.html);return getFile(e.path).then(function(f){
+   if(f){if(dec(f.content).indexOf(MARK)<0)throw new Error('Pod adresem „'+e.name+'” jest już inna strona.');if(f.content.replace(/\s/g,'')===b)return}
+   return put(e.path,b,f&&f.sha,'Strona '+e.name+' (panel)').then(function(r){if(!r.ok)throw new Error(r.status);if(live.indexOf(e.path)<0)live.push(e.path)})})})});
+ live.filter(function(x){return !E.seen[x]}).forEach(function(x){chain=chain.then(function(){return delFile(x,'Usunięta strona '+x+' (panel)',true)})});
+ rm.forEach(function(x){chain=chain.then(function(){return delFile(x,'Usunięte zdjęcie artykułu (panel)',false)})});
+ return chain.then(function(){live=Object.keys(E.seen);removedImgs=removedImgs.filter(function(x){return rm.indexOf(x)<0})})}
+function photo(it){var w=el('div'),l=el('label',null,'Zdjęcie (opcjonalne)'),im=el('img'),f=el('input'),rm=el('button','g s','Usuń zdjęcie');
+ im.alt='';im.style.cssText='width:120px;height:120px;object-fit:cover;border-radius:12px;margin:6px 0';rm.style.marginTop='6px';
+ function sync(src){var on=!!it.img;im.style.display=on?'block':'none';rm.style.display=on?'inline-block':'none';if(on)im.src=src||it.img}
+ f.type='file';f.accept='image/*';
+ f.onchange=function(){var file=f.files[0];f.value='';if(!file)return;msg('Wysyłam zdjęcie…');var prev='';
+  createImageBitmap(file).then(function(bm){var r=Math.min(1,700/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*r);c.height=Math.round(bm.height*r);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);prev=c.toDataURL('image/jpeg',.85);return prev.split(',')[1]})
+  .then(function(b64){var path='assets/vote/'+it.id+'.jpg';return gh(path+'?ts='+Date.now()).then(function(r){return r.ok?r.json():{}}).then(function(j){return put(path,b64,j.sha,'Zdjęcie do głosowania (panel)')}).then(function(r){if(!r.ok)throw new Error(r.status);it.img='/'+path+'?v='+Date.now();sync(prev);dirty=true;msg('Zdjęcie wysłane. Kliknij „Zapisz zmiany”.')})})
+  .catch(function(e){msg('Nie udało się wysłać zdjęcia ('+e.message+')','err')})};
+ rm.onclick=function(){it.img='';sync();dirty=true;msg('Niezapisane zmiany')};
+ sync();w.append(l,im,f,rm);return w}
+function voteKey(){try{return localStorage.getItem('letz_votekey')||''}catch(e){return ''}}
+function voteCard(){var c=el('section','card'),out=el('div'),k=el('input'),kl=el('label',null,'Klucz administratora (ten ustawiony przy instalacji serwera; zostaje tylko w tej przeglądarce)');
+ c.append(el('h2',null,'Głosowanie: wyniki i ustawienia'),el('p',null,'Wyniki widzisz tylko tutaj. Odwiedzający widzą jedynie listę osób i przycisk głosowania. Osoby do wyboru dodajesz w sekcji powyżej.'));
+ c.append(fld('Adres serwera głosowania, np. https://letz-vote.twojanazwa.workers.dev',C.voteApi,function(v){C.voteApi=v.trim()}));
+ k.type='password';k.autocomplete='off';k.value=voteKey();k.oninput=function(){try{localStorage.setItem('letz_votekey',k.value)}catch(e){}};c.append(kl,k);
+ var r=el('div','row'),sh=el('button','p','Pokaż wyniki'),rs=el('button','g s','Wyzeruj głosy');r.append(sh,rs);c.append(r,out);
+ function call(path){var api=(C.voteApi||'').trim().replace(/\/$/,'');if(!api){out.textContent='Najpierw wpisz adres serwera głosowania.';return Promise.reject()}
+  return fetch(api+path,{method:'POST',headers:{'X-Admin-Key':k.value}}).then(function(x){if(x.status===401)throw new Error('Zły klucz administratora.');if(!x.ok)throw new Error('Błąd serwera ('+x.status+').');return x.json()})}
+ function show(){out.textContent='Pobieram…';call('/results').then(function(j){var m={},tot=0,rows=[];(j.counts||[]).forEach(function(x){m[x.id]=x.n;tot+=x.n});
+  C.votes.forEach(function(v){rows.push({n:v.n,s:v.s,c:m[v.id]||0});delete m[v.id]});Object.keys(m).forEach(function(id){rows.push({n:'(usunięta opcja)',s:'',c:m[id]})});
+  rows.sort(function(a,b){return b.c-a.c});out.textContent='';out.append(el('p',null,'Oddanych głosów: '+tot));
+  rows.forEach(function(x){var d=el('div','item'),b=el('div');b.style.cssText='height:10px;border-radius:6px;background:var(--pink);margin-top:8px;width:'+(tot?Math.round(x.c/tot*100):0)+'%';
+   d.append(el('strong',null,x.n+(x.s?' – '+x.s:'')),el('div',null,x.c+' ('+(tot?Math.round(x.c/tot*100):0)+'%)'),b);out.append(d)})}).catch(function(e){if(e)out.textContent=e.message||'Nie udało się pobrać wyników.'})}
+ sh.onclick=show;
+ rs.onclick=function(){if(!confirm('Na pewno wyzerować WSZYSTKIE głosy? Tego nie da się cofnąć, a wszyscy będą mogli głosować od nowa.'))return;call('/reset').then(show).catch(function(e){if(e)out.textContent=e.message})};
+ return c}
+function castCard(){var c=el('section','card'),out=el('div'),k=el('input'),kl=el('label',null,'Klucz administratora serwera castingu (zostaje tylko w tej przeglądarce)');
+ c.append(el('h2',null,'Casting: zgłoszenia'),el('p',null,'Tutaj widzisz zgłoszenia z formularza na stronie castingu: nazwę na Discordzie, wiek i opis. Odwiedzający ich nie widzą.'));
+ c.append(fld('Adres serwera castingu, np. https://letz-casting.twojanazwa.workers.dev',C.castingApi,function(v){C.castingApi=v.trim()}));
+ k.type='password';k.autocomplete='off';try{k.value=localStorage.getItem('letz_castkey')||''}catch(e){}k.oninput=function(){try{localStorage.setItem('letz_castkey',k.value)}catch(e){}};c.append(kl,k);
+ var r=el('div','row'),sh=el('button','p','Pokaż zgłoszenia');r.append(sh);c.append(r,out);
+ function call(path,body){var api=(C.castingApi||'').trim().replace(/\/$/,'');if(!api){out.textContent='Najpierw wpisz adres serwera castingu i kliknij „Zapisz zmiany”.';return Promise.reject()}
+  return fetch(api+path,{method:'POST',headers:{'X-Admin-Key':k.value,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(function(x){if(x.status===401)throw new Error('Zły klucz administratora.');if(!x.ok)throw new Error('Błąd serwera ('+x.status+').');return x.json()})}
+ function show(){out.textContent='Pobieram…';call('/list').then(function(j){var a=j.items||[];out.textContent='';out.append(el('p',null,'Zgłoszeń: '+a.length));
+  a.forEach(function(x){var d=el('div','item'),b=el('button','g s','Usuń');d.append(el('strong',null,x.discord+' · '+x.age+' lat'),el('div',null,new Date(x.t).toLocaleString('pl-PL')),el('p',null,x.about),b);
+   b.onclick=function(){if(!confirm('Usunąć to zgłoszenie?'))return;call('/delete',{id:x.id}).then(show).catch(function(e){if(e)out.textContent=e.message})};out.append(d)})}).catch(function(e){if(e)out.textContent=e.message||'Nie udało się pobrać zgłoszeń.'})}
+ sh.onclick=show;return c}
+function pagesCard(){var c=el('section','card'),box=el('div');c.append(el('h2',null,'Własne strony'),el('p',null,'Nowa strona dostaje wygląd pozostałych podstron. W treści pusta linia zaczyna nowy akapit, a „## ” na początku linii robi śródtytuł. Po zapisaniu strona pojawi się po około minucie. Stronę możesz w każdej chwili wyłączyć w polu „Status”: nikt nie ma wtedy do niej dostępu, znika z menu, klocków i paska informacyjnego, a po ponownym włączeniu wszystko wraca.'),box);
+ function changed(){dirty=true;msg('Niezapisane zmiany')}
+ function draw(){box.textContent='';C.pages.forEach(function(p,i){var d=el('div','item'),a=el('p');
+  function addr(){a.textContent='Adres: '+location.host.replace('xn--ltz-jma','lëtz')+'/'+(slugify(p.slug||p.h)||'…')+'/';refreshLinks()}
+  d.append(fld('Tytuł',p.h,function(v){p.h=v;addr()}),fld('Adres po ukośniku, np. nowastrona',p.slug,function(v){p.slug=v;addr()}),a,fld('Opis pod tytułem',p.p,function(v){p.p=v}),fld('Treść',p.body,function(v){p.body=v},1));addr();
+  var l=el('label'),x=el('input');x.type='checkbox';x.checked=!!p.menu;x.onchange=function(){p.menu=x.checked;changed()};l.append(x,' Pokaż w menu');
+  var r=el('div','row'),dl=el('button','g s','Usuń stronę');dl.onclick=function(){if(confirm('Usunąć tę stronę?')){C.pages.splice(i,1);changed();draw()}};
+  if(live.indexOf(pagePath(p))>=0&&!p.off){var o=el('a',null,'Otwórz stronę');o.href='/'+p.slug+'/';o.target='_blank';o.style.color='inherit';r.append(o)}
+  r.append(dl);d.append(statusSel(p,'Włączona (widoczna dla wszystkich)','Wyłączona (nikt nie ma dostępu, treść zostaje zapisana)'),l,r);box.append(d)})}
+ draw();var add=el('button','p','+ Dodaj stronę');add.onclick=function(){C.pages.push({h:'Nowa strona',slug:'',p:'',body:'',menu:true});changed();draw()};c.append(add);return c}
+function statusSel(it,on,off){var w=el('div'),l=el('label',null,'Status'),s=el('select');s.style.cssText='width:100%;font:inherit;padding:10px;border-radius:10px;background:var(--bg);color:inherit;border:1px solid var(--line)';
+ [['on',on],['off',off]].forEach(function(o){var x=el('option',null,o[1]);x.value=o[0];s.append(x)});
+ s.value=it.off?'off':'on';s.onchange=function(){if(s.value==='off')it.off=true;else delete it.off;dirty=true;msg('Niezapisane zmiany')};w.append(l,s);return w}
+function refreshLinks(){var dl=$('links');if(!dl){dl=el('datalist');dl.id='links';document.body.append(dl)}dl.textContent='';
+ var o=[['/','Strona główna'],['/ramowka/','Ramówka'],['/wiadomosci/','Wiadomości'],['/programy/','Programy'],['/artykuly/','Artykuły'],['/kontakt/','Kontakt']];
+ (C.pages||[]).forEach(function(p){var x=slugify(p.slug||p.h);if(x)o.push(['/'+x+'/',p.h])});
+ (C.articles||[]).forEach(function(a){var x=slugify(a.slug||a.h);if(x)o.push(['/artykuly/'+x+'/','Artykuł: '+a.h])});
+ o.forEach(function(x){var e=el('option');e.value=x[0];e.label=x[1];dl.append(e)})}
+function offCard(key,name){var c=el('section','card'),l=el('label'),x=el('input');x.type='checkbox';x.checked=!!C.off[key];
+ x.onchange=function(){if(x.checked)C.off[key]=true;else delete C.off[key];dirty=true;msg('Niezapisane zmiany')};
+ l.append(x,' Wyłącz stronę „'+name+'”');c.append(el('h2',null,'Dostępność strony'),l,el('p',null,'Po zaznaczeniu nikt nie ma dostępu do tej strony: znika z menu, klocków i paska informacyjnego, a pod jej adresem widać tylko komunikat „Ta strona jest niedostępna”. Nic się nie usuwa, więc po odznaczeniu wszystko wraca.'));return c}
+
+function artPhoto(a){var w=el('div'),l=el('label',null,'Zdjęcie w nagłówku artykułu'),im=el('img'),f=el('input'),rm=el('button','g s','Usuń zdjęcie'),h=el('p',null,'Najlepiej poziome, min. 1200 px szerokości. Bez zdjęcia nagłówek dostaje standardowy wzór.');
+ h.style.cssText='font-size:14px;color:var(--muted);margin:4px 0';im.alt='';im.style.cssText='width:100%;max-width:420px;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin:6px 0';rm.style.marginTop='6px';
+ function sync(src){var on=!!a.img;im.style.display=on?'block':'none';rm.style.display=on?'inline-block':'none';if(on)im.src=src||a.img}
+ f.type='file';f.accept='image/*';
+ f.onchange=function(){var file=f.files[0];f.value='';if(!file)return;msg('Wysyłam zdjęcie…');var prev='';
+  createImageBitmap(file).then(function(bm){var r=Math.min(1,1800/bm.width),c=document.createElement('canvas');c.width=Math.round(bm.width*r);c.height=Math.round(bm.height*r);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);prev=c.toDataURL('image/jpeg',.85);return prev.split(',')[1]})
+  .then(function(b64){var path='assets/articles/'+a.id+'.jpg';return gh(path+'?ts='+Date.now()).then(function(r){return r.ok?r.json():{}}).then(function(j){return put(path,b64,j.sha,'Zdjęcie do artykułu (panel)')}).then(function(r){if(!r.ok)throw new Error(r.status);a.img='/'+path+'?v='+Date.now();sync(prev);dirty=true;msg('Zdjęcie wysłane. Kliknij „Zapisz zmiany”.')})})
+  .catch(function(e){msg('Nie udało się wysłać zdjęcia ('+e.message+')','err')})};
+ rm.onclick=function(){a.img='';sync();dirty=true;msg('Niezapisane zmiany')};
+ sync();w.append(l,h,im,f,rm);return w}
+function articlesCard(){var c=el('section','card'),box=el('div'),ml=el('label'),mx=el('input');
+ c.append(el('h2',null,'Artykuły'),el('p',null,'Każdy artykuł ma własną stronę ze zdjęciem w nagłówku (inny szablon niż zwykła strona). Nowy artykuł jest na początku wyłączony (szkic): włącz go w polu „Status”, gdy będzie gotowy. W treści pusta linia zaczyna nowy akapit, a „## ” na początku linii robi śródtytuł. Lista artykułów jest pod adresem /artykuly/, a do każdego artykułu możesz zrobić odnośnik z dowolnego kwadratu na stronie.'));
+ mx.type='checkbox';mx.checked=!!C.artMenu;mx.onchange=function(){C.artMenu=mx.checked;dirty=true;msg('Niezapisane zmiany')};ml.append(mx,' Pokaż „Artykuły” w menu na górze strony');c.append(ml,box);
+ function changed(){dirty=true;msg('Niezapisane zmiany')}
+ function draw(){box.textContent='';C.articles.forEach(function(a,i){var d=el('div','item'),ad=el('p');
+  function addr(){ad.textContent='Adres: '+location.host.replace('xn--ltz-jma','lëtz')+'/artykuly/'+(slugify(a.slug||a.h)||'…')+'/';refreshLinks()}
+  d.append(fld('Tytuł',a.h,function(v){a.h=v;addr()}),fld('Adres po /artykuly/, np. moj-tekst',a.slug,function(v){a.slug=v;addr()}),ad,dtfld('Data i godzina publikacji (na stronie: Dziś, Wczoraj, 11 grudnia…)',a.d,function(v){a.d=v}),fld('Data jako tekst (używana tylko gdy nie wybrano daty z kalendarza)',a.t,function(v){a.t=v}),fld('Autor (opcjonalnie)',a.by,function(v){a.by=v}),fld('Zajawka (krótki opis pod tytułem)',a.p,function(v){a.p=v},1),artPhoto(a));
+  var tx=fld('Treść artykułu',a.body,function(v){a.body=v},1);tx.querySelector('textarea').style.minHeight='260px';
+  d.append(tx,statusSel(a,'Włączony (publiczny)','Wyłączony (szkic: nikt nie ma dostępu)'));addr();
+  var r=el('div','row');
+  [['↑ Wyżej',-1],['↓ Niżej',1]].forEach(function(b){var x=el('button','g s',b[0]);x.onclick=function(){var j=i+b[1],ar=C.articles;if(j<0||j>=ar.length)return;var t=ar[i];ar[i]=ar[j];ar[j]=t;changed();draw()};r.append(x)});
+  if(live.indexOf(artPath(a))>=0&&!a.off){var o=el('a',null,'Otwórz artykuł');o.href='/artykuly/'+slugify(a.slug||a.h)+'/';o.target='_blank';o.style.color='inherit';r.append(o)}
+  var dl=el('button','g s','Usuń artykuł');dl.onclick=function(){if(confirm('Usunąć ten artykuł razem ze zdjęciem?')){removedImgs.push('assets/articles/'+a.id+'.jpg');C.articles.splice(i,1);changed();draw();refreshLinks()}};
+  r.append(dl);d.append(r);box.append(d)})}
+ draw();var add=el('button','p','+ Dodaj artykuł');add.onclick=function(){C.articles.unshift({id:vid(),h:'Nowy artykuł',slug:'',d:nowLocal(),t:'',by:'',p:'',img:'',body:'',off:true});changed();draw();refreshLinks()};c.append(add);return c}
+function where(it,label){var w=el('div'),s=el('select');s.style.cssText='width:100%;font:inherit;padding:10px;border-radius:10px';
+ [['','Wszystkie strony'],['/','Tylko strona główna'],['/ramowka/','Tylko Ramówka'],['/wiadomosci/','Tylko Wiadomości'],['/programy/','Tylko Programy'],['/kontakt/','Tylko Kontakt']].concat((C.pages||[]).filter(function(p){return slugify(p.slug||p.h)}).map(function(p){return ['/'+slugify(p.slug||p.h)+'/','Tylko: '+p.h]})).forEach(function(o){var x=el('option',null,o[1]);x.value=o[0];s.append(x)});
+ s.value=it.page||'';s.onchange=function(){it.page=s.value;dirty=true;msg('Niezapisane zmiany')};w.append(el('label',null,label),s);return w}
+var TABS=[['glowna','Strona główna'],['ramowka','Ramówka'],['wiadomosci','Wiadomości'],['artykuly','Artykuły'],['programy','Programy'],['glosowanie','Głosowanie'],['casting','Casting'],['kontakt','Kontakt i stopka'],['strony','Własne strony'],['obrazy','Obrazy']],
+LT={bars:'glowna',tiles:'glowna',sched:'ramowka',news:'wiadomosci',shows:'programy',votes:'glosowanie'};
+function tabsUI(ed){var nav=el('nav'),T={},btn={};nav.id='tabs';nav.setAttribute('aria-label','Kategorie');ed.append(nav);
+ TABS.forEach(function(t){var b=el('button',null,t[1]);b.type='button';b.onclick=function(){pick(t[0],true)};nav.append(b);btn[t[0]]=b;var d=el('div','tab');d.hidden=true;ed.append(d);T[t[0]]=d});
+ function pick(id,scroll){TABS.forEach(function(t){var on=t[0]===id;T[t[0]].hidden=!on;if(on)btn[t[0]].setAttribute('aria-current','true');else btn[t[0]].removeAttribute('aria-current')});
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+  if(scroll){var y=ed.getBoundingClientRect().top+window.pageYOffset;if(window.pageYOffset>y)window.scrollTo(0,y)}
+  nav.scrollLeft=btn[id].offsetLeft-nav.clientWidth/2+btn[id].offsetWidth/2}
+ T.start=function(){var h=(location.hash||'').slice(1),ok=TABS.filter(function(t){return t[0]===h}).length;pick(ok?h:TABS[0][0],false)};
+ return T}
+function build(){var ed=$('ed');ed.textContent='';var T=tabsUI(ed);
+ TF.forEach(function(g){var c=el('section','card');c.append(el('h2',null,g[0]));var gr=el('div');g[1].forEach(function(f){gr.append(fld(f[1],C.texts[f[0]],function(v){C.texts[f[0]]=v},f[2],f[3]))});c.append(gr);T[g[2]].append(c)});
+ LISTS.forEach(function(L){var c=el('section','card'),box=el('div');c.append(el('h2',null,L[1]),box);
+  function draw(){box.textContent='';C[L[0]].forEach(function(it,i){var d=el('div','item');L[2].forEach(function(f){if(f[0]==='page'){d.append(where(it,f[1]));return}if(f[0]==='img'){d.append(photo(it));return}if(f[0]==='shuf'){var sl=el('label'),sx=el('input');sx.type='checkbox';sx.checked=!!it.shuf;sx.onchange=function(){it.shuf=sx.checked;dirty=true;msg('Niezapisane zmiany')};sl.append(sx,' '+f[1]);d.append(sl);return}if(f[0]==='d'){d.append(dtfld(f[1],it.d,function(v){it.d=v}));return}d.append(fld(f[1],it[f[0]],function(v){it[f[0]]=v},f[2],f[0]==='url'?'links':''))});
+   var r=el('div','row');
+   [['↑ Wyżej',-1],['↓ Niżej',1]].forEach(function(b){var x=el('button','g s',b[0]);x.onclick=function(){var j=i+b[1];if(j<0||j>=C[L[0]].length)return;var a=C[L[0]];var t=a[i];a[i]=a[j];a[j]=t;dirty=true;msg('Niezapisane zmiany');draw()};r.append(x)});
+   var dl=el('button','g s','Usuń');dl.onclick=function(){if(confirm('Usunąć tę pozycję?')){C[L[0]].splice(i,1);dirty=true;msg('Niezapisane zmiany');draw()}};r.append(dl);d.append(r);box.append(d)})}
+  draw();var add=el('button','p','+ Dodaj');add.onclick=function(){var nw=JSON.parse(JSON.stringify(L[3]));if(L[0]==='votes')nw.id=vid();if(L[0]==='news')nw.d=nowLocal();C[L[0]].push(nw);dirty=true;msg('Niezapisane zmiany');draw()};c.append(add);T[LT[L[0]]].append(c)});
+ T.glosowanie.append(voteCard());T.casting.append(castCard());T.strony.append(pagesCard());
+ T.artykuly.prepend(articlesCard());
+ [['ramowka','Ramówka'],['wiadomosci','Wiadomości'],['programy','Programy'],['kontakt','Kontakt'],['artykuly','Artykuły']].forEach(function(o){T[o[0]].prepend(offCard(o[0],o[1]))});refreshLinks();
+ var c=el('section','card');c.append(el('h2',null,'Obrazy'),el('p',null,'Wybierz nowy plik, aby podmienić obraz. Zapisuje się od razu i widać go na stronie po około minucie.'));
+ var g=el('div','imgs');IM.forEach(function(m){var d=el('div'),im=el('img');im.src='/assets/'+m[0]+'?'+Date.now();im.alt='';var l=el('label',null,m[1]),f=el('input');f.type='file';f.accept='image/*';
+  f.onchange=function(){upload(m,f.files[0],im);f.value=''};d.append(im,l,f);g.append(d)});c.append(g);T.obrazy.append(c);T.start()}
+function load(){return gh('content.json?ts='+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){sha=j.sha;C=JSON.parse(dec(j.content));C.texts=C.texts||{};['news','sched','shows','tiles','bars','votes'].forEach(function(k){C[k]=C[k]||[]});C.voteApi=C.voteApi||'';C.castingApi=C.castingApi||'';C.votes.forEach(function(v){if(!v.id)v.id=vid()});C.pages=C.pages||[];C.off=C.off||{};C.artMenu=!!C.artMenu;C.articles=C.articles||[];C.articles.forEach(function(a){if(!a.id)a.id=vid()});live=C.pages.map(pagePath).concat(C.articles.map(artPath))})}
+function put(path,b64,s,note){var body={message:note,content:b64};if(s)body.sha=s;return gh(path,{method:'PUT',body:JSON.stringify(body)})}
+function save(){var b=$('save');b.disabled=true;msg('Zapisuję…');
+ function go(retry){return put('content.json',enc(JSON.stringify(C,null,1)),sha,'Aktualizacja treści (panel)').then(function(r){
+  if((r.status===409||r.status===422)&&retry){return gh('content.json?ts='+Date.now()).then(function(x){return x.json()}).then(function(j){sha=j.sha;return go(false)})}
+  if(!r.ok)throw new Error(r.status);return r.json().then(function(j){sha=j.content.sha;dirty=false;msg('Zapisano. Zmiany będą widoczne na stronie za ok. minutę.','ok')})})}
+ return syncPages().then(function(){return go(true)}).catch(function(e){msg(/^\d+$/.test(e.message)?'Nie udało się zapisać (błąd '+e.message+'). Sprawdź token i uprawnienia.':e.message,'err')}).then(function(){b.disabled=false})}
+function upload(m,f,im){if(!f)return;msg('Wysyłam obraz…');
+ createImageBitmap(f).then(function(bm){var r=Math.min(1,m[3]/bm.width),c=document.createElement('canvas');c.width=Math.round(bm.width*r);c.height=Math.round(bm.height*r);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL(m[2],.85).split(',')[1]})
+ .then(function(b64){return gh('assets/'+m[0]+'?ts='+Date.now()).then(function(r){return r.ok?r.json():{}}).then(function(j){return put('assets/'+m[0],b64,j.sha,'Nowy obraz: '+m[0]+' (panel)')})})
+ .then(function(r){if(!r.ok)throw new Error(r.status);C.imgv=Date.now();return save()})
+ .then(function(){im.src='/assets/'+m[0]+'?'+Date.now()})
+ .catch(function(e){msg('Nie udało się wysłać obrazu ('+e.message+')','err')})}
+function enter(){$('login').hidden=true;$('ed').hidden=false;$('bar').hidden=false;$('out').hidden=false;build();msg('Edytujesz stronę')}
+function login(){$('lerr').textContent='';var v=$('tk').value.trim();if(v)setTok(v);if(!tok()){$('lerr').textContent='Wklej token.';return}
+ $('go').disabled=true;load().then(enter).catch(function(e){setTok('');$('lerr').textContent='Nie udało się zalogować (błąd '+e.message+'). Sprawdź token i to, czy ma dostęp do repozytorium letz z uprawnieniem Contents: Read and write.'}).then(function(){$('go').disabled=false})}
+$('go').onclick=login;$('tk').onkeydown=function(e){if(e.key==='Enter')login()};
+$('save').onclick=save;$('out').onclick=function(){setTok('');location.reload()};
+window.onbeforeunload=function(){return dirty?'Masz niezapisane zmiany':undefined};
+if(tok())login();
+})();
+</script></body></html>
