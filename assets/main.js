@@ -11,15 +11,29 @@ function lists(C){
  var n=document.querySelector('.news');if(n&&C.news){n.textContent='';C.news.forEach(function(x){var a=document.createElement('article');a.append(mk('time',x.t),mk('h3',x.h),mk('p',x.p));n.append(a)})}
  var s=document.getElementById('sched');if(s&&C.sched){s.textContent='';C.sched.forEach(function(x){var li=document.createElement('li'),d=document.createElement('div');d.append(mk('strong',x.h,'block'),mk('small',x.p));li.append(mk('time',x.t),d);s.append(li)})}
  var h=document.querySelector('.shows');if(h&&C.shows){h.textContent='';C.shows.forEach(function(x){var c=document.createElement('div'),t=document.createElement('div');c.className='show';t.className='th';t.append(mk('span',x.h));c.append(t,mk('p',x.p));h.append(c)})}}
-function imgs(C){if(!C.imgv)return;$$('img[src^="/assets/"]').forEach(function(i){i.src=i.getAttribute('src').split('?')[0]+'?v='+C.imgv})}
+function imgs(C){window.LV=C.imgv||'';if(!C.imgv)return;$$('img[src^="/assets/"]').forEach(function(i){i.src=i.getAttribute('src').split('?')[0]+'?v='+C.imgv})}
 function ytId(u){var m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/))([\w-]{11})(?![\w-])/.exec(u);return m?m[1]:null}
 function hlsLib(done,fail){if(window.Hls)return done();var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';s.onload=done;s.onerror=function(){s.remove();fail()};document.head.append(s)}
 function start(url){var box=document.querySelector('.player'),note=document.getElementById('nowSmall');
  function say(t){if(note)note.textContent=t}
- function show(e){if(box.hls){box.hls.destroy();box.hls=null}box.textContent='';box.classList.add('on');box.append(e)}
+ function show(e){if(box.hls){box.hls.destroy();box.hls=null}if(box._msg){removeEventListener('message',box._msg);box._msg=null}if(!box._orig)box._orig=[].slice.call(box.childNodes);box.textContent='';box.classList.add('on');box.append(e);
+  var lv=document.createElement('div');lv.className='live';lv.textContent='NA ŻYWO';
+  var wm=document.createElement('img');wm.src='/assets/watermark.png'+(window.LV?'?v='+window.LV:'');wm.alt='';wm.setAttribute('aria-hidden','true');
+  wm.style.cssText='position:absolute;inset:auto;top:14px;right:16px;width:22%;max-width:130px;height:auto;object-fit:contain;pointer-events:none;opacity:.92';
+  box.append(lv,wm)}
+ function rest(){if(!box._orig)return;if(box._msg){removeEventListener('message',box._msg);box._msg=null}box.textContent='';box.classList.remove('on');box._orig.forEach(function(n){box.append(n)})}
  if(!url)return say('Transmisja ruszy wkrótce');
  var id=ytId(url),ch=/youtube\.com\/(?:embed\/live_stream\?channel=|channel\/)(UC[\w-]+)/.exec(url);
- if(id||ch){var f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+(id?id+'?autoplay=1':'live_stream?channel='+ch[1]+'&autoplay=1');f.title='Transmisja Lëtz';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';return show(f)}
+ if(id||ch){var f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+(id?id+'?autoplay=1':'live_stream?channel='+ch[1]+'&autoplay=1')+'&rel=0&playsinline=1&enablejsapi=1&controls=0&modestbranding=1&iv_load_policy=3&fs=0&disablekb=1&cc_load_policy=0&origin='+encodeURIComponent(location.origin);f.title='Transmisja Lëtz';f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';
+  f.style.cssText='inset:auto;top:-30%;left:0;width:100%;height:160%';
+  show(f);
+  var msg=function(ev){if(ev.source!==f.contentWindow)return;var d=ev.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(e){return}}if(!d)return;
+   var st=d.event==='onStateChange'?d.info:(d.event==='infoDelivery'&&d.info&&typeof d.info.playerState==='number'?d.info.playerState:null);
+   if(st===1)f.style.pointerEvents='none';
+   if(st===0&&id)rest()};
+  addEventListener('message',msg);box._msg=msg;
+  f.onload=function(){try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*');f.contentWindow.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onStateChange']}),'*')}catch(e){}};
+  return}
  var v=document.createElement('video');v.controls=true;v.autoplay=true;v.playsInline=true;
  function go(){var p=v.play();if(p)p.catch(function(){})}
  if(!/\.m3u8($|\?)/i.test(url)||v.canPlayType('application/vnd.apple.mpegurl')){v.src=url;show(v);return go()}
@@ -61,7 +75,7 @@ function vote(C){if(location.pathname.replace(/index\.html$/,'').replace(/\/?$/,
    throw new Error('błąd '+x.st+(x.j.error?': '+x.j.error:''))}).catch(function(e){var m=(e&&e.message)||'';msg.textContent='Nie udało się oddać głosu ('+(m.indexOf('błąd')===0?m:'brak połączenia z serwerem')+'). Spróbuj ponownie.';btn.disabled=false})}}
 function icon(){if(document.querySelector('link[rel~="icon"]'))return;var l=document.createElement('link');l.rel='icon';l.href='/icon.png';document.head.append(l)}
 function init(C){tick();setInterval(tick,30000);
- var p=document.getElementById('play');if(p)p.onclick=function(){var cur=source(C);start(cur);if(cur)setInterval(function(){var n=source(C);if(n&&n!==cur){cur=n;start(n)}},15000)};
+ var p=document.getElementById('play');var cur=null,timer=null;if(p)p.onclick=function(){cur=source(C);start(cur);if(cur&&!timer)timer=setInterval(function(){var n=source(C);if(n&&n!==cur){cur=n;start(n)}},15000)};
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
   $$('.sec h2,.strip h2,.sched,.news article,.show,.contact div,footer .cols>div').forEach(function(e){e.style.setProperty('--d',Math.min([].indexOf.call(e.parentNode.children,e),6)*80+'ms');e.classList.add('rv');io.observe(e)})}}
