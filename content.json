@@ -120,7 +120,14 @@
    "url": "/vote/"
   }
  ],
- "bars": [],
+ "bars": [
+  {
+   "tag": "PILNE",
+   "text": "TRWAJĄ WYBORY NA PREZYDENTA STAROGARDU - WYBORY ODBYWAJĄ SIE ONLINE - ZAGŁOSUJ JUŻ TERAZ",
+   "url": "https://lëtz.pl/vote/",
+   "page": ""
+  }
+ ],
  "voteApi": "https://letz-vote.alidupa-zakupy.workers.dev",
  "votes": [
   {
