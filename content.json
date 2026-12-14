@@ -161,16 +161,20 @@
  "voteApi": "https://letz-vote.alidupa-zakupy.workers.dev",
  "votes": [
   {
-   "n": "Seweryn Labudda",
-   "s": "Debil",
-   "img": "/assets/vote/omxl1ersdaivor.jpg?v=1797117688467",
-   "id": "omxl1ersdaivor"
+   "n": "test2",
+   "s": "test2",
+   "img": "/assets/vote/omxl1ersdaivor.jpg?v=1797251638885",
+   "id": "omxl1ersdaivor",
+   "cut": "/assets/vote/omxl1ersdaivor-cut.png?v=1797251643844",
+   "audio": "/assets/vote/omxl1ersdaivor-audio.mp3?v=1797251671907"
   },
   {
-   "n": "Michal Lonc",
-   "s": "Ok",
-   "img": "/assets/vote/omxl1ezj447scz.jpg?v=1797117703683",
-   "id": "omxl1ezj447scz"
+   "n": "test1",
+   "s": "test1",
+   "img": "/assets/vote/omxl1ezj447scz.jpg?v=1797251687484",
+   "id": "omxl1ezj447scz",
+   "cut": "/assets/vote/omxl1ezj447scz-cut.png?v=1797251694233",
+   "audio": "/assets/vote/omxl1ezj447scz-audio.mp3?v=1797251718681"
   }
  ],
  "castingApi": "https://letz-casting.alidupa-zakupy.workers.dev",
