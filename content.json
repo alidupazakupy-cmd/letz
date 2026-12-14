@@ -150,7 +150,13 @@
    "menu": true
   }
  ],
- "tiles": [],
+ "tiles": [
+  {
+   "h": "Let's GO vote!",
+   "p": "Zagłosuj już teraz w Guamskich preselekcjach!",
+   "url": "/lets/vote"
+  }
+ ],
  "bars": [
   {
    "tag": "PILNE",
@@ -259,5 +265,7 @@
    "id": "omxnbyyzw8dmfl",
    "bpm": "130"
   }
- ]
+ ],
+ "letsTitle": "Let's GO vote!",
+ "letsDesc": "Zagłosuj na swoją ulubioną propozycję! Masz 1 głos - nie zmarnuj go ;)"
 }
