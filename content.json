@@ -139,7 +139,8 @@
    "slug": "vote",
    "p": "Zagłosuj na swojego faworyta!",
    "body": "",
-   "menu": false
+   "menu": false,
+   "off": true
   },
   {
    "h": "CASTING DO \"Looking for Hookups ~ By Banshee\" ",
@@ -214,5 +215,6 @@
    "body": "Luksemburg awansował do finału Europe Song Contest! Utwór „Harvest Sky” w wykonaniu Oklou i underscores zakwalifikował się do wielkiego finału, a w Lëtz trwa świętowanie.\n\n## Po porażce przyszło zwycięstwo\n\nDla luksemburskiego nadawcy ten awans ma szczególne znaczenie. Rok wcześniej, na EurSC 25, „Auf Wiedersehen” nie zdołało przejść do finału i zakończyło rywalizację na 16. miejscu z 64 punktami. Ten wynik skłonił Lëtz do zmiany formuły preselekcji, a efektem było „Destination: Finland”.\n\nDecyzja okazała się trafiona. W Lëtz nie kryją zadowolenia z wyniku, który uważają za potwierdzenie, że nowy kierunek był słuszny. Nadawca dziękuje artystom za świetny występ, widzom za wsparcie i całemu zespołowi za pracę, dzięki której Luksemburg wrócił do gry o najwyższe miejsca.\n\n## Co dalej?\n\nPrzed Oklou i underscores finał, w którym Luksemburg zawalczy o jak najlepszy wynik. Lëtz zapowiada, że o planach na kolejną edycję preselekcji poinformuje wkrótce."
   }
  ],
- "artMenu": true
+ "artMenu": true,
+ "letsVotes": []
 }
