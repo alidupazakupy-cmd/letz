@@ -9,20 +9,20 @@
  ],
  "tracks": [
   {
-   "id": "tmxmm02v9z80",
-   "t": "sposób na dziadka",
-   "a": "Klaudeliza",
-   "f": "klaudeliza-sposnadzi.mp3",
-   "d": 213,
-   "on": true,
-   "lock": 0
-  },
-  {
    "id": "tmxmm02v9y3f",
    "t": "od dentysty uciekamy",
    "a": "tajemnicza monika",
    "f": "tajemoni-oddentyucie.mp3",
    "d": 180,
+   "on": true,
+   "lock": null
+  },
+  {
+   "id": "tmxmm02v9z80",
+   "t": "sposób na dziadka",
+   "a": "Klaudeliza",
+   "f": "klaudeliza-sposnadzi.mp3",
+   "d": 213,
    "on": true,
    "lock": null
   },
