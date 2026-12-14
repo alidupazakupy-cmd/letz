@@ -139,8 +139,7 @@
    "slug": "vote",
    "p": "Zagłosuj na swojego faworyta!",
    "body": "",
-   "menu": false,
-   "off": true
+   "menu": false
   },
   {
    "h": "CASTING DO \"Looking for Hookups ~ By Banshee\" ",
@@ -152,12 +151,6 @@
  ],
  "tiles": [],
  "bars": [
-  {
-   "tag": "PILNE",
-   "text": "TRWAJĄ WYBORY NA PREZYDENTA STAROGARDU - WYBORY ODBYWAJĄ SIE ONLINE - ZAGŁOSUJ JUŻ TERAZ",
-   "url": "/vote/",
-   "page": ""
-  },
   {
    "tag": "PILNE",
    "text": "TRWA CASTING DO \"Looking for Hookups ~ By Banshee\" ",
