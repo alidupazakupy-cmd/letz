@@ -157,6 +157,12 @@
    "text": "TRWA CASTING DO \"Looking for Hookups ~ By Banshee\" ",
    "url": "/looking-for-you/",
    "page": ""
+  },
+  {
+   "tag": "PILNE",
+   "text": "Zagłosuj już teraz w Guamskich preselekcjach \"Let's Go!\"",
+   "url": "/lets/vote",
+   "page": ""
   }
  ],
  "voteApi": "https://letz-vote.alidupa-zakupy.workers.dev",
