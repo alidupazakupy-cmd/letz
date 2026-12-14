@@ -1,12 +1,6 @@
 {
  "base": "https://pub-9f13c32927234a8780e67b3927f59a99.r2.dev/",
- "seed": "letz",
- "slots": [
-  {
-   "time": "02:49",
-   "track": "tmxmm02v9z80"
-  }
- ],
+ "seed": "27idby",
  "tracks": [
   {
    "id": "tmxmm02v9y3f",
@@ -14,8 +8,7 @@
    "a": "tajemnicza monika",
    "f": "tajemoni-oddentyucie.mp3",
    "d": 180,
-   "on": true,
-   "lock": null
+   "on": true
   },
   {
    "id": "tmxmm02v9z80",
@@ -23,8 +16,7 @@
    "a": "Klaudeliza",
    "f": "klaudeliza-sposnadzi.mp3",
    "d": 213,
-   "on": true,
-   "lock": null
+   "on": true
   },
   {
    "id": "tmxmm02v93bg",
@@ -32,8 +24,13 @@
    "a": "Klaudeliza",
    "f": "klaudeliza-polsop.mp3",
    "d": 222,
-   "on": true,
-   "lock": null
+   "on": true
+  }
+ ],
+ "slots": [
+  {
+   "time": "03:00:00",
+   "track": "tmxmm02v9y3f"
   }
  ]
 }
