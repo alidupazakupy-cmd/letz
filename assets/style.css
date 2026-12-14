@@ -190,10 +190,10 @@ body{padding-bottom:0}
 .opt{position:relative}
 .opt .pic{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;margin-bottom:14px;background:var(--line)}
 .opt .pic img{margin:0;height:100%;border-radius:0;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .4s,filter .4s}
-.opt .cut{position:absolute;left:22px;top:18px;width:calc(100% - 44px);height:auto;margin:0;aspect-ratio:1/1;object-fit:contain;object-position:50% 100%;border-radius:0;pointer-events:none;opacity:0;transform-origin:50% 100%;clip-path:inset(0 round 12px);transition:clip-path .5s cubic-bezier(.2,1.3,.4,1),transform .55s cubic-bezier(.2,1.5,.4,1),opacity .2s}
+.opt .cut{background:none;position:absolute;left:22px;top:18px;width:calc(100% - 44px);height:auto;margin:0;aspect-ratio:1/1;object-fit:contain;object-position:50% 100%;border-radius:0;pointer-events:none;opacity:0;transform-origin:50% 100%;clip-path:inset(0 round 12px);transition:clip-path .5s cubic-bezier(.2,1.3,.4,1),transform .55s cubic-bezier(.2,1.5,.4,1),opacity .2s}
 .opt.fx{z-index:3;border-color:var(--pink);box-shadow:0 16px 36px color-mix(in srgb,var(--pink) 50%,transparent);transform:translateY(-6px) scale(calc(1 + var(--b,0)*.045)) rotate(var(--r,0deg));transform-origin:50% 100%}
 .opt.fx .pic{background:radial-gradient(ellipse at 50% 100%,var(--blue),var(--pink) 72%)}
 .opt.fx:not(.hascut) .pic img{transform:scale(calc(1.06 + var(--b,0)*.06))}
 .opt.hascut.fx .pic img{opacity:.35;filter:blur(2px) saturate(1.3);transform:scale(1.12)}
-.opt.hascut.fx .cut{opacity:1;clip-path:inset(-70% -40% 0 -40% round 12px);transform:translateY(-6%) scale(calc(1.3 + var(--b,0)*.05))}
+.opt.hascut.fx .cut{opacity:1;clip-path:inset(-70% -40% 0 -40% round 12px);transform:scale(calc(1.3 + var(--b,0)*.05))}
 @media (prefers-reduced-motion:reduce){.opt .pic img,.opt .cut{transition:none}}
