@@ -79,8 +79,9 @@ var LISTS=[['bars','Pasek informacyjny na górze',[['tag','Etykieta, np. PILNE']
 ['sched','Ramówka (godziny w formacie 20:30)',[['t','Godzina'],['h','Nazwa programu'],['p','Opis'],['v','Film albo playlista z YouTube o tej godzinie (wklej link do filmu lub playlisty)'],['shuf','Playlista: odtwarzaj w losowej kolejności (shuffle)'],['url','Odnośnik po kliknięciu kwadratu (może być pusty), np. /artykuly/moj-tekst/ albo https://…']],{t:'22:00',h:'Nowy program',p:'Opis',v:'',shuf:false,url:''}],
 ['shows','Programy',[['h','Nazwa'],['p','Opis',1],['url','Odnośnik po kliknięciu kwadratu (może być pusty), np. /artykuly/moj-tekst/ albo https://…']],{h:'Nowy program',p:'Opis',url:''}],
 ['votes','Głosowanie – Destination: Faroe Islands (osoby do wyboru)',[['n','Imię'],['s','Podtytuł'],['img','Zdjęcie'],['cut','Wycięcie postaci (PNG z przezroczystością, opcjonalne)'],['audio','Muzyka po najechaniu (mp3, opcjonalnie)']],{n:'Imię',s:'Podtytuł',img:'',cut:'',audio:''}]];
+LISTS.push(['letsVotes','Drugie głosowanie (/lets/vote/): osoby do wyboru',LISTS[LISTS.length-1][2],LISTS[LISTS.length-1][3]]);
 var IM=[['logo.png','Logo','image/png',640],['hero.jpg','Okno transmisji (wzór z logo)','image/jpeg',1500],['pat.jpg','Tło i pasek (sam wzór)','image/jpeg',1500],['watermark.png','Znak wodny na transmisji (logo w rogu)','image/png',640]];
-var live=[],removedImgs=[],MARK='<!-- letz-panel -->',RES=['admin','assets','artykuly','ramowka','wiadomosci','programy','kontakt'];
+var live=[],removedImgs=[],MARK='<!-- letz-panel -->',RES=['lets','admin','assets','artykuly','ramowka','wiadomosci','programy','kontakt'];
 function pagePath(p){return slugify(p.slug||p.h)+'/index.html'}
 function artPath(a){return 'artykuly/'+slugify(a.slug||a.h)+'/index.html'}
 function vid(){return 'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
@@ -133,20 +134,20 @@ function asset(it,k,lab){var w=el('div'),l=el('label',null,lab),f=el('input'),sv
  rm.onclick=function(){it[k]='';sv.textContent='';rm.style.display='none';dirty=true;msg('Niezapisane zmiany')};
  w.append(l,f,sv,rm);return w}
 function voteKey(){try{return localStorage.getItem('letz_votekey')||''}catch(e){return ''}}
-function voteCard(){var c=el('section','card'),out=el('div'),k=el('input'),kl=el('label',null,'Klucz administratora (ten ustawiony przy instalacji serwera; zostaje tylko w tej przeglądarce)');
- c.append(el('h2',null,'Głosowanie: wyniki i ustawienia'),el('p',null,'Wyniki widzisz tylko tutaj. Odwiedzający widzą jedynie listę osób i przycisk głosowania. Osoby do wyboru dodajesz w sekcji powyżej.'));
- c.append(fld('Adres serwera głosowania, np. https://letz-vote.twojanazwa.workers.dev',C.voteApi,function(v){C.voteApi=v.trim()}));
- k.type='password';k.autocomplete='off';k.value=voteKey();k.oninput=function(){try{localStorage.setItem('letz_votekey',k.value)}catch(e){}};c.append(kl,k);
+function voteCard(two){var c=el('section','card'),out=el('div'),k=el('input'),kl=el('label',null,'Klucz administratora (ten ustawiony przy instalacji serwera; zostaje tylko w tej przeglądarce)');
+ c.append(el('h2',null,two?'Drugie głosowanie: wyniki':'Głosowanie: wyniki i ustawienia'),el('p',null,'Wyniki widzisz tylko tutaj. Odwiedzający widzą jedynie listę osób i przycisk głosowania. Osoby do wyboru dodajesz w sekcji powyżej.'));
+ if(!two)c.append(fld('Adres serwera głosowania, np. https://letz-vote.twojanazwa.workers.dev',C.voteApi,function(v){C.voteApi=v.trim()}));
+ k.type='password';k.autocomplete='off';k.className='vk';k.value=voteKey();k.oninput=function(){try{localStorage.setItem('letz_votekey',k.value)}catch(e){}[].forEach.call(document.querySelectorAll('.vk'),function(x){x.value=k.value})};c.append(kl,k);
  var r=el('div','row'),sh=el('button','p','Pokaż wyniki'),rs=el('button','g s','Wyzeruj głosy');r.append(sh,rs);c.append(r,out);
  function call(path){var api=(C.voteApi||'').trim().replace(/\/$/,'');if(!api){out.textContent='Najpierw wpisz adres serwera głosowania.';return Promise.reject()}
-  return fetch(api+path,{method:'POST',headers:{'X-Admin-Key':k.value}}).then(function(x){if(x.status===401)throw new Error('Zły klucz administratora.');if(!x.ok)throw new Error('Błąd serwera ('+x.status+').');return x.json()})}
+  return fetch(api+(two?'/lets':'')+path,{method:'POST',headers:{'X-Admin-Key':k.value}}).then(function(x){if(x.status===401)throw new Error('Zły klucz administratora.');if(!x.ok)throw new Error('Błąd serwera ('+x.status+').');return x.json()})}
  function show(){out.textContent='Pobieram…';call('/results').then(function(j){var m={},tot=0,rows=[];(j.counts||[]).forEach(function(x){m[x.id]=x.n;tot+=x.n});
-  C.votes.forEach(function(v){rows.push({n:v.n,s:v.s,c:m[v.id]||0});delete m[v.id]});Object.keys(m).forEach(function(id){rows.push({n:'(usunięta opcja)',s:'',c:m[id]})});
+  (two?C.letsVotes:C.votes).forEach(function(v){rows.push({n:v.n,s:v.s,c:m[v.id]||0});delete m[v.id]});Object.keys(m).forEach(function(id){rows.push({n:'(usunięta opcja)',s:'',c:m[id]})});
   rows.sort(function(a,b){return b.c-a.c});out.textContent='';out.append(el('p',null,'Oddanych głosów: '+tot));
   rows.forEach(function(x){var d=el('div','item'),b=el('div');b.style.cssText='height:10px;border-radius:6px;background:var(--pink);margin-top:8px;width:'+(tot?Math.round(x.c/tot*100):0)+'%';
    d.append(el('strong',null,x.n+(x.s?' – '+x.s:'')),el('div',null,x.c+' ('+(tot?Math.round(x.c/tot*100):0)+'%)'),b);out.append(d)})}).catch(function(e){if(e)out.textContent=e.message||'Nie udało się pobrać wyników.'})}
  sh.onclick=show;
- rs.onclick=function(){if(!confirm('Na pewno wyzerować WSZYSTKIE głosy? Tego nie da się cofnąć, a wszyscy będą mogli głosować od nowa.'))return;call('/reset').then(show).catch(function(e){if(e)out.textContent=e.message})};
+ rs.onclick=function(){if(!confirm('Na pewno wyzerować głosy w '+(two?'DRUGIM':'PIERWSZYM')+' głosowaniu? Tego nie da się cofnąć, a wszyscy będą mogli w nim głosować od nowa.'))return;call('/reset').then(show).catch(function(e){if(e)out.textContent=e.message})};
  return c}
 function castCard(){var c=el('section','card'),out=el('div'),k=el('input'),kl=el('label',null,'Klucz administratora serwera castingu (zostaje tylko w tej przeglądarce)');
  c.append(el('h2',null,'Casting: zgłoszenia'),el('p',null,'Tutaj widzisz zgłoszenia z formularza na stronie castingu: nazwę na Discordzie, wiek i opis. Odwiedzający ich nie widzą.'));
@@ -209,8 +210,8 @@ function articlesCard(){var c=el('section','card'),box=el('div'),ml=el('label'),
 function where(it,label){var w=el('div'),s=el('select');s.style.cssText='width:100%;font:inherit;padding:10px;border-radius:10px';
  [['','Wszystkie strony'],['/','Tylko strona główna'],['/ramowka/','Tylko Ramówka'],['/wiadomosci/','Tylko Wiadomości'],['/programy/','Tylko Programy'],['/kontakt/','Tylko Kontakt']].concat((C.pages||[]).filter(function(p){return slugify(p.slug||p.h)}).map(function(p){return ['/'+slugify(p.slug||p.h)+'/','Tylko: '+p.h]})).forEach(function(o){var x=el('option',null,o[1]);x.value=o[0];s.append(x)});
  s.value=it.page||'';s.onchange=function(){it.page=s.value;dirty=true;msg('Niezapisane zmiany')};w.append(el('label',null,label),s);return w}
-var TABS=[['glowna','Strona główna'],['ramowka','Ramówka'],['wiadomosci','Wiadomości'],['artykuly','Artykuły'],['programy','Programy'],['glosowanie','Głosowanie'],['casting','Casting'],['kontakt','Kontakt i stopka'],['strony','Własne strony'],['obrazy','Obrazy']],
-LT={bars:'glowna',tiles:'glowna',sched:'ramowka',news:'wiadomosci',shows:'programy',votes:'glosowanie'};
+var TABS=[['glowna','Strona główna'],['ramowka','Ramówka'],['wiadomosci','Wiadomości'],['artykuly','Artykuły'],['programy','Programy'],['glosowanie','Głosowanie'],['glosowanie2','Głosowanie 2'],['casting','Casting'],['kontakt','Kontakt i stopka'],['strony','Własne strony'],['obrazy','Obrazy']],
+LT={bars:'glowna',tiles:'glowna',sched:'ramowka',news:'wiadomosci',shows:'programy',votes:'glosowanie',letsVotes:'glosowanie2'};
 function tabsUI(ed){var nav=el('nav'),T={},btn={};nav.id='tabs';nav.setAttribute('aria-label','Kategorie');ed.append(nav);
  TABS.forEach(function(t){var b=el('button',null,t[1]);b.type='button';b.onclick=function(){pick(t[0],true)};nav.append(b);btn[t[0]]=b;var d=el('div','tab');d.hidden=true;ed.append(d);T[t[0]]=d});
  function pick(id,scroll){TABS.forEach(function(t){var on=t[0]===id;T[t[0]].hidden=!on;if(on)btn[t[0]].setAttribute('aria-current','true');else btn[t[0]].removeAttribute('aria-current')});
@@ -226,14 +227,19 @@ function build(){var ed=$('ed');ed.textContent='';var T=tabsUI(ed);
    var r=el('div','row');
    [['↑ Wyżej',-1],['↓ Niżej',1]].forEach(function(b){var x=el('button','g s',b[0]);x.onclick=function(){var j=i+b[1];if(j<0||j>=C[L[0]].length)return;var a=C[L[0]];var t=a[i];a[i]=a[j];a[j]=t;dirty=true;msg('Niezapisane zmiany');draw()};r.append(x)});
    var dl=el('button','g s','Usuń');dl.onclick=function(){if(confirm('Usunąć tę pozycję?')){C[L[0]].splice(i,1);dirty=true;msg('Niezapisane zmiany');draw()}};r.append(dl);d.append(r);box.append(d)})}
-  draw();var add=el('button','p','+ Dodaj');add.onclick=function(){var nw=JSON.parse(JSON.stringify(L[3]));if(L[0]==='votes')nw.id=vid();if(L[0]==='news')nw.d=nowLocal();C[L[0]].push(nw);dirty=true;msg('Niezapisane zmiany');draw()};c.append(add);T[LT[L[0]]].append(c)});
- T.glosowanie.append(voteCard());T.casting.append(castCard());T.strony.append(pagesCard());
+  draw();var add=el('button','p','+ Dodaj');add.onclick=function(){var nw=JSON.parse(JSON.stringify(L[3]));if(L[0]==='votes'||L[0]==='letsVotes')nw.id=vid();if(L[0]==='news')nw.d=nowLocal();C[L[0]].push(nw);dirty=true;msg('Niezapisane zmiany');draw()};c.append(add);T[LT[L[0]]].append(c)});
+ T.glosowanie.append(voteCard());
+ var lc=el('section','card'),lg=el('div','imgs'),la=el('a',null,'Otwórz /lets/vote/');la.href='/lets/vote/';la.target='_blank';la.style.color='inherit';
+ lc.append(el('h2',null,'Drugie głosowanie: wygląd'),fld('Tytuł',C.letsTitle,function(v){C.letsTitle=v}),fld('Opis pod tytułem',C.letsDesc,function(v){C.letsDesc=v}),el('p',null,'Nowe logo i tło zapisują się od razu i widać je po około minucie.'),lg,la);
+ [['lets/logo.png','Logo','image/png',640],['lets/bg.jpg','Tło i pasek na dole','image/jpeg',1500]].forEach(function(m){lg.append(imgBox(m))});
+ T.glosowanie2.prepend(lc);T.glosowanie2.append(voteCard(true));T.casting.append(castCard());T.strony.append(pagesCard());
  T.artykuly.prepend(articlesCard());
  [['ramowka','Ramówka'],['wiadomosci','Wiadomości'],['programy','Programy'],['kontakt','Kontakt'],['artykuly','Artykuły']].forEach(function(o){T[o[0]].prepend(offCard(o[0],o[1]))});refreshLinks();
  var c=el('section','card');c.append(el('h2',null,'Obrazy'),el('p',null,'Wybierz nowy plik, aby podmienić obraz. Zapisuje się od razu i widać go na stronie po około minucie.'));
- var g=el('div','imgs');IM.forEach(function(m){var d=el('div'),im=el('img');im.src='/assets/'+m[0]+'?'+Date.now();im.alt='';var l=el('label',null,m[1]),f=el('input');f.type='file';f.accept='image/*';
-  f.onchange=function(){upload(m,f.files[0],im);f.value=''};d.append(im,l,f);g.append(d)});c.append(g);T.obrazy.append(c);T.start()}
-function load(){return gh('content.json?ts='+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){sha=j.sha;C=JSON.parse(dec(j.content));C.texts=C.texts||{};['news','sched','shows','tiles','bars','votes'].forEach(function(k){C[k]=C[k]||[]});C.voteApi=C.voteApi||'';C.castingApi=C.castingApi||'';C.votes.forEach(function(v){if(!v.id)v.id=vid()});C.pages=C.pages||[];C.off=C.off||{};C.artMenu=!!C.artMenu;C.articles=C.articles||[];C.articles.forEach(function(a){if(!a.id)a.id=vid()});live=C.pages.map(pagePath).concat(C.articles.map(artPath))})}
+ var g=el('div','imgs');IM.forEach(function(m){g.append(imgBox(m))});c.append(g);T.obrazy.append(c);T.start()}
+function imgBox(m){var d=el('div'),im=el('img');im.src='/assets/'+m[0]+'?'+Date.now();im.alt='';var l=el('label',null,m[1]),f=el('input');f.type='file';f.accept='image/*';
+  f.onchange=function(){upload(m,f.files[0],im);f.value=''};d.append(im,l,f);return d}
+function load(){return gh('content.json?ts='+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){sha=j.sha;C=JSON.parse(dec(j.content));C.texts=C.texts||{};['news','sched','shows','tiles','bars','votes','letsVotes'].forEach(function(k){C[k]=C[k]||[]});C.voteApi=C.voteApi||'';C.castingApi=C.castingApi||'';C.votes.concat(C.letsVotes).forEach(function(v){if(!v.id)v.id=vid()});C.pages=C.pages||[];C.off=C.off||{};C.artMenu=!!C.artMenu;C.articles=C.articles||[];C.articles.forEach(function(a){if(!a.id)a.id=vid()});live=C.pages.map(pagePath).concat(C.articles.map(artPath))})}
 function put(path,b64,s,note){var body={message:note,content:b64};if(s)body.sha=s;return gh(path,{method:'PUT',body:JSON.stringify(body)})}
 function save(){var b=$('save');b.disabled=true;msg('Zapisuję…');
  function go(retry){return put('content.json',enc(JSON.stringify(C,null,1)),sha,'Aktualizacja treści (panel)').then(function(r){

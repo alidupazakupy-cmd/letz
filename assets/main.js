@@ -109,9 +109,11 @@ function jdLoop(t){var J=JD,b=J.cur,A=J.au;
   else{var p=t/1000*110/60;J.b=Math.pow(1-p%1,2.2);J.n=Math.floor(p)}
   b.style.setProperty('--b',J.b.toFixed(3));b.style.setProperty('--r',((J.n%2?1:-1)*J.b*2).toFixed(2)+'deg')}
  if(b||(A&&!A.paused))J.raf=requestAnimationFrame(jdLoop);else J.raf=0}
-function vote(C){if(location.pathname.replace(/index\.html$/,'').replace(/\/?$/,'/')!=='/vote/')return;
+function vote(C){var here=location.pathname.replace(/index\.html$/,'').replace(/\/?$/,'/'),two=here==='/lets/vote/';if(!two&&here!=='/vote/')return;
+ if(two&&C){var h1=document.querySelector('.intro.sub h1'),p1=document.querySelector('.intro.sub p');if((C.letsTitle||'').trim()){h1.textContent=C.letsTitle;document.title=C.letsTitle+' – Lëtz'}if(p1&&C.letsDesc!=null)p1.textContent=C.letsDesc}
  var host=document.querySelector('main .page');if(!host)return;
- var api=((C&&C.voteApi)||'').trim().replace(/\/$/,''),opts=((C&&C.votes)||[]).filter(function(x){return x&&x.id&&(x.n||'').trim()});
+ var api=((C&&C.voteApi)||'').trim().replace(/\/$/,''),opts=((C&&(two?C.letsVotes:C.votes))||[]).filter(function(x){return x&&x.id&&(x.n||'').trim()});
+ if(two&&api)api+='/lets';
  var box=document.createElement('div');box.className='vote';host.append(box);
  if(!opts.length)return box.append(mk('p','Głosowanie jeszcze się nie rozpoczęło.'));
  if(!api)return box.append(mk('p','Głosowanie jeszcze nie zostało uruchomione.'));
