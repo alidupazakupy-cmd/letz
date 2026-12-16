@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Lëtz Go</title>
+<meta name="description" content="Lëtz Go: telewizja Lëtz na żywo oraz programy i seriale do oglądania, kiedy chcesz.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/icon.png"><meta property="og:title" content="Lëtz Go"><meta property="og:image" content="https://letz.media.pl/go/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/go/go.css"></head><body>
+<header class="top"><a class="lg" href="#tv" aria-label="Lëtz Go"><img src="/go/logo.png" alt="Lëtz Go"></a>
+<nav class="tabs" aria-label="Główna"><a href="#tv" data-t="tv">Lëtz TV</a><a href="#programy" data-t="programy">Programy</a></nav></header>
+
+<section class="view" id="v-tv"><div class="wrap">
+<div class="player"><img src="/assets/hero.jpg" alt=""><span class="live">NA ŻYWO</span><div class="shade"><small data-k="nowLabel" id="nowSmall">Teraz w programie</small><h2 id="nowTitle">–</h2></div><button class="play" id="play" aria-label="Oglądaj transmisję na żywo"><i></i></button></div>
+<h2 class="sec" data-k="schedTitle">Ramówka na dziś</h2><ol class="sched" id="sched"></ol>
+</div></section>
+
+<section class="view" id="v-list"><div class="wrap"><div class="tools"><input id="q" type="search" placeholder="Szukaj programu…" aria-label="Szukaj programu"><div class="chips" id="chips"></div></div><div class="grid" id="grid"></div></div></section>
+
+<section class="view" id="v-detail"></section>
+<footer>Lëtz Go · <a href="/">letz.media.pl</a></footer>
+<script src="/go/render.js"></script><script src="/go/player.js"></script><script src="/go/go.js"></script><script src="/assets/main.js"></script>
+</body></html>

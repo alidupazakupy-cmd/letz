@@ -29,7 +29,7 @@ function start(url,shuf,off){off=off>0?off:0;var t0=Date.now();var box=document.
   wm.style.cssText='position:absolute;inset:auto;top:12px;right:14px;width:15%;max-width:88px;height:auto;object-fit:contain;pointer-events:none;opacity:.92';
   box.append(lv,wm)}
  function rest(){if(!box._orig)return;if(box._msg){removeEventListener('message',box._msg);box._msg=null}box.textContent='';box.classList.remove('on');box._orig.forEach(function(n){box.append(n)})}
- if(!url)return say('Transmisja ruszy wkrótce');
+ box._rest=rest;if(!url)return say('Transmisja ruszy wkrótce');
  var id=ytId(url),pl=ytList(url),ch=/youtube\.com\/(?:embed\/live_stream\?channel=|channel\/)(UC[\w-]+)/.exec(url);
  if(id||ch||pl){var f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+(pl?(id||'videoseries')+'?list='+pl+'&loop=1&autoplay=1':id?id+'?autoplay=1&loop=1&playlist='+id:'live_stream?channel='+ch[1]+'&autoplay=1')+'&rel=0&playsinline=1&enablejsapi=1&controls=0&modestbranding=1&iv_load_policy=3&fs=0&disablekb=1&cc_load_policy=0&origin='+encodeURIComponent(location.origin);f.title='Transmisja Lëtz';f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';
   f.style.cssText='inset:auto;top:-30%;left:0;width:100%;height:160%';
@@ -180,7 +180,7 @@ function casting(C){if(location.pathname.replace(/index\.html$/,'').replace(/\/?
    throw new Error('błąd '+x.st)}).catch(function(){msg.textContent='Nie udało się wysłać zgłoszenia. Spróbuj ponownie.';btn.disabled=false})}}
 function icon(){if(document.querySelector('link[rel~="icon"]'))return;var l=document.createElement('link');l.rel='icon';l.href='/icon.png';document.head.append(l)}
 function init(C){tick();setInterval(tick,30000);
- var p=document.getElementById('play');var cur=null,timer=null;if(p)p.onclick=function(){cur=key(C);start(source(C),shufOf(C),offsetSec(slot(C)));if(source(C)&&!timer)timer=setInterval(function(){var n=key(C);if(source(C)&&n!==cur){cur=n;start(source(C),shufOf(C),offsetSec(slot(C)))}},5000)};
+ var p=document.getElementById('play');var cur=null,timer=null;if(p)p.onclick=function(){cur=key(C);start(source(C),shufOf(C),offsetSec(slot(C)));if(source(C)&&!timer)timer=setInterval(function(){var n=key(C);if(source(C)&&n!==cur){cur=n;if(document.querySelector('.player.on'))start(source(C),shufOf(C),offsetSec(slot(C)))}},5000)};
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
   $$('.sec h2,.strip h2,.sched,.news article,.art-card,.show,.contact div,footer .cols>div').forEach(function(e){e.style.setProperty('--d',Math.min([].indexOf.call(e.parentNode.children,e),6)*80+'ms');e.classList.add('rv');io.observe(e)})}}
