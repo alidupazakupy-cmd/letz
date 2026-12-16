@@ -110,7 +110,7 @@
      ],
      "theme": {
       "bg": "#000000",
-      "accent": "#ae2b33",
+      "accent": "#ee8e32",
       "text": "#ffffff",
       "overlay": 0
      },
@@ -120,6 +120,76 @@
      "titleX": -90,
      "titleY": 75,
      "bgImg": "/go/img/demo1-bg-mxqrlf3r.jpg"
+    },
+    {
+     "name": "Edycja 3",
+     "episodes": [
+      {
+       "t": "RECAP - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/C8B53Ncgb6w?si=Xi3ijgvZfeJFmtkz"
+      },
+      {
+       "t": "RESULTS - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/KDkA2hKTndA?si=zZ0_RhAR9YPdnbjo"
+      }
+     ],
+     "year": "2026",
+     "titleImg": "/go/img/demo1-title-mxqrvqst.png",
+     "bgImg": "/go/img/demo1-bg-mxqrwjnh.jpg",
+     "theme": {
+      "bg": "#260505",
+      "accent": "#a82222",
+      "text": "#ffffff",
+      "overlay": 0
+     },
+     "titleSize": 110,
+     "titleY": 75,
+     "titleX": -90
+    },
+    {
+     "name": "Edycja 2",
+     "episodes": [
+      {
+       "t": "RECAP - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/Qq-FS09XaxU?si=11V95ABlbn-nAg6P"
+      },
+      {
+       "t": "RESULTS - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/RPk7r7OsiMk?si=8wXruMy6zIvxh6BJ"
+      }
+     ],
+     "theme": {
+      "bg": "#739e83",
+      "accent": "#2c552f",
+      "text": "#ffffff",
+      "overlay": 0
+     },
+     "titleImg": "/go/img/demo1-title-mxqs194e.png",
+     "bgImg": "/go/img/demo1-bg-mxqs1lbf.jpg",
+     "year": "2026",
+     "titleSize": 110,
+     "titleY": 75,
+     "titleX": -90
+    },
+    {
+     "name": "Edycja 1",
+     "episodes": [],
+     "theme": {
+      "bg": "#ed9eb6",
+      "accent": "#e0496e",
+      "text": "#ffffff",
+      "overlay": 0
+     },
+     "year": "2025",
+     "titleImg": "/go/img/demo1-title-mxqs8hq8.png",
+     "titleSize": 110,
+     "titleY": 75,
+     "titleX": -90,
+     "bgImg": "/go/img/demo1-bg-mxqs9agz.jpg"
     }
    ],
    "titleSize": 110,
