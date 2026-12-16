@@ -2,7 +2,7 @@
 <html lang="pl"><head><meta charset="utf-8"><title>Panel Lëtz Go</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/go/go.css?v=20261216b">
+<link rel="stylesheet" href="/go/go.css?v=20261216c">
 <style>
 body{background:#f7f1f2;color:#2a1213;--ptx:#2a1213;font:15px/1.4 system-ui,sans-serif;padding-bottom:90px}
 .w{max-width:1280px;margin:0 auto;padding:18px 14px}h1{font-size:22px;margin:0 0 14px}h2{font-size:16px;margin:0 0 10px}
@@ -43,7 +43,7 @@ button.p:hover{filter:brightness(1.08)}
 <div id="ed"></div></div>
 <div class="pv"><div class="box"><h2>Podgląd strony programu</h2><div class="frame" id="pvh"></div><h2 style="margin-top:14px">Podgląd kafelka</h2><div class="cardwrap" id="pvc"></div></div></div></div></div>
 <div class="bar"><button class="p" id="save">Zapisz wszystko</button><span id="st"></span></div>
-<script src="/go/render.js?v=20261216b"></script>
+<script src="/go/render.js?v=20261216c"></script>
 <script>
 var $=function(i){return document.getElementById(i)},mk=GO.mk,LS=localStorage,D={programs:[]},sha='',cur=-1,pend={},prev={},pvS=-1;
 ['repo','tok'].forEach(function(k){var v=LS.getItem('lr_'+k);if(k=='tok'&&!v)v=LS.getItem('letz_token');$(k).value=v||'';$(k).onchange=function(){LS.setItem('lr_'+k,$(k).value.trim())}});
@@ -57,7 +57,7 @@ function u8(s){return btoa(unescape(encodeURIComponent(s)))}function de(s){retur
 var asked={},missing={},fresh=0;
 function res(p){if(prev[p])return prev[p];if(p&&/^\/go\/img\//.test(p)&&!asked[p]&&$('repo').value.trim()&&$('tok').value.trim()){asked[p]=1;
   fetch('https://api.github.com/repos/'+$('repo').value.trim()+'/contents/'+p.slice(1),{headers:{Authorization:'Bearer '+$('tok').value.trim(),Accept:'application/vnd.github.raw+json'}})
-  .then(function(r){if(!r.ok)throw new Error(r.status);return r.blob()}).then(function(bl){return new Promise(function(ok){var fr=new FileReader();fr.onload=function(){ok(fr.result)};fr.readAsDataURL(bl)})})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.blob()}).then(function(bl){var ex=(p.split('.').pop()||'').toLowerCase(),mt={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif'}[ex]||'image/jpeg';bl=new Blob([bl],{type:mt});return new Promise(function(ok){var fr=new FileReader();fr.onload=function(){ok(fr.result)};fr.readAsDataURL(bl)})})
   .then(function(d){prev[p]=d;[].forEach.call(document.querySelectorAll('.img .t'),function(t){if(t.dataset.p===p)t.style.backgroundImage='url("'+d+'")'});clearTimeout(fresh);fresh=setTimeout(preview,50)})
   .catch(function(){missing[p]=1;st('Uwaga: obrazka '+p.split('/').pop()+' nie ma w repozytorium. Wybierz go ponownie.')})}
  return p}
