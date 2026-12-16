@@ -2,6 +2,12 @@ LËTZ – paczka aktualizacji
 ==========================
 
 CO JEST NOWE
+- Lëtz Go: każdy sezon programu może mieć własną szatę graficzną (kolory, tło, logo).
+  W panelu /go/admin/ przy sezonie rozwiń „🎨 Własny wygląd tego sezonu”, zaznacz
+  „Ten sezon ma własne kolory” i ustaw kolory oraz opcjonalnie tło i logo sezonu.
+  Puste pola = wygląd programu. Na stronie programu wygląd zmienia się po kliknięciu
+  zakładki sezonu (także gdy odtwarzacz sam przejdzie do kolejnego sezonu).
+  Podgląd w panelu pokazuje sezon, który właśnie edytujesz.
 - Lëtz Go: animacje jak na stronie głównej (wpadający pasek, wjazd odtwarzacza,
   pływające kształty, pulsujący przycisk play, wjazd kafelków przy przewijaniu).
   Przy włączonym w systemie „ogranicz ruch” animacje się wyłączają.

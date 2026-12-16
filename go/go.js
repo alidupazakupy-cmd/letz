@@ -13,8 +13,16 @@ function listView(){var g=$('grid'),ch=$('chips'),all=on(),tags=[];all.forEach(f
  var q=qs.trim().toLowerCase(),list=all.filter(function(p){return(!tag||p.tag===tag)&&(!q||(p.title+' '+(p.desc||'')+' '+(p.tag||'')).toLowerCase().indexOf(q)>=0)});
  g.textContent='';if(!list.length)return g.append(mk('p','empty',all.length?'Nic nie znaleziono.':'Programy pojawią się wkrótce.'));
  list.forEach(function(p){g.append(GO.card(p))});reveal(g,'.pcard')}
-function detail(p){var v=$('v-detail');v.textContent='';GO.vars(p,document.body);document.title=p.title+' – Lëtz Go';
- v.append(GO.hero(p));var w=mk('div','wrap'),seas=GO.norm(p).filter(function(s){return s&&(s.episodes||[]).length}),si=0,pl=null,now=null;
+function detail(p){var v=$('v-detail');v.textContent='';document.title=p.title+' – Lëtz Go';
+ var seas=GO.norm(p).filter(function(s){return s&&(s.episodes||[]).length}),si=0,pl=null,now=null,sk=GO.skin(p,seas[0]),sig=JSON.stringify([sk.theme,sk.bgImg,sk.titleImg,sk.textTitle]);
+ GO.vars(sk,document.body);var hero=GO.hero(sk);v.append(hero);var w=mk('div','wrap');
+ /* przełączenie sezonu = przełączenie szaty graficznej (kolory, tło, logo) */
+ function applySkin(){var q=GO.skin(p,seas[si]),s2=JSON.stringify([q.theme,q.bgImg,q.titleImg,q.textTitle]);if(s2===sig)return;
+  var old=JSON.parse(sig);sig=s2;GO.vars(q,document.body);GO.vars(q,hero);
+  var bg=hero.querySelector('.dh-bg');
+  if(bg&&old[1]!==q.bgImg){bg.style.opacity=0;setTimeout(function(){if(!q.bgImg){bg.style.backgroundImage='none';bg.style.opacity=1;return}
+   var u=q.bgImg,im=new Image();im.onload=im.onerror=function(){bg.style.backgroundImage='url("'+u+'")';bg.style.opacity=1};im.src=u},260)}
+  var t=hero.querySelector('.ptitle');if(t&&(old[2]!==q.titleImg||old[3]!==q.textTitle)){var nt=GO.title(q,function(x){return x},'h1');t.parentNode.replaceChild(nt,t)}}
  var stage=mk('div','stage');stage.hidden=true;var sw=mk('div','stabs'),eg=mk('div','eg');
  function nextOf(a,b){if(b+1<seas[a].episodes.length)return[a,b+1];if(a+1<seas.length)return[a+1,0];return null}
  function play(a,b,scroll){var e=seas[a].episodes[b];if(!e)return;now=[a,b];if(pl)pl.destroy();stage.textContent='';var nx=nextOf(a,b);
@@ -22,7 +30,7 @@ function detail(p){var v=$('v-detail');v.textContent='';GO.vars(p,document.body)
   if(!pl){stage.append(mk('p','empty','Ten odcinek ma niepoprawny link do YouTube.'));stage.hidden=false;return}
   curPl=pl;stage.append(pl.el);var inf=mk('div','stage-i'),d=mk('div');d.append(mk('h3','',e.t||'Odcinek '+(b+1)));if(e.d)d.append(mk('p','',e.d));inf.append(d);stage.append(inf);stage.hidden=false;
   [].forEach.call(eg.querySelectorAll('.et'),function(x){x.classList.toggle('on',+x.dataset.s===a&&+x.dataset.i===b)});if(scroll)stage.scrollIntoView({behavior:'smooth',block:'start'});pl.el.focus({preventScroll:true})}
- function tiles(){eg.textContent='';var eps=(seas[si]&&seas[si].episodes)||[];
+ function tiles(){applySkin();eg.textContent='';var eps=(seas[si]&&seas[si].episodes)||[];
   [].forEach.call(sw.children,function(x,k){x.classList.toggle('on',k===si)});
   eps.forEach(function(e,i){var a=mk('a','et'),th=mk('div','th'),t=GO.thumb(e);a.href='#'+p.slug;a.dataset.s=si;a.dataset.i=i;if(now&&now[0]===si&&now[1]===i)a.classList.add('on');
    if(t){var im=mk('img');im.src=t;im.alt='';im.loading='lazy';th.append(im)}th.append(mk('span','no','Odc. '+(i+1)));
@@ -32,7 +40,7 @@ function detail(p){var v=$('v-detail');v.textContent='';GO.vars(p,document.body)
  var back=mk('a','back','← Wszystkie programy');back.href='#programy';hb.append(document.createElement('br'),back);
  w.append(stage);
  if(!seas.length)w.append(mk('p','empty','Odcinki pojawią się wkrótce.'));
- else{if(seas.length>1||(seas[0].name||'').trim()){seas.forEach(function(s,k){var b=mk('button','',(s.name||'').trim()||'Sezon '+(k+1));b.type='button';b.onclick=function(){si=k;tiles()};sw.append(b)});w.append(sw)}else w.append(mk('h2','sec','Odcinki'));
+ else{if(seas.length>1||(seas[0].name||'').trim()){seas.forEach(function(s,k){var b=mk('button','',(s.name||'').trim()||'Sezon '+(k+1));b.type='button';if(s.theme&&s.theme.accent)b.style.setProperty('--sa',s.theme.accent);b.onclick=function(){si=k;tiles()};sw.append(b)});w.append(sw)}else w.append(mk('h2','sec','Odcinki'));
   w.append(eg);tiles()}
  v.append(w)}
 function route(){if(curPl){curPl.destroy();curPl=null}var h=decodeURIComponent((location.hash||'#tv').slice(1))||'tv',view='tv',p=null;

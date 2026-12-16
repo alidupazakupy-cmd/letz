@@ -48,7 +48,7 @@ h2.sec{font-size:22px;margin:30px 0 14px}
 .empty{color:var(--muted);padding:30px 0}
 /* strona programu */
 .dh{position:relative;min-height:min(62vh,560px);display:flex;align-items:flex-end;overflow:hidden;background:var(--pbg)}
-.dh-bg{position:absolute;inset:0;background-size:cover;background-position:center top}
+.dh-bg{position:absolute;inset:0;background-size:cover;background-position:center top;transition:opacity .3s ease}
 .dh-ov{position:absolute;inset:0;background:var(--pbg);opacity:var(--ov,.55)}
 .dh-fade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,var(--pbg))}
 .dh-in{position:relative;width:100%;max-width:1160px;margin:0 auto;padding:90px 18px 34px;color:var(--ptx,#fff)}
@@ -99,6 +99,7 @@ footer{max-width:1160px;margin:0 auto;padding:10px 18px 40px;color:var(--muted);
 .gp-eb:hover{background:rgba(255,255,255,.26)!important}.gp-end .gp-eb:last-child:not(:first-child){background:var(--acc,#FF0050)!important;color:var(--acc-ink,#fff)}.gp-end .gp-eb:last-child:not(:first-child) svg{fill:var(--acc-ink,#fff)}
 @media(max-width:640px){.gp-vl,.gp-b[aria-label=Wycisz]{display:none}.gp-big{width:64px;height:64px}.gp-bar{gap:6px;padding:24px 8px 6px}}
 /* sezony i kafelki odcinków */
+.stabs button[style*="--sa"]::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sa);margin-right:8px;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
 .stabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 14px}.stabs button{font:inherit;font-weight:700;font-size:15px;color:var(--ptx,#fff);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:99px;padding:9px 18px;cursor:pointer}
 .stabs button:hover{border-color:var(--acc,var(--red))}.stabs button.on{background:var(--acc,var(--red));color:var(--acc-ink,#fff);border-color:transparent}
 .eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}

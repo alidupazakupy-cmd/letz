@@ -45,7 +45,7 @@ button.p:hover{filter:brightness(1.08)}
 <div class="bar"><button class="p" id="save">Zapisz wszystko</button><span id="st"></span></div>
 <script src="/go/render.js"></script>
 <script>
-var $=function(i){return document.getElementById(i)},mk=GO.mk,LS=localStorage,D={programs:[]},sha='',cur=-1,pend={},prev={};
+var $=function(i){return document.getElementById(i)},mk=GO.mk,LS=localStorage,D={programs:[]},sha='',cur=-1,pend={},prev={},pvS=-1;
 ['repo','tok'].forEach(function(k){var v=LS.getItem('lr_'+k);if(k=='tok'&&!v)v=LS.getItem('letz_token');$(k).value=v||'';$(k).onchange=function(){LS.setItem('lr_'+k,$(k).value.trim())}});
 function st(t){$('st').textContent=t}
 function why(c,m){m=m||'';if(c===401)return 'Token jest zły albo wygasł. Wygeneruj nowy i wklej go w ustawieniach.';
@@ -64,19 +64,19 @@ function res(p){if(prev[p])return prev[p];if(p&&/^\/go\/img\//.test(p)&&!asked[p
 function uid(){return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
 function slugify(s){return (s||'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function P(){return D.programs[cur]}
-function load(){st('Wczytuję programy…');return gh('go/programs.json','GET').then(function(j){sha=j.sha;D=JSON.parse(de(j.content));D.programs=(D.programs||[]).map(function(p){p.seasons=GO.norm(p).map(function(s){return{name:s.name||'',episodes:s.episodes||[]}});delete p.episodes;return p});if(D.programs.length)cur=0;drawAll();st('Wczytano programy.')}).catch(function(e){if(e.st===404){sha='';drawAll();st('Brak go/programs.json – zapis go utworzy.');return}throw e})}
+function load(){st('Wczytuję programy…');return gh('go/programs.json','GET').then(function(j){sha=j.sha;D=JSON.parse(de(j.content));D.programs=(D.programs||[]).map(function(p){p.seasons=GO.norm(p).map(function(s){var o={name:s.name||'',episodes:s.episodes||[]};if(s.theme)o.theme=s.theme;if(s.bgImg)o.bgImg=s.bgImg;if(s.titleImg)o.titleImg=s.titleImg;return o});delete p.episodes;return p});if(D.programs.length)cur=0;drawAll();st('Wczytano programy.')}).catch(function(e){if(e.st===404){sha='';drawAll();st('Brak go/programs.json – zapis go utworzy.');return}throw e})}
 function drawList(){var l=$('plist');l.textContent='';if(!D.programs.length)l.append(mk('p','hint','Brak programów. Dodaj pierwszy.'));
  D.programs.forEach(function(p,i){var r=mk('div','pi'+(i===cur?' on':'')+(p.on===false?' off':'')),b=mk('b','',p.title||'Bez tytułu'),u=mk('button','','↑'),d=mk('button','','↓');u.type=d.type='button';
   u.onclick=function(e){e.stopPropagation();mv(i,-1)};d.onclick=function(e){e.stopPropagation();mv(i,1)};r.onclick=function(){cur=i;drawAll()};r.append(b,u,d);l.append(r)})}
 function mv(i,d){var j=i+d;if(j<0||j>=D.programs.length)return;var a=D.programs;var t=a[i];a[i]=a[j];a[j]=t;if(cur===i)cur=j;else if(cur===j)cur=i;drawAll()}
-function preview(){var p=P();$('pvh').textContent='';$('pvc').textContent='';if(!p)return;$('pvh').append(GO.hero(p,res));$('pvc').append(GO.card(p,res,'#'));GO.vars(p,$('pvh'))}
+function preview(){var p=P();$('pvh').textContent='';$('pvc').textContent='';if(!p)return;var q=GO.skin(p,pvS>=0?(p.seasons||[])[pvS]:null);$('pvh').append(GO.hero(q,res));$('pvc').append(GO.card(p,res,'#'));GO.vars(q,$('pvh'))}
 function fld(label,el,hint){var l=mk('label','',label);var w=mk('div');w.append(l,el);if(hint)w.append(mk('p','hint',hint));return w}
 function inp(type,key,obj,after){var e=document.createElement(type==='area'?'textarea':'input');if(type!=='area')e.type=type;e.value=obj[key]==null?'':obj[key];e.oninput=function(){obj[key]=type==='range'?+e.value:e.value;if(after)after(e);preview();drawList()};return e}
 function proc(file,kind){return new Promise(function(ok,no){var im=new Image(),u=URL.createObjectURL(file);im.onload=function(){var max=kind==='title'?1000:kind==='poster'?960:1920,k=Math.min(1,max/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
  var png=kind==='title',d=c.toDataURL(png?'image/png':'image/jpeg',.84);URL.revokeObjectURL(u);ok({d:d,ext:png?'png':'jpg'})};im.onerror=function(){no(new Error('Nie da się wczytać obrazka'))};im.src=u})}
-function imgf(label,kind,key,hint){var p=P(),w=mk('div','img'),t=mk('div','t'),f=document.createElement('input'),x=mk('button','','Usuń');f.type='file';f.accept='image/*';x.type='button';
+function imgf(label,kind,key,hint,tgt){var p=tgt||P(),pid=P().id,w=mk('div','img'),t=mk('div','t'),f=document.createElement('input'),x=mk('button','','Usuń');f.type='file';f.accept='image/*';x.type='button';
  function show(){t.dataset.p=p[key]||'';t.style.backgroundImage=p[key]?'url("'+res(p[key])+'")':'none'}show();
- f.onchange=function(){if(!f.files[0])return;proc(f.files[0],kind).then(function(r){var path='/go/img/'+p.id+'-'+kind+'-'+Date.now().toString(36)+'.'+r.ext;pend[path]=r.d.split(',')[1];prev[path]=r.d;p[key]=path;show();preview();st('Obrazek dodany – zapisz, żeby go wysłać.')}).catch(function(e){st(e.message)})};
+ f.onchange=function(){if(!f.files[0])return;proc(f.files[0],kind).then(function(r){var path='/go/img/'+pid+'-'+kind+'-'+Date.now().toString(36)+'.'+r.ext;pend[path]=r.d.split(',')[1];prev[path]=r.d;p[key]=path;show();preview();st('Obrazek dodany – zapisz, żeby go wysłać.')}).catch(function(e){st(e.message)})};
  x.onclick=function(){p[key]='';f.value='';show();preview()};w.append(t,f,x);return fld(label,w,hint)}
 function sn(s,k){return (s.name||'').trim()||'Sezon '+(k+1)}
 function epRow(p,si,i){var S=p.seasons,e=S[si].episodes[i],b=mk('div','epx'),h=mk('div','h'),n=mk('b','','Odcinek '+(i+1)),u=mk('button','','↑'),d=mk('button','','↓'),x=mk('button','d','Usuń');[u,d,x].forEach(function(z){z.type='button'});
@@ -88,11 +88,28 @@ function epRow(p,si,i){var S=p.seasons,e=S[si].episodes[i],b=mk('div','epx'),h=m
  return b}
 function sw(si,i,d){var a=P().seasons[si].episodes,j=i+d;if(j<0||j>=a.length)return;var t=a[i];a[i]=a[j];a[j]=t;drawEps()}
 function swS(i,d){var a=P().seasons,j=i+d;if(j<0||j>=a.length)return;var t=a[i];a[i]=a[j];a[j]=t;drawEps()}
+function skinBox(p,s,si){var dt=mk('details','box skin'),sm=mk('summary','',s.theme||s.bgImg||s.titleImg?'🎨 Własny wygląd tego sezonu (włączony)':'🎨 Własny wygląd tego sezonu (jak w programie)');dt.append(sm);dt.style.margin='0 0 10px';
+ if(s.theme||s.bgImg||s.titleImg)dt.open=true;
+ var body=mk('div');dt.append(body);
+ function focus(){if(pvS!==si){pvS=si;preview()}}
+ function draw(){body.textContent='';var on=!!s.theme;
+  var cb=document.createElement('input');cb.type='checkbox';cb.checked=on;cb.style.width='auto';
+  var l=mk('label','');l.style.cssText='display:flex;gap:8px;align-items:center;color:#2a1213;font-size:15px';l.append(cb,document.createTextNode('Ten sezon ma własne kolory'));
+  cb.onchange=function(){if(cb.checked){var t=p.theme||{};s.theme={bg:t.bg||'#14070b',accent:t.accent||'#FF0050',text:t.text||'#ffffff',overlay:t.overlay==null?55:t.overlay}}else delete s.theme;focus();draw();preview()};
+  body.append(l);
+  if(s.theme){var th=s.theme,c=mk('div','row3');
+   c.append(fld('Kolor tła',inp('color','bg',th)),fld('Kolor akcentu',inp('color','accent',th)),fld('Kolor tekstu',inp('color','text',th)));
+   var ov=inp('range','overlay',th,function(x){x.parentNode.querySelector('label').textContent='Przyciemnienie tła: '+x.value+'%'});ov.min=0;ov.max=100;ov.value=th.overlay==null?55:th.overlay;
+   body.append(c,fld('Przyciemnienie tła: '+(th.overlay==null?55:th.overlay)+'%',ov))}
+  body.append(imgf('Tło tego sezonu (puste = tło programu)','bg','bgImg','Zmniejszy się do 1920 px.',s),imgf('Logo / tytuł tego sezonu jako grafika (puste = jak w programie)','title','titleImg','',s));
+  var rs=mk('button','','Wyczyść wygląd sezonu (wróć do wyglądu programu)');rs.type='button';rs.onclick=function(){delete s.theme;delete s.bgImg;delete s.titleImg;focus();draw();preview()};body.append(rs);
+  sm.textContent=(s.theme||s.bgImg||s.titleImg)?'🎨 Własny wygląd tego sezonu (włączony)':'🎨 Własny wygląd tego sezonu (jak w programie)'}
+ draw();dt.addEventListener('input',focus);dt.addEventListener('click',focus);dt.addEventListener('change',function(){sm.textContent=(s.theme||s.bgImg||s.titleImg)?'🎨 Własny wygląd tego sezonu (włączony)':'🎨 Własny wygląd tego sezonu (jak w programie)'});return dt}
 function seasonBox(p,si){var s=p.seasons[si],b=mk('div','sea'),h=mk('div','h'),u=mk('button','','↑'),d=mk('button','','↓'),x=mk('button','d','Usuń sezon'),nm=inp('text','name',s);
  nm.placeholder='Nazwa sezonu, np. Sezon 1 albo Odcinki specjalne';[u,d,x].forEach(function(z){z.type='button'});
  u.onclick=function(){swS(si,-1)};d.onclick=function(){swS(si,1)};
  x.onclick=function(){if(s.episodes.length&&!confirm('Usunąć „'+sn(s,si)+'” razem z '+s.episodes.length+' odcinkami?'))return;p.seasons.splice(si,1);drawEps()};
- h.append(nm,u,d,x);b.append(h);s.episodes.forEach(function(_,i){b.append(epRow(p,si,i))});
+ h.append(nm,u,d,x);b.append(h);b.append(skinBox(p,s,si));s.episodes.forEach(function(_,i){b.append(epRow(p,si,i))});
  var ad=mk('button','','+ Dodaj odcinek'),bulk=mk('button','','+ Wklej wiele linków');ad.type=bulk.type='button';
  ad.onclick=function(){s.episodes.push({t:'',d:'',v:''});drawEps()};
  bulk.onclick=function(){var t=prompt('Wklej linki do YouTube, jeden pod drugim. Każdy stanie się osobnym odcinkiem (tytuły uzupełnisz potem).');if(!t)return;
@@ -117,11 +134,11 @@ function drawEd(){var ed=$('ed');ed.textContent='';var p=P();if(!p)return;
  p.theme=p.theme||{};var th=p.theme,c=mk('div','row3');
  c.append(fld('Kolor tła',inp('color','bg',th)),fld('Kolor akcentu (przyciski)',inp('color','accent',th)),fld('Kolor tekstu',inp('color','text',th)));
  b.append(c,fld('Przyciemnienie tła (kolor tła na obrazku): '+(th.overlay==null?55:th.overlay)+'%',(function(){var e=inp('range','overlay',th,function(x){x.parentNode.querySelector('label').textContent='Przyciemnienie tła (kolor tła na obrazku): '+x.value+'%'});e.min=0;e.max=100;e.value=th.overlay==null?55:th.overlay;return e})()));
- var lab=b.querySelectorAll('label');
+ b.addEventListener('click',function(){if(pvS!==-1){pvS=-1;preview()}});b.addEventListener('input',function(){pvS=-1});
  var cbox=mk('div','box');cbox.append(mk('h2','','Sezony i odcinki'));var el=mk('div');el.id='epl';cbox.append(el);var ad=mk('button','p','+ Dodaj sezon');ad.type='button';ad.onclick=function(){p.seasons.push({name:'Sezon '+(p.seasons.length+1),episodes:[]});drawEps()};cbox.append(ad);
  var del=mk('button','d','Usuń ten program');del.type='button';del.onclick=function(){if(confirm('Usunąć program „'+(p.title||'')+'”?')){D.programs.splice(cur,1);cur=D.programs.length?0:-1;drawAll()}};
  ed.append(a,b,cbox,del);drawEps()}
-function drawAll(){drawList();drawEd();preview()}
+function drawAll(){pvS=-1;drawList();drawEd();preview()}
 $('add').onclick=function(){D.programs.push({id:uid(),slug:'',title:'Nowy program',tag:'',year:'',desc:'',on:true,titleImg:'',textTitle:true,poster:'',bgImg:'',theme:{bg:'#14070b',accent:'#FF0050',text:'#ffffff',overlay:55},seasons:[{name:'Sezon 1',episodes:[]}]});cur=D.programs.length-1;drawAll()};
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function transient(e){return (e.st===409||e.st===422||e.st>=500)&&!/does not match/.test(e.raw||'')}
@@ -133,7 +150,7 @@ $('save').onclick=function(){
  D.programs.forEach(function(p){if(!p.slug)p.slug=slugify(p.title);if(!p.slug||RES.indexOf(p.slug)>=0||seen[p.slug])bad=p;seen[p.slug]=1});
  if(bad)return st('Program „'+(bad.title||'')+'” ma pusty, zajęty albo zarezerwowany adres (nie może być „tv” ani „programy”).');
  if(!$('repo').value.trim()||!$('tok').value.trim()){$('set').open=true;return st('Uzupełnij repo i token w ustawieniach połączenia.')}
- var used={};JSON.stringify(D.programs.map(function(p){return[p.titleImg,p.bgImg,p.poster]})).replace(/\/go\/img\/[^"]+/g,function(m){used[m]=1});
+ var used={};JSON.stringify(D.programs).replace(/\/go\/img\/[^"]+/g,function(m){used[m]=1});
  var lost=Object.keys(used).filter(function(k){return !pend[k]&&missing[k]});
  if(lost.length)return st('Tego obrazka nie ma w repozytorium ('+lost[0].split('/').pop()+'). Wybierz plik ponownie albo kliknij „Usuń” przy obrazku, i zapisz jeszcze raz.');
  var files=Object.keys(pend).filter(function(k){return used[k]}),n=0,btn=$('save');btn.disabled=true;

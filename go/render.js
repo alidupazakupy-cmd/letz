@@ -12,6 +12,13 @@ function vars(p,el){var t=p.theme||{},a=t.accent||'#FF0050';el.style.setProperty
  el.style.setProperty('--ptx',t.text||'#ffffff');el.style.setProperty('--ov',String((t.overlay==null?55:t.overlay)/100))}
 function unvars(el){KEYS.forEach(function(k){el.style.removeProperty(k)})}
 function norm(p){if(p.seasons&&p.seasons.length)return p.seasons;var by={},out=[];(p.episodes||[]).forEach(function(e){var k=(e.s||'').trim();if(!by[k]){by[k]={name:k,episodes:[]};out.push(by[k])}by[k].episodes.push(e)});return out}
+/* wygląd sezonu: sezon może nadpisać kolory, tło i grafikę tytułu programu (puste pole = jak w programie) */
+function skin(p,s){if(!s||!p)return p;var q=Object.assign({},p);
+ if(s.theme)q.theme=Object.assign({},p.theme||{},s.theme);
+ if(s.bgImg)q.bgImg=s.bgImg;
+ if(s.titleImg){q.titleImg=s.titleImg;q.textTitle=false}
+ return q}
+function hasSkin(s){return !!(s&&(s.theme||s.bgImg||s.titleImg))}
 function count(p){return norm(p).reduce(function(n,s){return n+(s.episodes||[]).length},0)}
 function ttl(p,res,tag){if(p.titleImg&&!p.textTitle){var i=mk('img','ptitle');i.src=res(p.titleImg);i.alt=p.title||'';i.onerror=function(){var t=mk(tag||'div','ptitle txt',p.title||'Bez tytułu');if(i.parentNode)i.parentNode.replaceChild(t,i)};return i}return mk(tag||'div','ptitle txt',p.title||'Bez tytułu')}
 function card(p,res,href){res=res||function(x){return x};var a=mk('a','pcard');a.href=href||'#'+p.slug;vars(p,a);
@@ -22,5 +29,5 @@ function hero(p,res){res=res||function(x){return x};var d=mk('div','dh');vars(p,
  var in_=mk('div','dh-in');in_.append(ttl(p,res,'h1'));var m=mk('div','dh-meta');
  [p.tag,p.year,count(p)?count(p)+' odc.':''].forEach(function(x){if(x)m.append(mk('span','chip',x))});
  if(m.children.length)in_.append(m);if(p.desc)in_.append(mk('p','dh-desc',p.desc));d.append(in_);return d}
-w.GO={norm:norm,count:count,mk:mk,yt:yt,embed:embed,thumb:thumb,ink:ink,vars:vars,unvars:unvars,card:card,hero:hero,title:ttl}
+w.GO={skin:skin,hasSkin:hasSkin,norm:norm,count:count,mk:mk,yt:yt,embed:embed,thumb:thumb,ink:ink,vars:vars,unvars:unvars,card:card,hero:hero,title:ttl}
 })(window);
