@@ -60,11 +60,12 @@
       "text": "#ffffff",
       "overlay": 0
      },
+     "bgImg": "/go/img/demo1-bg-mxqqikgf.jpg",
+     "titleImg": "/go/img/demo1-title-mxqqi0za.png",
+     "titleSize": 110,
      "titleX": -90,
      "titleY": 75,
-     "titleSize": 110,
-     "titleImg": "/go/img/demo1-title-mxqqi0za.png",
-     "bgImg": "/go/img/demo1-bg-mxqqikgf.jpg"
+     "year": "2026"
     },
     {
      "name": "Edycja 5",
@@ -73,19 +74,52 @@
        "t": "RECAP - Grand Final",
        "d": "",
        "v": "https://youtu.be/tmOFnGErrjA?si=pFOhPDDzVwotSkjC"
+      },
+      {
+       "t": "FULL SHOW - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/VfX3nacjj7k?si=wAG7RWN7OR9LHoGZ"
       }
      ],
-     "titleImg": "/go/img/demo1-title-mxqr6o49.png",
-     "titleSize": 110,
-     "titleY": 75,
-     "titleX": -90,
      "theme": {
       "bg": "#24050a",
       "accent": "#95013f",
       "text": "#ffffff",
       "overlay": 0
      },
-     "bgImg": "/go/img/demo1-bg-mxqqyw59.jpg"
+     "bgImg": "/go/img/demo1-bg-mxqqyw59.jpg",
+     "titleImg": "/go/img/demo1-title-mxqr6o49.png",
+     "titleSize": 110,
+     "titleX": -90,
+     "titleY": 75,
+     "year": "2026"
+    },
+    {
+     "name": "Edycja 4",
+     "episodes": [
+      {
+       "t": "RECAP - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/7WuhHFecpLw?si=6M_8FJEnL6ZoCHhh"
+      },
+      {
+       "t": "FULL SHOW - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/MdxZcCmBVls?si=qnEgU5Xamby5uguo"
+      }
+     ],
+     "theme": {
+      "bg": "#000000",
+      "accent": "#ae2b33",
+      "text": "#ffffff",
+      "overlay": 0
+     },
+     "year": "2026",
+     "titleImg": "/go/img/demo1-title-mxqrjzey.png",
+     "titleSize": 110,
+     "titleX": -90,
+     "titleY": 75,
+     "bgImg": "/go/img/demo1-bg-mxqrlf3r.jpg"
     }
    ],
    "titleSize": 110,
