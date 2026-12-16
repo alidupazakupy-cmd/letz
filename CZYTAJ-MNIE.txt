@@ -8,6 +8,8 @@ CO JEST NOWE
   Puste pola = wygląd programu. Na stronie programu wygląd zmienia się po kliknięciu
   zakładki sezonu (także gdy odtwarzacz sam przejdzie do kolejnego sezonu).
   Podgląd w panelu pokazuje sezon, który właśnie edytujesz.
+- Lëtz Go: położenie logo programu (do lewej / na środku / do prawej) i jego rozmiar.
+  Ustawiasz w panelu w „Wygląd programu”, a dla sezonu w jego sekcji wyglądu.
 - Lëtz Go: animacje jak na stronie głównej (wpadający pasek, wjazd odtwarzacza,
   pływające kształty, pulsujący przycisk play, wjazd kafelków przy przewijaniu).
   Przy włączonym w systemie „ogranicz ruch” animacje się wyłączają.

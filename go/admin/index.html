@@ -64,7 +64,7 @@ function res(p){if(prev[p])return prev[p];if(p&&/^\/go\/img\//.test(p)&&!asked[p
 function uid(){return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
 function slugify(s){return (s||'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function P(){return D.programs[cur]}
-function load(){st('Wczytuję programy…');return gh('go/programs.json','GET').then(function(j){sha=j.sha;D=JSON.parse(de(j.content));D.programs=(D.programs||[]).map(function(p){p.seasons=GO.norm(p).map(function(s){var o={name:s.name||'',episodes:s.episodes||[]};if(s.theme)o.theme=s.theme;if(s.bgImg)o.bgImg=s.bgImg;if(s.titleImg)o.titleImg=s.titleImg;return o});delete p.episodes;return p});if(D.programs.length)cur=0;drawAll();st('Wczytano programy.')}).catch(function(e){if(e.st===404){sha='';drawAll();st('Brak go/programs.json – zapis go utworzy.');return}throw e})}
+function load(){st('Wczytuję programy…');return gh('go/programs.json','GET').then(function(j){sha=j.sha;D=JSON.parse(de(j.content));D.programs=(D.programs||[]).map(function(p){p.seasons=GO.norm(p).map(function(s){var o={name:s.name||'',episodes:s.episodes||[]};if(s.theme)o.theme=s.theme;if(s.bgImg)o.bgImg=s.bgImg;if(s.titleImg)o.titleImg=s.titleImg;if(s.titleAlign)o.titleAlign=s.titleAlign;if(s.titleSize)o.titleSize=s.titleSize;return o});delete p.episodes;return p});if(D.programs.length)cur=0;drawAll();st('Wczytano programy.')}).catch(function(e){if(e.st===404){sha='';drawAll();st('Brak go/programs.json – zapis go utworzy.');return}throw e})}
 function drawList(){var l=$('plist');l.textContent='';if(!D.programs.length)l.append(mk('p','hint','Brak programów. Dodaj pierwszy.'));
  D.programs.forEach(function(p,i){var r=mk('div','pi'+(i===cur?' on':'')+(p.on===false?' off':'')),b=mk('b','',p.title||'Bez tytułu'),u=mk('button','','↑'),d=mk('button','','↓');u.type=d.type='button';
   u.onclick=function(e){e.stopPropagation();mv(i,-1)};d.onclick=function(e){e.stopPropagation();mv(i,1)};r.onclick=function(){cur=i;drawAll()};r.append(b,u,d);l.append(r)})}
@@ -88,8 +88,13 @@ function epRow(p,si,i){var S=p.seasons,e=S[si].episodes[i],b=mk('div','epx'),h=m
  return b}
 function sw(si,i,d){var a=P().seasons[si].episodes,j=i+d;if(j<0||j>=a.length)return;var t=a[i];a[i]=a[j];a[j]=t;drawEps()}
 function swS(i,d){var a=P().seasons,j=i+d;if(j<0||j>=a.length)return;var t=a[i];a[i]=a[j];a[j]=t;drawEps()}
-function skinBox(p,s,si){var dt=mk('details','box skin'),sm=mk('summary','',s.theme||s.bgImg||s.titleImg?'🎨 Własny wygląd tego sezonu (włączony)':'🎨 Własny wygląd tego sezonu (jak w programie)');dt.append(sm);dt.style.margin='0 0 10px';
- if(s.theme||s.bgImg||s.titleImg)dt.open=true;
+function posCtl(o,inherit){var sel=document.createElement('select'),opts=[['left','Do lewej'],['center','Na środku'],['right','Do prawej']];if(inherit)opts.unshift(['','Jak w programie']);
+ opts.forEach(function(x){var e=document.createElement('option');e.value=x[0];e.textContent=x[1];sel.append(e)});sel.value=o.titleAlign||(inherit?'':'left');
+ sel.onchange=function(){if(sel.value)o.titleAlign=sel.value;else delete o.titleAlign;preview()};
+ var rg=inp('range','titleSize',o,function(x){x.parentNode.querySelector('label').textContent='Rozmiar logo: '+x.value+'%'});rg.min=40;rg.max=160;rg.step=5;rg.value=o.titleSize||100;
+ var r=mk('div','row');r.append(fld('Położenie logo',sel),fld('Rozmiar logo: '+(o.titleSize||100)+'%',rg));return r}
+function skinBox(p,s,si){var dt=mk('details','box skin'),sm=mk('summary','',GO.hasSkin(s)?'🎨 Własny wygląd tego sezonu (włączony)':'🎨 Własny wygląd tego sezonu (jak w programie)');dt.append(sm);dt.style.margin='0 0 10px';
+ if(GO.hasSkin(s))dt.open=true;
  var body=mk('div');dt.append(body);
  function focus(){if(pvS!==si){pvS=si;preview()}}
  function draw(){body.textContent='';var on=!!s.theme;
@@ -101,10 +106,10 @@ function skinBox(p,s,si){var dt=mk('details','box skin'),sm=mk('summary','',s.th
    c.append(fld('Kolor tła',inp('color','bg',th)),fld('Kolor akcentu',inp('color','accent',th)),fld('Kolor tekstu',inp('color','text',th)));
    var ov=inp('range','overlay',th,function(x){x.parentNode.querySelector('label').textContent='Przyciemnienie tła: '+x.value+'%'});ov.min=0;ov.max=100;ov.value=th.overlay==null?55:th.overlay;
    body.append(c,fld('Przyciemnienie tła: '+(th.overlay==null?55:th.overlay)+'%',ov))}
-  body.append(imgf('Tło tego sezonu (puste = tło programu)','bg','bgImg','Zmniejszy się do 1920 px.',s),imgf('Logo / tytuł tego sezonu jako grafika (puste = jak w programie)','title','titleImg','',s));
-  var rs=mk('button','','Wyczyść wygląd sezonu (wróć do wyglądu programu)');rs.type='button';rs.onclick=function(){delete s.theme;delete s.bgImg;delete s.titleImg;focus();draw();preview()};body.append(rs);
-  sm.textContent=(s.theme||s.bgImg||s.titleImg)?'🎨 Własny wygląd tego sezonu (włączony)':'🎨 Własny wygląd tego sezonu (jak w programie)'}
- draw();dt.addEventListener('input',focus);dt.addEventListener('click',focus);dt.addEventListener('change',function(){sm.textContent=(s.theme||s.bgImg||s.titleImg)?'🎨 Własny wygląd tego sezonu (włączony)':'🎨 Własny wygląd tego sezonu (jak w programie)'});return dt}
+  body.append(imgf('Tło tego sezonu (puste = tło programu)','bg','bgImg','Zmniejszy się do 1920 px.',s),imgf('Logo / tytuł tego sezonu jako grafika (puste = jak w programie)','title','titleImg','',s),posCtl(s,true));
+  var rs=mk('button','','Wyczyść wygląd sezonu (wróć do wyglądu programu)');rs.type='button';rs.onclick=function(){delete s.theme;delete s.bgImg;delete s.titleImg;delete s.titleAlign;delete s.titleSize;focus();draw();preview()};body.append(rs);
+  sm.textContent=(GO.hasSkin(s))?'🎨 Własny wygląd tego sezonu (włączony)':'🎨 Własny wygląd tego sezonu (jak w programie)'}
+ draw();dt.addEventListener('input',focus);dt.addEventListener('click',focus);dt.addEventListener('change',function(){sm.textContent=(GO.hasSkin(s))?'🎨 Własny wygląd tego sezonu (włączony)':'🎨 Własny wygląd tego sezonu (jak w programie)'});return dt}
 function seasonBox(p,si){var s=p.seasons[si],b=mk('div','sea'),h=mk('div','h'),u=mk('button','','↑'),d=mk('button','','↓'),x=mk('button','d','Usuń sezon'),nm=inp('text','name',s);
  nm.placeholder='Nazwa sezonu, np. Sezon 1 albo Odcinki specjalne';[u,d,x].forEach(function(z){z.type='button'});
  u.onclick=function(){swS(si,-1)};d.onclick=function(){swS(si,1)};
@@ -130,7 +135,7 @@ function drawEd(){var ed=$('ed');ed.textContent='';var p=P();if(!p)return;
  var b=mk('div','box');b.append(mk('h2','','Wygląd programu'));
  var tc=document.createElement('input');tc.type='checkbox';tc.checked=!!p.textTitle;tc.style.width='auto';tc.onchange=function(){p.textTitle=tc.checked;preview()};
  var tl=mk('label','');tl.style.cssText='display:flex;gap:8px;align-items:center;color:#2a1213;font-size:15px';tl.append(tc,document.createTextNode('Pokaż tytuł jako tekst (nawet jeśli jest grafika)'));
- b.append(imgf('Tytuł jako grafika (logo programu, najlepiej PNG z przezroczystym tłem)','title','titleImg'),tl,imgf('Tło strony programu (szeroki obraz)','bg','bgImg','Zmniejszy się do 1920 px.'),imgf('Kafelek na liście (16:9, jeśli pusty użyje tła)','poster','poster'));
+ b.append(imgf('Tytuł jako grafika (logo programu, najlepiej PNG z przezroczystym tłem)','title','titleImg'),tl,imgf('Tło strony programu (szeroki obraz)','bg','bgImg','Zmniejszy się do 1920 px.'),imgf('Kafelek na liście (16:9, jeśli pusty użyje tła)','poster','poster'),posCtl(p,false));
  p.theme=p.theme||{};var th=p.theme,c=mk('div','row3');
  c.append(fld('Kolor tła',inp('color','bg',th)),fld('Kolor akcentu (przyciski)',inp('color','accent',th)),fld('Kolor tekstu',inp('color','text',th)));
  b.append(c,fld('Przyciemnienie tła (kolor tła na obrazku): '+(th.overlay==null?55:th.overlay)+'%',(function(){var e=inp('range','overlay',th,function(x){x.parentNode.querySelector('label').textContent='Przyciemnienie tła (kolor tła na obrazku): '+x.value+'%'});e.min=0;e.max=100;e.value=th.overlay==null?55:th.overlay;return e})()));
