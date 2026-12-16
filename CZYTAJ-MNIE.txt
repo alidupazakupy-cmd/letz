@@ -8,7 +8,7 @@ CO JEST NOWE
   Puste pola = wygląd programu. Na stronie programu wygląd zmienia się po kliknięciu
   zakładki sezonu (także gdy odtwarzacz sam przejdzie do kolejnego sezonu).
   Podgląd w panelu pokazuje sezon, który właśnie edytujesz.
-- Lëtz Go: położenie logo programu (do lewej / na środku / do prawej) i jego rozmiar.
+- Lëtz Go: położenie logo programu (do lewej / na środku / do prawej) jego rozmiar oraz dowolne przesunięcie (w prawo/lewo i w dół/górę).
   Ustawiasz w panelu w „Wygląd programu”, a dla sezonu w jego sekcji wyglądu.
 - Lëtz Go: animacje jak na stronie głównej (wpadający pasek, wjazd odtwarzacza,
   pływające kształty, pulsujący przycisk play, wjazd kafelków przy przewijaniu).
@@ -38,3 +38,5 @@ Przy wgrywaniu pomiń te trzy pliki (zostaw te z repozytorium).
 
 USUNIĘTE
 assets/gowno kurwa kasuj to.js (pusty plik z nazwą „kasuj to”).
+
+Po wgraniu odśwież stronę Go przez Ctrl+Shift+R. Pliki go.css, render.js, go.js i player.js mają teraz numer wersji w linku (?v=...), więc przy kolejnych aktualizacjach zmieniaj ten numer w go/index.html i go/admin/index.html, żeby przeglądarka pobrała nowe pliki.

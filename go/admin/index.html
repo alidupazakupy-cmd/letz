@@ -2,7 +2,7 @@
 <html lang="pl"><head><meta charset="utf-8"><title>Panel Lëtz Go</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/go/go.css">
+<link rel="stylesheet" href="/go/go.css?v=20261216b">
 <style>
 body{background:#f7f1f2;color:#2a1213;--ptx:#2a1213;font:15px/1.4 system-ui,sans-serif;padding-bottom:90px}
 .w{max-width:1280px;margin:0 auto;padding:18px 14px}h1{font-size:22px;margin:0 0 14px}h2{font-size:16px;margin:0 0 10px}
@@ -43,7 +43,7 @@ button.p:hover{filter:brightness(1.08)}
 <div id="ed"></div></div>
 <div class="pv"><div class="box"><h2>Podgląd strony programu</h2><div class="frame" id="pvh"></div><h2 style="margin-top:14px">Podgląd kafelka</h2><div class="cardwrap" id="pvc"></div></div></div></div></div>
 <div class="bar"><button class="p" id="save">Zapisz wszystko</button><span id="st"></span></div>
-<script src="/go/render.js"></script>
+<script src="/go/render.js?v=20261216b"></script>
 <script>
 var $=function(i){return document.getElementById(i)},mk=GO.mk,LS=localStorage,D={programs:[]},sha='',cur=-1,pend={},prev={},pvS=-1;
 ['repo','tok'].forEach(function(k){var v=LS.getItem('lr_'+k);if(k=='tok'&&!v)v=LS.getItem('letz_token');$(k).value=v||'';$(k).onchange=function(){LS.setItem('lr_'+k,$(k).value.trim())}});
@@ -64,7 +64,7 @@ function res(p){if(prev[p])return prev[p];if(p&&/^\/go\/img\//.test(p)&&!asked[p
 function uid(){return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
 function slugify(s){return (s||'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function P(){return D.programs[cur]}
-function load(){st('Wczytuję programy…');return gh('go/programs.json','GET').then(function(j){sha=j.sha;D=JSON.parse(de(j.content));D.programs=(D.programs||[]).map(function(p){p.seasons=GO.norm(p).map(function(s){var o={name:s.name||'',episodes:s.episodes||[]};if(s.theme)o.theme=s.theme;if(s.bgImg)o.bgImg=s.bgImg;if(s.titleImg)o.titleImg=s.titleImg;if(s.titleAlign)o.titleAlign=s.titleAlign;if(s.titleSize)o.titleSize=s.titleSize;return o});delete p.episodes;return p});if(D.programs.length)cur=0;drawAll();st('Wczytano programy.')}).catch(function(e){if(e.st===404){sha='';drawAll();st('Brak go/programs.json – zapis go utworzy.');return}throw e})}
+function load(){st('Wczytuję programy…');return gh('go/programs.json','GET').then(function(j){sha=j.sha;D=JSON.parse(de(j.content));D.programs=(D.programs||[]).map(function(p){p.seasons=GO.norm(p).map(function(s){var o={name:s.name||'',episodes:s.episodes||[]};if(s.theme)o.theme=s.theme;if(s.bgImg)o.bgImg=s.bgImg;if(s.titleImg)o.titleImg=s.titleImg;if(s.titleAlign)o.titleAlign=s.titleAlign;if(s.titleSize)o.titleSize=s.titleSize;if(s.titleX!=null)o.titleX=s.titleX;if(s.titleY!=null)o.titleY=s.titleY;return o});delete p.episodes;return p});if(D.programs.length)cur=0;drawAll();st('Wczytano programy.')}).catch(function(e){if(e.st===404){sha='';drawAll();st('Brak go/programs.json – zapis go utworzy.');return}throw e})}
 function drawList(){var l=$('plist');l.textContent='';if(!D.programs.length)l.append(mk('p','hint','Brak programów. Dodaj pierwszy.'));
  D.programs.forEach(function(p,i){var r=mk('div','pi'+(i===cur?' on':'')+(p.on===false?' off':'')),b=mk('b','',p.title||'Bez tytułu'),u=mk('button','','↑'),d=mk('button','','↓');u.type=d.type='button';
   u.onclick=function(e){e.stopPropagation();mv(i,-1)};d.onclick=function(e){e.stopPropagation();mv(i,1)};r.onclick=function(){cur=i;drawAll()};r.append(b,u,d);l.append(r)})}
@@ -92,7 +92,10 @@ function posCtl(o,inherit){var sel=document.createElement('select'),opts=[['left
  opts.forEach(function(x){var e=document.createElement('option');e.value=x[0];e.textContent=x[1];sel.append(e)});sel.value=o.titleAlign||(inherit?'':'left');
  sel.onchange=function(){if(sel.value)o.titleAlign=sel.value;else delete o.titleAlign;preview()};
  var rg=inp('range','titleSize',o,function(x){x.parentNode.querySelector('label').textContent='Rozmiar logo: '+x.value+'%'});rg.min=40;rg.max=160;rg.step=5;rg.value=o.titleSize||100;
- var r=mk('div','row');r.append(fld('Położenie logo',sel),fld('Rozmiar logo: '+(o.titleSize||100)+'%',rg));return r}
+ var r=mk('div','row');r.append(fld('Położenie logo',sel),fld('Rozmiar logo: '+(o.titleSize||100)+'%',rg));
+ function sl(key,lab,min,max){var e=inp('range',key,o,function(x){x.parentNode.querySelector('label').textContent=lab+': '+x.value+' px'});e.min=min;e.max=max;e.step=5;e.value=o[key]||0;return fld(lab+': '+(o[key]||0)+' px',e)}
+ var r2=mk('div','row');r2.append(sl('titleX','Przesuń w prawo / lewo',-500,500),sl('titleY','Przesuń w dół / górę',-250,250));
+ var w=mk('div');w.append(r,r2);return w}
 function skinBox(p,s,si){var dt=mk('details','box skin'),sm=mk('summary','',GO.hasSkin(s)?'🎨 Własny wygląd tego sezonu (włączony)':'🎨 Własny wygląd tego sezonu (jak w programie)');dt.append(sm);dt.style.margin='0 0 10px';
  if(GO.hasSkin(s))dt.open=true;
  var body=mk('div');dt.append(body);
@@ -107,7 +110,7 @@ function skinBox(p,s,si){var dt=mk('details','box skin'),sm=mk('summary','',GO.h
    var ov=inp('range','overlay',th,function(x){x.parentNode.querySelector('label').textContent='Przyciemnienie tła: '+x.value+'%'});ov.min=0;ov.max=100;ov.value=th.overlay==null?55:th.overlay;
    body.append(c,fld('Przyciemnienie tła: '+(th.overlay==null?55:th.overlay)+'%',ov))}
   body.append(imgf('Tło tego sezonu (puste = tło programu)','bg','bgImg','Zmniejszy się do 1920 px.',s),imgf('Logo / tytuł tego sezonu jako grafika (puste = jak w programie)','title','titleImg','',s),posCtl(s,true));
-  var rs=mk('button','','Wyczyść wygląd sezonu (wróć do wyglądu programu)');rs.type='button';rs.onclick=function(){delete s.theme;delete s.bgImg;delete s.titleImg;delete s.titleAlign;delete s.titleSize;focus();draw();preview()};body.append(rs);
+  var rs=mk('button','','Wyczyść wygląd sezonu (wróć do wyglądu programu)');rs.type='button';rs.onclick=function(){delete s.theme;delete s.bgImg;delete s.titleImg;delete s.titleAlign;delete s.titleSize;delete s.titleX;delete s.titleY;focus();draw();preview()};body.append(rs);
   sm.textContent=(GO.hasSkin(s))?'🎨 Własny wygląd tego sezonu (włączony)':'🎨 Własny wygląd tego sezonu (jak w programie)'}
  draw();dt.addEventListener('input',focus);dt.addEventListener('click',focus);dt.addEventListener('change',function(){sm.textContent=(GO.hasSkin(s))?'🎨 Własny wygląd tego sezonu (włączony)':'🎨 Własny wygląd tego sezonu (jak w programie)'});return dt}
 function seasonBox(p,si){var s=p.seasons[si],b=mk('div','sea'),h=mk('div','h'),u=mk('button','','↑'),d=mk('button','','↓'),x=mk('button','d','Usuń sezon'),nm=inp('text','name',s);
