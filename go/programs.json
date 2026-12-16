@@ -2,19 +2,19 @@
  "programs": [
   {
    "id": "demo1",
-   "slug": "letz-talk",
-   "title": "Lëtz Talk!",
-   "tag": "Program śniadaniowy",
+   "slug": "eursc-sc",
+   "title": "Europe Song Contest: Second Chance",
+   "tag": "Konkurs",
    "year": "2026",
    "desc": "Program śniadaniowy. ",
    "on": true,
-   "titleImg": "/go/img/demo1-title-mxqoo2ew.png",
+   "titleImg": "/go/img/demo1-title-mxqpgtpz.png",
    "textTitle": false,
-   "poster": "/go/img/demo1-poster-mxqoovfz.jpg",
-   "bgImg": "/go/img/demo1-bg-mxqootab.jpg",
+   "poster": "/go/img/demo1-poster-mxqpc9sr.jpg",
+   "bgImg": "/go/img/demo1-bg-mxqpc7th.jpg",
    "theme": {
-    "bg": "#4a1089",
-    "accent": "#bd80ff",
+    "bg": "#60a25c",
+    "accent": "#113e3c",
     "text": "#ffffff",
     "overlay": 0
    },
@@ -28,7 +28,9 @@
        "v": "https://youtu.be/wY2nGoJS27c",
        "th": ""
       }
-     ]
+     ],
+     "titleImg": "",
+     "bgImg": ""
     }
    ]
   }
