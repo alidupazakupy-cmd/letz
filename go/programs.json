@@ -8,7 +8,7 @@
    "year": "2026",
    "desc": "Program śniadaniowy. ",
    "on": true,
-   "titleImg": "/go/img/demo1-title-mxqpgtpz.png",
+   "titleImg": "/go/img/demo1-title-mxqppkjw.png",
    "textTitle": false,
    "poster": "/go/img/demo1-poster-mxqpc9sr.jpg",
    "bgImg": "/go/img/demo1-bg-mxqpc7th.jpg",
@@ -28,11 +28,43 @@
        "v": "https://youtu.be/wY2nGoJS27c",
        "th": ""
       }
-     ],
-     "titleImg": "",
-     "bgImg": ""
+     ]
     }
-   ]
+   ],
+   "titleSize": 160,
+   "titleAlign": "left"
+  },
+  {
+   "id": "pmxqpm0j5io0",
+   "slug": "letz-talk",
+   "title": "Lëtz Talk!",
+   "tag": "Program śniadaniowy",
+   "year": "2026",
+   "desc": "Prowadzony przez Ize Kisio Program śniadaniowy.",
+   "on": true,
+   "titleImg": "/go/img/pmxqpm0j5io0-title-mxqpnm3c.png",
+   "textTitle": false,
+   "poster": "/go/img/pmxqpm0j5io0-poster-mxqpnfvq.jpg",
+   "bgImg": "/go/img/pmxqpm0j5io0-bg-mxqpnbss.jpg",
+   "theme": {
+    "bg": "#4c108d",
+    "accent": "#ff2a59",
+    "text": "#ffffff",
+    "overlay": 0
+   },
+   "seasons": [
+    {
+     "name": "Sezon 1",
+     "episodes": [
+      {
+       "t": "Odcinek 1",
+       "d": "Tajemnicza Monika naprzeciw Sandry S.",
+       "v": "https://youtu.be/wY2nGoJS27c?si=hToRg7ic7vFdPyuh"
+      }
+     ]
+    }
+   ],
+   "titleSize": 100
   }
  ]
 }
