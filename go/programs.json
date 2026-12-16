@@ -177,7 +177,18 @@
     },
     {
      "name": "Edycja 1",
-     "episodes": [],
+     "episodes": [
+      {
+       "t": "RECAP - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/OiqnV4tLvbQ?si=ZIDQCuDbRHeepeHA"
+      },
+      {
+       "t": "RESULTS - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/ruk3oJXDEm8?si=gWGrLbMIVlW3onN7"
+      }
+     ],
      "theme": {
       "bg": "#ed9eb6",
       "accent": "#e0496e",
