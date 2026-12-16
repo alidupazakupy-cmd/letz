@@ -31,8 +31,10 @@
      ]
     }
    ],
-   "titleSize": 160,
-   "titleAlign": "left"
+   "titleSize": 110,
+   "titleAlign": "left",
+   "titleX": -70,
+   "titleY": 75
   },
   {
    "id": "pmxqpm0j5io0",
