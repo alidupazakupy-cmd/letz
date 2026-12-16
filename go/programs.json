@@ -6,7 +6,7 @@
    "title": "Europe Song Contest: Second Chance",
    "tag": "Konkurs",
    "year": "2026",
-   "desc": "Program śniadaniowy. ",
+   "desc": "Spin-off Europe Song Contest dla piosenek, które nie przebiły się w preselekcjach. Tutaj dostają drugie życie: nowa scena, nowa szansa i kolejna walka o miejsce w finale. Zobacz, czy utwory, które odpadły, mogą wrócić silniejsze.",
    "on": true,
    "titleImg": "/go/img/demo1-title-mxqppkjw.png",
    "textTitle": false,
@@ -20,20 +20,56 @@
    },
    "seasons": [
     {
-     "name": "Sezon 1",
+     "name": "Edycja 6",
      "episodes": [
       {
-       "t": "Odcinek 1",
-       "d": "Tajemnicza Monika naprzeciw Sandry S.",
-       "v": "https://youtu.be/wY2nGoJS27c",
+       "t": "RECAP - Big Six",
+       "d": "",
+       "v": "https://youtu.be/jzH1a_OOgBM?si=qnNuNzbJYrWvPPl-"
+      },
+      {
+       "t": "RECAP - First Semi-Final",
+       "d": "",
+       "v": "https://youtu.be/Boxb76P8CJ0?si=7HCGJ8WtRmO2Fbbs"
+      },
+      {
+       "t": "RESULTS - First Semi-Final",
+       "d": "",
+       "v": "https://youtu.be/QyNmf5f5DyM?si=GE03lc-6nIkEeXTO"
+      },
+      {
+       "t": "RECAP - Second Semi-Final",
+       "d": "",
+       "v": "https://youtu.be/4H3Uj6ZNrUw?si=iqJLp_YnEILQTsbw",
        "th": ""
+      },
+      {
+       "t": "RESULTS - Second Semi-Final",
+       "d": "",
+       "v": "https://youtu.be/OxWxnMF0P6k?si=zfAE3yaIPPs0C9Uy"
+      },
+      {
+       "t": "RECAP - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/wEgyKMVSvoQ?si=APbRgqBukdcoCx2R"
       }
-     ]
+     ],
+     "theme": {
+      "bg": "#60a25c",
+      "accent": "#113e3c",
+      "text": "#ffffff",
+      "overlay": 0
+     },
+     "titleX": -90,
+     "titleY": 75,
+     "titleSize": 110,
+     "titleImg": "/go/img/demo1-title-mxqqi0za.png",
+     "bgImg": "/go/img/demo1-bg-mxqqikgf.jpg"
     }
    ],
    "titleSize": 110,
    "titleAlign": "left",
-   "titleX": -70,
+   "titleX": -90,
    "titleY": 75
   },
   {
