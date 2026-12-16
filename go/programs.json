@@ -6,24 +6,24 @@
    "title": "Lëtz Talk!",
    "tag": "Program śniadaniowy",
    "year": "2026",
-   "desc": "Program śniadaniowy telewizji Lëtz!",
+   "desc": "Program śniadaniowy. Przykładowy program: edytuj go albo usuń w panelu /go/admin/.",
    "on": true,
-   "titleImg": "/go/img/demo1-title-mxqo38xv.png",
-   "textTitle": false,
-   "poster": "/go/img/demo1-poster-mxqo5rrg.jpg",
-   "bgImg": "/go/img/demo1-bg-mxqo5lu0.jpg",
+   "titleImg": "",
+   "textTitle": true,
+   "poster": "",
+   "bgImg": "",
    "theme": {
-    "bg": "#4e1291",
-    "accent": "#bd80ff",
+    "bg": "#2a0a16",
+    "accent": "#FF0050",
     "text": "#ffffff",
-    "overlay": 0
+    "overlay": 55
    },
    "seasons": [
     {
      "name": "Sezon 1",
      "episodes": [
       {
-       "t": "Odcinek 1",
+       "t": "Odcinek próbny",
        "d": "",
        "v": "https://youtu.be/wY2nGoJS27c",
        "th": ""

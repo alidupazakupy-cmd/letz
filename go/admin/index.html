@@ -4,9 +4,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="/go/go.css">
 <style>
-body{background:#f7f1f2;color:#2a1213;font:15px/1.4 system-ui,sans-serif;padding-bottom:90px}
+body{background:#f7f1f2;color:#2a1213;--ptx:#2a1213;font:15px/1.4 system-ui,sans-serif;padding-bottom:90px}
 .w{max-width:1280px;margin:0 auto;padding:18px 14px}h1{font-size:22px;margin:0 0 14px}h2{font-size:16px;margin:0 0 10px}
-button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #e6cfd2;background:#fff;border-radius:10px;padding:8px 12px}button:hover{border-color:#FF0050}
+button,input,select,textarea{font:inherit;color:#2a1213}button{cursor:pointer;border:1px solid #e6cfd2;background:#fff;border-radius:10px;padding:8px 12px}button:hover{border-color:#FF0050}
 button.p{background:#FF0050;border-color:#FF0050;color:#fff;font-weight:700}button.d{color:#b00020}
 input,select,textarea{border:1px solid #e6cfd2;border-radius:9px;padding:8px 10px;background:#fff;width:100%}textarea{min-height:76px;resize:vertical}
 input[type=color]{padding:2px;height:38px;width:60px}input[type=range]{padding:0}
@@ -20,10 +20,17 @@ details.box summary{cursor:pointer;font-weight:700}
 .pi.on{border-color:#FF0050}.pi b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pi.off b{opacity:.45}.pi button{padding:1px 7px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .img{display:flex;gap:10px;align-items:center}.img .t{width:110px;height:62px;border:1px dashed #d8bfc3;border-radius:8px;background:#222 center/contain no-repeat;flex:none}
-.ep{display:block;border:1px solid #ecd9db;border-radius:11px;padding:9px;margin-bottom:8px;background:#fcf8f8;cursor:default}.ep:hover{background:#fcf8f8}
-.ep .h{display:flex;gap:6px;align-items:center;margin-bottom:6px}.ep .h b{flex:1}
+.epx{display:block;border:1px solid #ecd9db;border-radius:11px;padding:9px;margin-bottom:8px;background:#fcf8f8;cursor:default}.epx:hover{background:#fcf8f8}
+.epx .h{display:flex;gap:6px;align-items:center;margin-bottom:6px}.epx .h b{flex:1}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ecd9db;padding:10px 14px;display:flex;gap:12px;align-items:center;z-index:50}.bar span{color:#7a5a5c;font-size:14px}
 .sea{border:2px solid #ecd9db;border-radius:13px;padding:10px;margin-bottom:12px;background:#fff}.sea>.h{display:flex;gap:6px;align-items:center;margin-bottom:10px}.sea>.h input{font-weight:700;flex:1}.hint{font-size:12px;color:#7a5a5c;margin:4px 0 0}
+
+input::placeholder,textarea::placeholder{color:#a58d90;opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid rgba(255,0,80,.35);outline-offset:1px;border-color:#FF0050}
+button:disabled{opacity:.5;cursor:default}
+button.p:hover{filter:brightness(1.08)}
+.epx .h b{color:#2a1213}.epx button{background:#fff;color:#2a1213}.epx button.d,.sea button.d{color:#b00020}
+.sea button{color:#2a1213}.sea button.d{color:#b00020}
 </style></head><body>
 <div class="w"><h1>Panel Lëtz Go</h1>
 <details class="box" id="set"><summary>Ustawienia połączenia z GitHubem</summary>
@@ -41,9 +48,19 @@ details.box summary{cursor:pointer;font-weight:700}
 var $=function(i){return document.getElementById(i)},mk=GO.mk,LS=localStorage,D={programs:[]},sha='',cur=-1,pend={},prev={};
 ['repo','tok'].forEach(function(k){var v=LS.getItem('lr_'+k);if(k=='tok'&&!v)v=LS.getItem('letz_token');$(k).value=v||'';$(k).onchange=function(){LS.setItem('lr_'+k,$(k).value.trim())}});
 function st(t){$('st').textContent=t}
-function gh(path,m,b){return fetch('https://api.github.com/repos/'+$('repo').value.trim()+'/contents/'+path,{method:m,headers:{Authorization:'Bearer '+$('tok').value.trim(),Accept:'application/vnd.github+json'},body:b?JSON.stringify(b):undefined}).then(function(x){return x.json().then(function(j){if(!x.ok){var e=new Error(j.message||x.status);e.st=x.status;throw e}return j})})}
+function why(c,m){m=m||'';if(c===401)return 'Token jest zły albo wygasł. Wygeneruj nowy i wklej go w ustawieniach.';
+ if(c===403)return 'Token nie ma uprawnienia „Contents: Read and write” do tego repozytorium (albo GitHub chwilowo blokuje: '+m+').';
+ if(c===404)return 'GitHub nie widzi repozytorium albo pliku. Sprawdź nazwę repo (konto/repo) i czy token ma do niego dostęp.';
+ if(c===409||c===422)return 'Konflikt zapisu na GitHubie ('+m+').';if(c===413)return 'Plik jest za duży dla GitHuba.';return m||('błąd '+c)}
+function gh(path,m,b){return fetch('https://api.github.com/repos/'+$('repo').value.trim()+'/contents/'+path,{method:m,headers:{Authorization:'Bearer '+$('tok').value.trim(),Accept:'application/vnd.github+json'},body:b?JSON.stringify(b):undefined}).then(function(x){return x.json().then(function(j){if(!x.ok){var e=new Error(why(x.status,j.message));e.st=x.status;e.raw=j.message||'';throw e}return j})})}
 function u8(s){return btoa(unescape(encodeURIComponent(s)))}function de(s){return decodeURIComponent(escape(atob(s.replace(/\n/g,''))))}
-function res(p){return prev[p]||p}
+var asked={},missing={},fresh=0;
+function res(p){if(prev[p])return prev[p];if(p&&/^\/go\/img\//.test(p)&&!asked[p]&&$('repo').value.trim()&&$('tok').value.trim()){asked[p]=1;
+  fetch('https://api.github.com/repos/'+$('repo').value.trim()+'/contents/'+p.slice(1),{headers:{Authorization:'Bearer '+$('tok').value.trim(),Accept:'application/vnd.github.raw+json'}})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.blob()}).then(function(bl){return new Promise(function(ok){var fr=new FileReader();fr.onload=function(){ok(fr.result)};fr.readAsDataURL(bl)})})
+  .then(function(d){prev[p]=d;[].forEach.call(document.querySelectorAll('.img .t'),function(t){if(t.dataset.p===p)t.style.backgroundImage='url("'+d+'")'});clearTimeout(fresh);fresh=setTimeout(preview,50)})
+  .catch(function(){missing[p]=1;st('Uwaga: obrazka '+p.split('/').pop()+' nie ma w repozytorium. Wybierz go ponownie.')})}
+ return p}
 function uid(){return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
 function slugify(s){return (s||'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function P(){return D.programs[cur]}
@@ -58,11 +75,11 @@ function inp(type,key,obj,after){var e=document.createElement(type==='area'?'tex
 function proc(file,kind){return new Promise(function(ok,no){var im=new Image(),u=URL.createObjectURL(file);im.onload=function(){var max=kind==='title'?1000:kind==='poster'?960:1920,k=Math.min(1,max/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
  var png=kind==='title',d=c.toDataURL(png?'image/png':'image/jpeg',.84);URL.revokeObjectURL(u);ok({d:d,ext:png?'png':'jpg'})};im.onerror=function(){no(new Error('Nie da się wczytać obrazka'))};im.src=u})}
 function imgf(label,kind,key,hint){var p=P(),w=mk('div','img'),t=mk('div','t'),f=document.createElement('input'),x=mk('button','','Usuń');f.type='file';f.accept='image/*';x.type='button';
- function show(){t.style.backgroundImage=p[key]?'url("'+res(p[key])+'")':'none'}show();
+ function show(){t.dataset.p=p[key]||'';t.style.backgroundImage=p[key]?'url("'+res(p[key])+'")':'none'}show();
  f.onchange=function(){if(!f.files[0])return;proc(f.files[0],kind).then(function(r){var path='/go/img/'+p.id+'-'+kind+'-'+Date.now().toString(36)+'.'+r.ext;pend[path]=r.d.split(',')[1];prev[path]=r.d;p[key]=path;show();preview();st('Obrazek dodany – zapisz, żeby go wysłać.')}).catch(function(e){st(e.message)})};
  x.onclick=function(){p[key]='';f.value='';show();preview()};w.append(t,f,x);return fld(label,w,hint)}
 function sn(s,k){return (s.name||'').trim()||'Sezon '+(k+1)}
-function epRow(p,si,i){var S=p.seasons,e=S[si].episodes[i],b=mk('div','ep'),h=mk('div','h'),n=mk('b','','Odcinek '+(i+1)),u=mk('button','','↑'),d=mk('button','','↓'),x=mk('button','d','Usuń');[u,d,x].forEach(function(z){z.type='button'});
+function epRow(p,si,i){var S=p.seasons,e=S[si].episodes[i],b=mk('div','epx'),h=mk('div','h'),n=mk('b','','Odcinek '+(i+1)),u=mk('button','','↑'),d=mk('button','','↓'),x=mk('button','d','Usuń');[u,d,x].forEach(function(z){z.type='button'});
  u.onclick=function(){sw(si,i,-1)};d.onclick=function(){sw(si,i,1)};x.onclick=function(){S[si].episodes.splice(i,1);drawEps()};h.append(n,u,d,x);
  var r=mk('div','row');r.append(fld('Tytuł odcinka',inp('text','t',e)),fld('Link YouTube (film lub playlista)',inp('text','v',e)));
  b.append(h,r,fld('Opis (opcjonalnie)',inp('area','d',e)));
@@ -106,18 +123,28 @@ function drawEd(){var ed=$('ed');ed.textContent='';var p=P();if(!p)return;
  ed.append(a,b,cbox,del);drawEps()}
 function drawAll(){drawList();drawEd();preview()}
 $('add').onclick=function(){D.programs.push({id:uid(),slug:'',title:'Nowy program',tag:'',year:'',desc:'',on:true,titleImg:'',textTitle:true,poster:'',bgImg:'',theme:{bg:'#14070b',accent:'#FF0050',text:'#ffffff',overlay:55},seasons:[{name:'Sezon 1',episodes:[]}]});cur=D.programs.length-1;drawAll()};
-function put(path,b64,msg){return gh(path,'GET').then(function(j){return j.sha},function(e){if(e.st===404)return undefined;throw e}).then(function(s){var b={message:msg,content:b64};if(s)b.sha=s;return gh(path,'PUT',b)})}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function transient(e){return (e.st===409||e.st===422||e.st>=500)&&!/does not match/.test(e.raw||'')}
+function put(path,b64,msg,n){n=n||0;return gh(path,'GET').then(function(j){return j.sha},function(e){if(e.st===404)return undefined;throw e}).then(function(s){var b={message:msg,content:b64};if(s)b.sha=s;return gh(path,'PUT',b)})
+ .catch(function(e){if(n<3&&transient(e))return wait(900*(n+1)).then(function(){return put(path,b64,msg,n+1)});throw e})}
+function putJson(b,n){n=n||0;return gh('go/programs.json','PUT',b).catch(function(e){if(n<3&&transient(e))return wait(900*(n+1)).then(function(){return putJson(b,n+1)});throw e})}
 $('save').onclick=function(){
  var RES=['tv','programy'],seen={},bad=null;
  D.programs.forEach(function(p){if(!p.slug)p.slug=slugify(p.title);if(!p.slug||RES.indexOf(p.slug)>=0||seen[p.slug])bad=p;seen[p.slug]=1});
  if(bad)return st('Program „'+(bad.title||'')+'” ma pusty, zajęty albo zarezerwowany adres (nie może być „tv” ani „programy”).');
+ if(!$('repo').value.trim()||!$('tok').value.trim()){$('set').open=true;return st('Uzupełnij repo i token w ustawieniach połączenia.')}
  var used={};JSON.stringify(D.programs.map(function(p){return[p.titleImg,p.bgImg,p.poster]})).replace(/\/go\/img\/[^"]+/g,function(m){used[m]=1});
+ var lost=Object.keys(used).filter(function(k){return !pend[k]&&missing[k]});
+ if(lost.length)return st('Tego obrazka nie ma w repozytorium ('+lost[0].split('/').pop()+'). Wybierz plik ponownie albo kliknij „Usuń” przy obrazku, i zapisz jeszcze raz.');
  var files=Object.keys(pend).filter(function(k){return used[k]}),n=0,btn=$('save');btn.disabled=true;
- var out={programs:D.programs.map(function(p){var o={};Object.keys(p).forEach(function(k){if(k[0]!=='_'&&k!=='episodes')o[k]=p[k]});return o})};
+ var out={programs:D.programs.map(function(p){var o={};Object.keys(p).forEach(function(k){if(k[0]!=='_'&&k!=='episodes')o[k]=p[k]});return o})},text=JSON.stringify(out,null,1);
  var chain=Promise.resolve();
  files.forEach(function(k){chain=chain.then(function(){st('Wysyłam obrazki ('+(++n)+'/'+files.length+')…');return put(k.slice(1),pend[k],'Lëtz Go: obrazek')})});
- chain.then(function(){st('Zapisuję programy…');var b={message:'Lëtz Go: aktualizacja programów',content:u8(JSON.stringify(out,null,1))};if(sha)b.sha=sha;return gh('go/programs.json','PUT',b)})
- .then(function(j){sha=j.content.sha;pend={};st('Zapisano. Zmiany będą widoczne na stronie w ciągu kilku minut.')})
- .catch(function(e){st('Błąd zapisu: '+e.message+(e.st===409?' (ktoś zmienił plik – odśwież panel)':''))}).then(function(){btn.disabled=false})};
+ chain.then(function(){st('Zapisuję programy…');var b={message:'Lëtz Go: aktualizacja programów',content:u8(text)};if(sha)b.sha=sha;return putJson(b)})
+ .then(function(j){sha=j.content.sha;st('Sprawdzam, czy wszystko dotarło na GitHuba…');
+   return gh('go/programs.json','GET').then(function(r){if(de(r.content)!==text)throw new Error('GitHub zapisał inną wersję pliku programów niż wysłana. Odśwież panel i spróbuj jeszcze raz.')})
+    .then(function(){return Promise.all(files.map(function(k){return gh(k.slice(1),'GET').then(function(){delete missing[k]})}))})})
+ .then(function(){pend={};st('Zapisano ✔ Zmiany są już w repozytorium'+(files.length?' razem z obrazkami ('+files.length+')':'')+'. Strona Go zaktualizuje się, gdy GitHub Pages ją wdroży (zwykle 1–3 minuty). Potem odśwież ją z Ctrl+Shift+R.')})
+ .catch(function(e){st('NIE ZAPISANO: '+e.message+(e.st===409&&/does not match/.test(e.raw||'')?' Ktoś zmienił plik w międzyczasie, odśwież panel.':''))}).then(function(){btn.disabled=false})};
 if($('repo').value&&$('tok').value)load().catch(function(e){st('Błąd GitHuba: '+e.message);$('set').open=true});else{$('set').open=true;drawAll()}
 </script></body></html>

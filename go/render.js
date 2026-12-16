@@ -13,12 +13,12 @@ function vars(p,el){var t=p.theme||{},a=t.accent||'#FF0050';el.style.setProperty
 function unvars(el){KEYS.forEach(function(k){el.style.removeProperty(k)})}
 function norm(p){if(p.seasons&&p.seasons.length)return p.seasons;var by={},out=[];(p.episodes||[]).forEach(function(e){var k=(e.s||'').trim();if(!by[k]){by[k]={name:k,episodes:[]};out.push(by[k])}by[k].episodes.push(e)});return out}
 function count(p){return norm(p).reduce(function(n,s){return n+(s.episodes||[]).length},0)}
-function ttl(p,res,tag){if(p.titleImg&&!p.textTitle){var i=mk('img','ptitle');i.src=res(p.titleImg);i.alt=p.title||'';return i}return mk(tag||'div','ptitle txt',p.title||'Bez tytułu')}
+function ttl(p,res,tag){if(p.titleImg&&!p.textTitle){var i=mk('img','ptitle');i.src=res(p.titleImg);i.alt=p.title||'';i.onerror=function(){var t=mk(tag||'div','ptitle txt',p.title||'Bez tytułu');if(i.parentNode)i.parentNode.replaceChild(t,i)};return i}return mk(tag||'div','ptitle txt',p.title||'Bez tytułu')}
 function card(p,res,href){res=res||function(x){return x};var a=mk('a','pcard');a.href=href||'#'+p.slug;vars(p,a);
- var src=p.poster||p.bgImg;if(src){var im=mk('img','pc-img');im.src=res(src);im.alt='';im.loading='lazy';a.append(im)}
+ var src=p.poster||p.bgImg;if(src){var im=mk('img','pc-img');im.src=res(src);im.alt='';im.loading='lazy';im.onerror=function(){im.remove()};a.append(im)}
  a.append(mk('i','pc-sh'));var t=mk('div','pc-t');t.append(ttl(p,res));a.append(t);return a}
 function hero(p,res){res=res||function(x){return x};var d=mk('div','dh');vars(p,d);
- var bg=mk('div','dh-bg');if(p.bgImg)bg.style.backgroundImage='url("'+res(p.bgImg)+'")';d.append(bg,mk('div','dh-ov'),mk('div','dh-fade'));
+ var bg=mk('div','dh-bg');if(p.bgImg){var bu=res(p.bgImg),pi=new Image();pi.onload=function(){bg.style.backgroundImage='url("'+bu+'")'};pi.src=bu}d.append(bg,mk('div','dh-ov'),mk('div','dh-fade'));
  var in_=mk('div','dh-in');in_.append(ttl(p,res,'h1'));var m=mk('div','dh-meta');
  [p.tag,p.year,count(p)?count(p)+' odc.':''].forEach(function(x){if(x)m.append(mk('span','chip',x))});
  if(m.children.length)in_.append(m);if(p.desc)in_.append(mk('p','dh-desc',p.desc));d.append(in_);return d}

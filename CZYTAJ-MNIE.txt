@@ -1,0 +1,32 @@
+LËTZ – paczka aktualizacji
+==========================
+
+CO JEST NOWE
+- Lëtz Go: animacje jak na stronie głównej (wpadający pasek, wjazd odtwarzacza,
+  pływające kształty, pulsujący przycisk play, wjazd kafelków przy przewijaniu).
+  Przy włączonym w systemie „ogranicz ruch” animacje się wyłączają.
+- Panel Lëtz Go: naprawiony biały tekst na białych polach; zapis ponawia próbę
+  przy błędach GitHuba, sprawdza po zapisie czy wszystko dotarło i pokazuje
+  konkretny powód błędu. Podgląd obrazków działa od razu po zapisie.
+- Strona Go: gdy brakuje obrazka tytułowego, pokazuje tytuł tekstem zamiast
+  zepsutej ikonki.
+- Strona główna i Go (transmisja): playlista z włączonym „shuffle” leci teraz
+  w tej samej losowej kolejności u wszystkich widzów, w tym samym miejscu filmu.
+  W panelu (Ramówka) kliknij „Pobierz długości filmów z playlisty” przy każdej
+  playliście, potem „Zapisz”. Bez tego slot gra jeden wspólny film w pętli.
+- Logo „Lëtz Talk!”: folder go/img/ (wersja podcastowa i wersja ze słońcem).
+  Wgraj wybrane w panelu /go/admin/ jako „Tytuł jako grafika”
+  i odznacz „Pokaż tytuł jako tekst”.
+
+JAK WGRAĆ
+Wgraj zawartość folderu letz-main na główny poziom repozytorium (z nadpisaniem).
+
+UWAGA – NIE NADPISUJ TEGO, JEŚLI STRONA JUŻ DZIAŁA I EDYTUJESZ JĄ PANELAMI
+Trzy pliki zawierają Twoje treści z paneli, a w paczce są ich starsze wersje:
+  content.json
+  go/programs.json
+  listen/radio.json
+Przy wgrywaniu pomiń te trzy pliki (zostaw te z repozytorium).
+
+USUNIĘTE
+assets/gowno kurwa kasuj to.js (pusty plik z nazwą „kasuj to”).
