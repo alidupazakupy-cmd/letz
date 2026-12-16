@@ -21,7 +21,13 @@
    "seasons": [
     {
      "name": "Edycja 5",
-     "episodes": [],
+     "episodes": [
+      {
+       "t": "RECAP - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/tmOFnGErrjA?si=pFOhPDDzVwotSkjC"
+      }
+     ],
      "titleImg": "/go/img/demo1-title-mxqqxigb.png",
      "titleSize": 110,
      "titleY": 75,
