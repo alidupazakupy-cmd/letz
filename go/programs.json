@@ -20,6 +20,21 @@
    },
    "seasons": [
     {
+     "name": "Edycja 5",
+     "episodes": [],
+     "titleImg": "/go/img/demo1-title-mxqqxigb.png",
+     "titleSize": 110,
+     "titleY": 75,
+     "titleX": -90,
+     "theme": {
+      "bg": "#24050a",
+      "accent": "#95013f",
+      "text": "#ffffff",
+      "overlay": 0
+     },
+     "bgImg": "/go/img/demo1-bg-mxqqyw59.jpg"
+    },
+    {
      "name": "Edycja 6",
      "episodes": [
       {
