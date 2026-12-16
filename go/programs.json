@@ -6,25 +6,25 @@
    "title": "Lëtz Talk!",
    "tag": "Program śniadaniowy",
    "year": "2026",
-   "desc": "Program śniadaniowy. Przykładowy program: edytuj go albo usuń w panelu /go/admin/.",
+   "desc": "Program śniadaniowy. ",
    "on": true,
-   "titleImg": "",
-   "textTitle": true,
-   "poster": "",
-   "bgImg": "",
+   "titleImg": "/go/img/demo1-title-mxqoo2ew.png",
+   "textTitle": false,
+   "poster": "/go/img/demo1-poster-mxqoovfz.jpg",
+   "bgImg": "/go/img/demo1-bg-mxqootab.jpg",
    "theme": {
-    "bg": "#2a0a16",
-    "accent": "#FF0050",
+    "bg": "#4a1089",
+    "accent": "#bd80ff",
     "text": "#ffffff",
-    "overlay": 55
+    "overlay": 0
    },
    "seasons": [
     {
      "name": "Sezon 1",
      "episodes": [
       {
-       "t": "Odcinek próbny",
-       "d": "",
+       "t": "Odcinek 1",
+       "d": "Tajemnicza Monika naprzeciw Sandry S.",
        "v": "https://youtu.be/wY2nGoJS27c",
        "th": ""
       }
