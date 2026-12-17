@@ -65,7 +65,13 @@
      "titleSize": 110,
      "year": "2026",
      "titleX": -90,
-     "titleY": 75
+     "titleY": 75,
+     "mob": {
+      "titleAlign": "left",
+      "titleSize": 125,
+      "titleX": -55,
+      "titleY": 55
+     }
     },
     {
      "name": "Edycja 5",
@@ -92,7 +98,13 @@
      "titleSize": 110,
      "year": "2026",
      "titleX": -90,
-     "titleY": 75
+     "titleY": 75,
+     "mob": {
+      "titleAlign": "left",
+      "titleSize": 125,
+      "titleX": -55,
+      "titleY": 55
+     }
     },
     {
      "name": "Edycja 4",
@@ -119,7 +131,13 @@
      "titleSize": 110,
      "year": "2026",
      "titleX": -90,
-     "titleY": 75
+     "titleY": 75,
+     "mob": {
+      "titleAlign": "left",
+      "titleSize": 125,
+      "titleX": -55,
+      "titleY": 55
+     }
     },
     {
      "name": "Edycja 3",
@@ -146,7 +164,13 @@
      "titleSize": 110,
      "year": "2026",
      "titleX": -90,
-     "titleY": 75
+     "titleY": 75,
+     "mob": {
+      "titleAlign": "left",
+      "titleSize": 125,
+      "titleX": -55,
+      "titleY": 55
+     }
     },
     {
      "name": "Edycja 2",
@@ -173,7 +197,13 @@
      "titleSize": 110,
      "year": "2026",
      "titleX": -90,
-     "titleY": 75
+     "titleY": 75,
+     "mob": {
+      "titleAlign": "left",
+      "titleSize": 125,
+      "titleX": -55,
+      "titleY": 55
+     }
     },
     {
      "name": "Edycja 1",
@@ -206,7 +236,13 @@
    "titleSize": 110,
    "titleAlign": "left",
    "titleX": -90,
-   "titleY": 75
+   "titleY": 75,
+   "mob": {
+    "titleAlign": "left",
+    "titleSize": 125,
+    "titleX": -55,
+    "titleY": 55
+   }
   },
   {
    "id": "pmxqpm0j5io0",
@@ -269,11 +305,11 @@
       "overlay": 0
      },
      "bgImg": "/go/img/pmxqsictvjlc-bg-mxrsdixn.jpg",
-     "titleAlign": "left",
      "titleImg": "/go/img/pmxqsictvjlc-title-mxrsfki0.png",
+     "titleAlign": "left",
      "titleSize": 75,
-     "titleX": -5,
-     "year": "2026"
+     "year": "2026",
+     "titleX": -5
     },
     {
      "name": "Edycja 1",
@@ -289,19 +325,19 @@
        "v": "https://youtu.be/-X_sqywjZ64?si=MOHHNjjfDlY1q8G4"
       }
      ],
-     "bgImg": "/go/img/pmxqsictvjlc-bg-mxqt8nzt.jpg",
-     "titleImg": "/go/img/pmxqsictvjlc-title-mxqtj94x.png",
-     "titleSize": 75,
-     "year": "2026",
-     "titleX": -5,
-     "titleY": 0,
      "theme": {
       "bg": "#c9351a",
       "accent": "#e6a295",
       "text": "#ffffff",
       "overlay": 0
      },
-     "titleAlign": "left"
+     "bgImg": "/go/img/pmxqsictvjlc-bg-mxqt8nzt.jpg",
+     "titleImg": "/go/img/pmxqsictvjlc-title-mxqtj94x.png",
+     "titleAlign": "left",
+     "titleSize": 75,
+     "year": "2026",
+     "titleX": -5,
+     "titleY": 0
     }
    ],
    "titleSize": 75,
