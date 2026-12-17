@@ -230,7 +230,13 @@
      "titleSize": 110,
      "year": "2025",
      "titleX": -90,
-     "titleY": 75
+     "titleY": 75,
+     "mob": {
+      "titleAlign": "left",
+      "titleSize": 125,
+      "titleX": -55,
+      "titleY": 55
+     }
     }
    ],
    "titleSize": 110,
