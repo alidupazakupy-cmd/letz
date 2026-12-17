@@ -1,3 +1,13 @@
+AKTUALIZACJA 17.12
+- Lëtz Go: rozmiar logo na kafelku listy programów. W panelu /go/admin/ w „Wygląd programu”
+  jest suwak „Rozmiar logo na kafelku” (40–250%), a podgląd kafelka widać u góry.
+- Lëtz Listen, panel /listen/admin/ przebudowany: kolejka przeciągana jak na Spotify (chwyć ☰),
+  szpilka 📌 blokuje utwór na godzinie, o której właśnie by zagrał (bez wpisywania godziny),
+  sekcja „Zablokowane” z przyciskiem Odepnij oraz podgląd całej doby. Radio gra kolejkę
+  w ustawionej kolejności. Zmienił się też listen/plan.js (wgraj go razem z panelem).
+  Pliki do wgrania: go/render.js, go/go.css, go/index.html, go/admin/index.html,
+  listen/plan.js, listen/admin/index.html. Nie nadpisuj listen/radio.json ani go/programs.json.
+
 LËTZ – paczka aktualizacji
 ==========================
 

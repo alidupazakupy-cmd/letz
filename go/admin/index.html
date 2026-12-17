@@ -2,7 +2,7 @@
 <html lang="pl"><head><meta charset="utf-8"><title>Panel Lëtz Go</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/go/go.css?v=20261216f">
+<link rel="stylesheet" href="/go/go.css?v=20261217a">
 <style>
 body{background:#f7f1f2;color:#2a1213;--ptx:#2a1213;font:15px/1.4 system-ui,sans-serif;padding-bottom:90px}
 .w{max-width:1280px;margin:0 auto;padding:18px 14px}h1{font-size:22px;margin:0 0 14px}h2{font-size:16px;margin:0 0 10px}
@@ -43,7 +43,7 @@ button.p:hover{filter:brightness(1.08)}
 <div id="ed"></div></div>
 <div class="pv"><div class="box"><h2>Podgląd strony programu</h2><div style="display:flex;gap:6px;margin:0 0 8px"><button type="button" id="pvpc" class="p">🖥 PC</button><button type="button" id="pvph">📱 Telefon</button></div><div class="frame" id="pvh"></div><h2 style="margin-top:14px">Podgląd kafelka</h2><div class="cardwrap" id="pvc"></div></div></div></div></div>
 <div class="bar"><button class="p" id="save">Zapisz wszystko</button><span id="st"></span></div>
-<script src="/go/render.js?v=20261216f"></script>
+<script src="/go/render.js?v=20261217a"></script>
 <script>
 var $=function(i){return document.getElementById(i)},mk=GO.mk,LS=localStorage,D={programs:[]},sha='',cur=-1,pend={},prev={},pvS=-1,pvPh=false;
 ['repo','tok'].forEach(function(k){var v=LS.getItem('lr_'+k);if(k=='tok'&&!v)v=LS.getItem('letz_token');$(k).value=v||'';$(k).onchange=function(){LS.setItem('lr_'+k,$(k).value.trim())}});
@@ -106,6 +106,10 @@ function posCtl(o,inherit){var sel=document.createElement('select'),opts=[['left
  function sl(key,lab,min,max){var e=inp('range',key,o,function(x){x.parentNode.querySelector('label').textContent=lab+': '+x.value+' px'});e.min=min;e.max=max;e.step=5;e.value=o[key]||0;return fld(lab+': '+(o[key]||0)+' px',e)}
  var r2=mk('div','row');r2.append(sl('titleX','Przesuń w prawo / lewo',-500,500),sl('titleY','Przesuń w dół / górę',-250,250));
  var w=mk('div');w.append(r,r2);return w}
+function cardCtl(p){var w=mk('div','box');w.style.cssText='margin:12px 0 0;padding:12px 14px';
+ var e=inp('range','cardSize',p,function(x){x.parentNode.querySelector('label').textContent='Rozmiar logo na kafelku (lista programów): '+x.value+'%'});e.min=40;e.max=250;e.step=5;e.value=p.cardSize||100;
+ var rs=mk('button','','Przywróć 100%');rs.type='button';rs.style.marginTop='6px';rs.onclick=function(){delete p.cardSize;e.value=100;e.parentNode.querySelector('label').textContent='Rozmiar logo na kafelku (lista programów): 100%';preview()};
+ var f=fld('Rozmiar logo na kafelku (lista programów): '+(p.cardSize||100)+'%',e,'Dotyczy tylko małego kafelka na liście programów. Podgląd kafelka jest u góry.');f.append(rs);w.append(f);return w}
 function skinBox(p,s,si){var dt=mk('details','box skin'),sm=mk('summary','',GO.hasSkin(s)?'🎨 Własny wygląd tego sezonu (włączony)':'🎨 Własny wygląd tego sezonu (jak w programie)');dt.append(sm);dt.style.margin='0 0 10px';
  if(GO.hasSkin(s))dt.open=true;
  var body=mk('div');dt.append(body);
@@ -151,6 +155,7 @@ function drawEd(){var ed=$('ed');ed.textContent='';var p=P();if(!p)return;
  var tc=document.createElement('input');tc.type='checkbox';tc.checked=!!p.textTitle;tc.style.width='auto';tc.onchange=function(){p.textTitle=tc.checked;preview()};
  var tl=mk('label','');tl.style.cssText='display:flex;gap:8px;align-items:center;color:#2a1213;font-size:15px';tl.append(tc,document.createTextNode('Pokaż tytuł jako tekst (nawet jeśli jest grafika)'));
  b.append(imgf('Tytuł jako grafika (logo programu, najlepiej PNG z przezroczystym tłem)','title','titleImg'),tl,imgf('Tło strony programu (szeroki obraz)','bg','bgImg','Zmniejszy się do 1920 px.'),imgf('Kafelek na liście (16:9, jeśli pusty użyje tła)','poster','poster'),posCtl(p,false),mobCtl(p,false,drawEd));
+ b.append(cardCtl(p));
  p.theme=p.theme||{};var th=p.theme,c=mk('div','row3');
  c.append(fld('Kolor tła',inp('color','bg',th)),fld('Kolor akcentu (przyciski)',inp('color','accent',th)),fld('Kolor tekstu',inp('color','text',th)));
  b.append(c,fld('Przyciemnienie tła (kolor tła na obrazku): '+(th.overlay==null?55:th.overlay)+'%',(function(){var e=inp('range','overlay',th,function(x){x.parentNode.querySelector('label').textContent='Przyciemnienie tła (kolor tła na obrazku): '+x.value+'%'});e.min=0;e.max=100;e.value=th.overlay==null?55:th.overlay;return e})()));

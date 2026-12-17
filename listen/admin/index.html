@@ -4,38 +4,49 @@
 <style>
 :root{--bg:#FFF6F6;--card:#fff;--ink:#2A1213;--muted:#7A5A5C;--line:#F0D2D2;--red:#FF0050;--pink:#FFA3A3;--mar:#5E2626}
 *{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-.w{max-width:980px;margin:0 auto;padding:18px 14px 110px}h1{font-size:22px;margin:0 0 14px}h2{font-size:18px;margin:26px 0 10px}
+.w{max-width:860px;margin:0 auto;padding:18px 14px 110px}h1{font-size:22px;margin:0 0 14px}h2{font-size:18px;margin:26px 0 6px}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px}
 button:hover{border-color:var(--red)}button.p{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
 input,select{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;width:100%}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}summary{cursor:pointer;font-weight:700}
+details.s{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}summary{cursor:pointer;font-weight:700}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}.g label{font-size:13px;color:var(--muted)}
+.hint{color:var(--muted);margin:0 0 10px;font-size:14px}
 .tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}#cnt{margin-left:auto;color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.tile{position:relative;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;opacity:.55;display:flex;flex-direction:column;gap:6px;min-height:150px}
-.tile.on{opacity:1;border-color:var(--red);box-shadow:0 4px 14px rgba(255,0,80,.15)}
-.top{display:flex;justify-content:space-between;align-items:center}
-.ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent;font-weight:700}.tile.on .ck{background:var(--red);border-color:var(--red);color:#fff}
-.lk{padding:3px 8px;border-radius:8px}.lk.on{background:var(--pink);border-color:var(--pink)}
-.tile input{border:0;background:transparent;padding:2px 0;border-bottom:1px dashed transparent}.tile input:focus{outline:0;border-bottom-color:var(--red)}
-.ti{font-weight:700;font-size:15px}.au{color:var(--muted);font-size:13px}.mt{margin-top:auto;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
-.mt button{padding:2px 8px;border-radius:7px}.tile.bad{border-style:dashed}
-.r{display:flex;gap:8px;margin:6px 0}.r input{width:130px}.r select{flex:1}
-.sv{position:fixed;left:0;right:0;bottom:0;background:var(--mar);color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}#st{font-size:14px}
 .empty{color:var(--muted);padding:18px;border:2px dashed var(--line);border-radius:14px;text-align:center}
-.tile.pinned{opacity:1;border-color:var(--pink);cursor:default}.tile.pinned .mt span:last-child{color:var(--red);font-weight:600}
-.lk{font-size:13px}
-.pl{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.pr{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:7px 12px;border-top:1px solid var(--line);font-size:14px}.pr:first-child{border-top:0}
-.pr time{font-variant-numeric:tabular-nums;color:var(--muted);min-width:68px}
-.pr .nm{flex:1 1 150px;min-width:0}.pr .du{color:var(--muted);font-size:13px;min-width:38px;text-align:right}
-.pr.pin{background:#FFE9EF}.pr.pin .nm{font-weight:700}.pr.gap{color:var(--muted);font-style:italic}.pr.warn{background:#FFF3C9}
-.pr.now{outline:2px solid var(--red);outline-offset:-2px}
-.pr input[type=time]{width:128px;padding:3px 6px}.pr button{padding:2px 8px;border-radius:7px}
-.bd{font-size:12px;background:var(--pink);border-radius:6px;padding:1px 6px}
-.hint{color:var(--muted);margin:0 0 8px}
+/* zablokowane */
+.lockbox{background:#FFE9EF;border:1px solid var(--pink);border-radius:14px;overflow:hidden}
+.lk{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid var(--pink)}.lk:first-child{border-top:0}
+.lk time{font-weight:800;font-variant-numeric:tabular-nums;min-width:78px;color:var(--red)}
+.lk .nm{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lk .du{color:var(--muted);font-size:13px}
+.lk.warn{background:#FFF3C9}
+/* kolejka */
+.queue{display:flex;flex-direction:column;gap:6px;position:relative}
+.q{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;touch-action:pan-y}
+.q.off{opacity:.5}
+.q .grip{flex:none;width:34px;height:40px;display:grid;place-items:center;font-size:20px;color:var(--muted);cursor:grab;touch-action:none;user-select:none;border-radius:8px}
+.q .grip:hover{background:#FFE9EF;color:var(--red)}
+.q .num{flex:none;width:22px;text-align:center;color:var(--muted);font-size:13px}
+.q .ck{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent;font-weight:700;padding:0;background:#fff}
+.q:not(.off) .ck{background:var(--red);border-color:var(--red);color:#fff}
+.q .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.q .tx input{border:0;background:transparent;padding:1px 2px;border-bottom:1px dashed transparent;border-radius:0;width:100%}
+.q .tx input:focus{outline:0;border-bottom-color:var(--red)}
+.q .ti{font-weight:700}.q .au{color:var(--muted);font-size:13px}
+.q .mt{flex:none;text-align:right;font-size:12px;color:var(--muted);min-width:64px;font-variant-numeric:tabular-nums}
+.q .pn{flex:none;padding:6px 9px;border-radius:9px}
+.q.bad{border-style:dashed}
+.q.drag{position:fixed;z-index:50;box-shadow:0 14px 34px rgba(60,10,20,.35);border-color:var(--red);opacity:1;cursor:grabbing;margin:0}
+.ph{border:2px dashed var(--red);border-radius:14px;background:#FFE9EF}
+/* doba */
+details.day{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}details.day>summary{padding:12px 14px}
+.pl{max-height:60vh;overflow:auto}
+.pr{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px 12px;border-top:1px solid var(--line);font-size:14px}
+.pr time{font-variant-numeric:tabular-nums;color:var(--muted);min-width:68px}.pr .nm{flex:1 1 150px;min-width:0}.pr .du{color:var(--muted);font-size:13px;min-width:38px;text-align:right}
+.pr.pin{background:#FFE9EF}.pr.pin .nm{font-weight:700}.pr.gap{color:var(--muted);font-style:italic}.pr.now{outline:2px solid var(--red);outline-offset:-2px}
+.pr button{padding:2px 8px;border-radius:7px}.bd{font-size:12px;background:var(--pink);border-radius:6px;padding:1px 6px}
+.sv{position:fixed;left:0;right:0;bottom:0;background:var(--mar);color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:60}#st{font-size:14px}
 </style></head><body><div class="w"><h1>Lëtz Listen · panel</h1>
-<details id="set"><summary>⚙ Ustawienia połączeń (GitHub i Cloudflare R2)</summary><div class="g">
+<details class="s" id="set"><summary>⚙ Ustawienia połączeń (GitHub i Cloudflare R2)</summary><div class="g">
 <div><label>Repo strony Lëtz (konto/repo)</label><input id="repo" placeholder="alidupazakupy-cmd/letz"></div>
 <div><label>Token GitHub</label><input id="tok" type="password"></div>
 <div><label>Publiczny adres R2 (z ukośnikiem na końcu)</label><input id="base" placeholder="https://pub-xxxx.r2.dev/"></div>
@@ -43,20 +54,25 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 <div><label>R2: nazwa bucketa</label><input id="bkt" placeholder="letz-listen-mp3"></div>
 <div><label>R2: Access Key ID</label><input id="kid"></div>
 <div><label>R2: Secret Access Key</label><input id="sec" type="password"></div></div></details>
-<h2>Utwory</h2><p class="hint">Kliknij kafelek, żeby włączyć lub wyłączyć utwór w losowej rotacji. Przycisk 📌 przypina utwór do godziny.</p>
-<div class="tb"><button class="p" id="rf">⟳ Odśwież z R2</button><button id="all">✓ Zaznacz wszystko</button><button id="none">Odznacz wszystko</button><button id="sh">🔀 Przetasuj</button><span id="cnt"></span></div>
-<div id="gr" class="grid"></div>
-<h2>Ramówka (cała doba)</h2><p class="hint">Tak wygląda doba w czasie polskim, każdego dnia tak samo. Przypięty utwór gra dokładnie o swojej godzinie i tylko wtedy; resztę wypełnia losowa rotacja pozostałych. 📌 przy utworze blokuje go na tej godzinie, a godzinę można potem zmienić.</p>
-<div id="pl" class="pl"></div></div>
+<h2>📌 Zablokowane</h2><p class="hint">Te utwory grają tylko o podanej godzinie (i nigdzie indziej). Żeby przenieść utwór w inne miejsce, kliknij „Odepnij” (wróci do kolejki), ustaw go w kolejce i przypnij jeszcze raz.</p>
+<div id="lo"></div>
+<h2>Kolejka</h2><p class="hint">Chwyć <b>☰</b> i przeciągnij utwór w górę lub w dół, tak jak w kolejce na Spotify. Radio gra kolejkę od góry i po ostatnim utworze zaczyna od nowa. Kiedy utwór stoi tam, gdzie chcesz, kliknij <b>📌</b>: zablokuje się dokładnie na godzinie, o której właśnie by zagrał. Kółko ✓ włącza lub wyłącza utwór w kolejce.</p>
+<div class="tb"><button class="p" id="rf">⟳ Odśwież z R2</button><button id="all">✓ Włącz wszystkie</button><button id="none">Wyłącz wszystkie</button><button id="sh">🔀 Przetasuj kolejkę</button><span id="cnt"></span></div>
+<div id="qu" class="queue"></div>
+<details class="day" id="dy"><summary id="dys">Podgląd całej doby</summary><div id="pl" class="pl"></div></details>
+</div>
 <div class="sv"><span id="st">Gotowe.</span><button class="p" id="sv">Zapisz</button></div>
 <script src="../plan.js"></script>
 <script>
-var $=function(i){return document.getElementById(i)},LS=localStorage,D={base:'',seed:'letz',tracks:[],slots:[]},sha='',F=['repo','tok','base','acc','bkt','kid','sec'];
+var $=function(i){return document.getElementById(i)},LS=localStorage,D={base:'',seed:'letz',order:[],tracks:[],slots:[]},sha='',F=['repo','tok','base','acc','bkt','kid','sec'];
 function st(t){$('st').textContent=t}
 F.forEach(function(k){var v=LS.getItem('lr_'+k);if(k=='tok'&&!v)v=LS.getItem('letz_token');$(k).value=v||'';$(k).onchange=function(){LS.setItem('lr_'+k,$(k).value.trim())}});
 function gh(m,b){var r=$('repo').value.trim();return fetch('https://api.github.com/repos/'+r+'/contents/listen/radio.json',{method:m,headers:{Authorization:'Bearer '+$('tok').value.trim(),Accept:'application/vnd.github+json'},body:b?JSON.stringify(b):undefined}).then(function(x){return x.json().then(function(j){if(!x.ok)throw new Error(j.message||x.status);return j})})}
 function u8(s){return btoa(unescape(encodeURIComponent(s)))}function de(s){return decodeURIComponent(escape(atob(s.replace(/\n/g,''))))}
-function load(){st('Wczytuję ustawienia radia…');return gh('GET').then(function(j){sha=j.sha;D=JSON.parse(de(j.content));D.tracks=(D.tracks||[]).map(function(t){t.on=t.on!==false;delete t.lock;return t});D.slots=D.slots||[];D.seed=D.seed||'letz';if(D.base&&!$('base').value){$('base').value=D.base}draw();st('Wczytano radio.json.')})}
+function load(){st('Wczytuję ustawienia radia…');return gh('GET').then(function(j){sha=j.sha;D=JSON.parse(de(j.content));D.tracks=(D.tracks||[]).map(function(t){t.on=t.on!==false;delete t.lock;return t});D.slots=D.slots||[];D.seed=D.seed||'letz';
+ /* starsza wersja radia nie miała kolejki: zachowaj dotychczasową kolejność grania */
+ if(!Array.isArray(D.order)||!D.order.length){var L=Plan.build(D),seen={},o=[];L.forEach(function(x){if(x.t&&!x.pin&&!seen[x.t.id]){seen[x.t.id]=1;o.push(x.t.id)}});D.order=o}
+ if(D.base&&!$('base').value){$('base').value=D.base}draw();st('Wczytano radio.json.')})}
 /* podpis AWS SigV4 dla R2 */
 function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
 function te(s){return new TextEncoder().encode(s)}
@@ -82,41 +98,87 @@ function refresh(){var acc=$('acc').value.trim();D.base=$('base').value.trim();i
   return Promise.all([run(),run(),run(),run()]).then(function(){draw();st('Gotowe: '+keys.length+' plików w R2, nowych '+add.length+', usuniętych '+gone+'. Pamiętaj o Zapisz.')})}).catch(function(e){st('Błąd R2: '+(e.message=='Failed to fetch'?'brak dostępu (sprawdź CORS bucketa i klucze)':e.message));$('set').open=true})}
 function h(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function mmss(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
-var PL=null,ROWS=[];
-function pinsOf(id){return D.slots.filter(function(s){return s.track==id}).length}
-function addPin(t){if(!t.d)return st('Ten plik nie ma odczytanej długości, więc nie da się go przypiąć.');
- var sec=12*3600;while(D.slots.some(function(s){return Plan.hms(s.time)==sec}))sec+=60;
- var s={time:Plan.fmt(sec,true),track:t.id};D.slots.push(s);draw();st('Przypięto na '+Plan.fmt(sec)+'. Ustaw właściwą godzinę w ramówce poniżej i kliknij Zapisz.');
- ROWS.forEach(function(x){if(x.s===s){x.el.scrollIntoView({block:'center',behavior:'smooth'});x.el.querySelector('input').focus()}})}
-function pinCtl(r,s){var tm=h('input');tm.type='time';tm.step=1;tm.value=Plan.fmt(Plan.hms(s.time),true);tm.onchange=function(){if(tm.value){s.time=tm.value;draw()}};
- var x=h('button','','✕');x.title='Odepnij';x.onclick=function(){D.slots.splice(D.slots.indexOf(s),1);draw()};r.append(tm,x);ROWS.push({s:s,el:r})}
 function nmT(t){return(t.a?t.a+' – ':'')+t.t}
-function drawPlan(){var b=$('pl'),now=Plan.warsaw(),by={};b.innerHTML='';ROWS=[];D.tracks.forEach(function(t){by[t.id]=t});
- if(!D.tracks.length){b.append(h('div','empty','Najpierw wczytaj utwory z R2.'));return}
- (PL.skipped||[]).forEach(function(s){var t=by[s.track];if(!t)return;var r=h('div','pr pin warn');r.append(h('span','nm','⚠ Pominięte (ta sama godzina co inne przypięcie): '+nmT(t)));pinCtl(r,s);b.append(r)});
- PL.forEach(function(it){var cls='pr'+(it.pin?' pin':'')+(it.t?'':' gap')+(now>=it.s&&now<it.s+it.d?' now':''),r=h('div',cls);
-  if(!it.t){r.append(h('time','',Plan.fmt(it.s,true)),h('span','nm','cisza'),h('span','du',mmss(it.d)));b.append(r);return}
-  if(!it.pin)r.append(h('time','',Plan.fmt(it.s,true)));
-  r.append(h('span','nm',nmT(it.t)),h('span','du',mmss(it.d)));
+var PL=null;
+function byId(){var m={};D.tracks.forEach(function(t){m[t.id]=t});return m}
+function pinned(){var m={};D.slots.forEach(function(s){m[s.track]=1});return m}
+function normOrder(){var ids=byId(),seen={},o=[];(D.order||[]).forEach(function(i){if(ids[i]&&!seen[i]){seen[i]=1;o.push(i)}});D.tracks.forEach(function(t){if(!seen[t.id]){seen[t.id]=1;o.push(t.id)}});D.order=o}
+function tfmt(s){return Plan.fmt(s,s%60!==0)}
+/* przypnij utwór na godzinie, o której gra w ramówce teraz (pierwsze wystąpienie); sec podane = konkretne wystąpienie z podglądu doby */
+function pinTrack(t,sec){if(!t.d)return st('Ten plik nie ma odczytanej długości, więc nie da się go przypiąć.');
+ if(sec==null){t.on=true;var P=Plan.build(D);for(var i=0;i<P.length;i++)if(P[i].t&&P[i].t.id==t.id&&!P[i].pin){sec=P[i].s;break}
+  if(sec==null)return st('Ten utwór nie mieści się w ramówce. Sprawdź jego długość.')}
+ D.slots.push({time:Plan.fmt(sec,true),track:t.id});draw();st('Zablokowano „'+nmT(t)+'” na '+tfmt(sec)+'. Gra tylko wtedy. Pamiętaj o Zapisz.')}
+function unpin(s){D.slots.splice(D.slots.indexOf(s),1);draw();st('Odpięto. Utwór wrócił do kolejki. Pamiętaj o Zapisz.')}
+
+function drawLocks(){var b=$('lo'),by=byId();b.innerHTML='';
+ var list=D.slots.map(function(s){return{s:s,sec:Plan.hms(s.time),t:by[s.track]}}).filter(function(x){return x.t&&x.sec!=null}).sort(function(a,b){return a.sec-b.sec});
+ if(!list.length){b.append(h('div','empty','Nic nie jest zablokowane. Ustaw utwór w kolejce poniżej i kliknij 📌.'));return}
+ var box=h('div','lockbox'),skipped=PL.skipped||[];
+ list.forEach(function(x){var r=h('div','lk'+(skipped.indexOf(x.s)>=0?' warn':'')),u=h('button','','✕ Odepnij');u.onclick=function(){unpin(x.s)};
+  r.append(h('time','','📌 '+tfmt(x.sec)),h('span','nm',nmT(x.t)),h('span','du',mmss(x.t.d)));
+  if(skipped.indexOf(x.s)>=0)r.append(h('span','bd','⚠ pominięty: ta sama godzina co inny'));r.append(u);box.append(r)});b.append(box)}
+
+function drawQueue(){var g=$('qu'),by=byId(),pn=pinned(),first={};g.innerHTML='';
+ PL.forEach(function(x){if(x.t&&!x.pin&&first[x.t.id]==null)first[x.t.id]=x.s});
+ var ids=D.order.filter(function(i){return by[i]&&!pn[i]});
+ if(!D.tracks.length){g.append(h('div','empty','Brak utworów. Kliknij „Odśwież z R2”.'));return}
+ if(!ids.length){g.append(h('div','empty','Wszystkie utwory są zablokowane na godzinach. Kolejka jest pusta.'));}
+ ids.forEach(function(id,n){var t=by[id],e=h('div','q'+(t.on?'':' off')+(t.d?'':' bad'));e.dataset.id=id;
+  var gr=h('div','grip','☰');gr.title='Przeciągnij, żeby zmienić miejsce w kolejce';
+  var nu=h('span','num',String(n+1)),ck=h('button','ck','✓');ck.title=t.on?'Wyłącz utwór w kolejce':'Włącz utwór w kolejce';ck.onclick=function(){t.on=!t.on;draw()};
+  var tx=h('div','tx'),ti=h('input','ti'),au=h('input','au');ti.value=t.t;ti.placeholder='Tytuł';au.value=t.a||'';au.placeholder='Autor';
+  ti.oninput=function(){t.t=ti.value;drawLocks();drawDay()};au.oninput=function(){t.a=au.value;drawLocks();drawDay()};tx.append(ti,au);
+  var mt=h('div','mt');mt.append(h('div','',t.d?mmss(t.d):'brak długości'),h('div','',!t.d?'':t.on?(first[id]!=null?'od '+Plan.fmt(first[id]):''):'wyłączony'));
+  var pb=h('button','pn','📌');pb.title='Zablokuj ten utwór na godzinie, o której teraz gra';pb.onclick=function(){pinTrack(t)};
+  e.append(gr,nu,ck,tx,mt,pb);g.append(e)});
+ var pool=PL.pool,sum=pool.reduce(function(a,t){return a+t.d},0);
+ $('cnt').textContent='W kolejce gra: '+pool.length+' z '+D.tracks.length+' · łącznie '+Math.floor(sum/3600)+' h '+Math.floor(sum%3600/60)+' min'}
+
+function drawDay(){var b=$('pl'),now=Plan.warsaw();b.innerHTML='';if(!PL)return;
+ var n=PL.filter(function(x){return x.t}).length;$('dys').textContent='Podgląd całej doby ('+n+' pozycji) · tak wygląda każdy dzień';
+ if(!$('dy').open)return;
+ PL.forEach(function(it){var r=h('div','pr'+(it.pin?' pin':'')+(it.t?'':' gap')+(now>=it.s&&now<it.s+it.d?' now':''));
+  r.append(h('time','',Plan.fmt(it.s,true)));
+  if(!it.t){r.append(h('span','nm','cisza'),h('span','du',mmss(it.d)));b.append(r);return}
+  r.append(h('span','nm',(it.pin?'📌 ':'')+nmT(it.t)),h('span','du',mmss(it.d)));
   if(it.cut)r.append(h('span','bd','✂ ucięty z '+mmss(it.t.d)));
-  if(it.pin){pinCtl(r,it.pin);var inp=r.lastChild.previousSibling;r.insertBefore(inp,r.firstChild)}
-  else{var pb=h('button','','📌');pb.title='Zablokuj ten utwór na tej godzinie';pb.onclick=function(){D.slots.push({time:Plan.fmt(it.s,true),track:it.t.id});draw();st('Zablokowano na '+Plan.fmt(it.s,true)+'. Pamiętaj o Zapisz.')};r.append(pb)}
+  if(!it.pin){var pb=h('button','','📌');pb.title='Zablokuj ten utwór na tej godzinie';pb.onclick=function(){pinTrack(it.t,it.s)};r.append(pb)}
   b.append(r)})}
-function drawTiles(){var g=$('gr');g.innerHTML='';if(!D.tracks.length)g.append(h('div','empty','Brak utworów. Kliknij „Odśwież z R2”.'));
- D.tracks.forEach(function(t){var n=pinsOf(t.id),e=h('div','tile'+(t.on?' on':'')+(n?' pinned':'')+(t.d?'':' bad')),top=h('div','top'),ck=h('span','ck','✓'),lk=h('button','lk'+(n?' on':''),n?'📌 '+n:'📌');
-  lk.title='Przypnij ten utwór do godziny w ramówce';lk.onclick=function(ev){ev.stopPropagation();addPin(t)};top.append(ck,lk);
-  var ti=h('input','ti');ti.value=t.t;ti.placeholder='Tytuł';ti.oninput=function(){t.t=ti.value;drawPlan()};var au=h('input','au');au.value=t.a||'';au.placeholder='Autor';au.oninput=function(){t.a=au.value;drawPlan()};
-  var mt=h('div','mt');mt.append(h('span','',t.d?mmss(t.d):'brak długości'),h('span','',n?'tylko w ramówce':''));
-  e.append(top,ti,au,mt);
-  e.onclick=function(ev){if(ev.target.closest('input,button'))return;if(n)return st('Ten utwór jest przypięty: gra tylko o wskazanych godzinach.');t.on=!t.on;draw()};g.append(e)});
- var pool=PL.pool,sum=pool.reduce(function(a,t){return a+t.d},0);$('cnt').textContent='W rotacji: '+pool.length+' z '+D.tracks.length+' · łącznie '+Math.floor(sum/3600)+' h '+Math.floor(sum%3600/60)+' min'}
-function draw(){PL=Plan.build(D);drawPlan();drawTiles()}
+$('dy').ontoggle=drawDay;
+
+function draw(){normOrder();PL=Plan.build(D);drawLocks();drawQueue();drawDay()}
+
+/* przeciąganie kolejki (myszka i dotyk) */
+(function(){var list=$('qu'),act=null,raf=0;
+ function ids(){return[].filter.call(list.children,function(c){return c.classList.contains('q')&&c!==act.row}).map(function(c){return c.dataset.id})}
+ function auto(){if(!act)return;var y=act.y,m=70,H=window.innerHeight;if(y<m)window.scrollBy(0,-Math.ceil((m-y)/6));else if(y>H-m-50)window.scrollBy(0,Math.ceil((y-(H-m-50))/6));move();raf=requestAnimationFrame(auto)}
+ function move(){var a=act;a.row.style.top=(a.y-a.off)+'px';
+  var kids=[].filter.call(list.children,function(c){return c!==a.row&&c!==a.ph}),before=null;
+  for(var i=0;i<kids.length;i++){var r=kids[i].getBoundingClientRect();if(a.y<r.top+r.height/2){before=kids[i];break}}
+  if(before){if(a.ph.nextSibling!==before)list.insertBefore(a.ph,before)}else if(list.lastChild!==a.ph)list.append(a.ph)}
+ list.addEventListener('pointerdown',function(e){var g=e.target.closest('.grip');if(!g||(e.button&&e.button!==0))return;e.preventDefault();
+  var row=g.closest('.q'),r=row.getBoundingClientRect(),ph=h('div','ph');ph.style.height=r.height+'px';
+  act={row:row,ph:ph,off:e.clientY-r.top,y:e.clientY,pid:e.pointerId,g:g};
+  row.after(ph);row.classList.add('drag');row.style.width=r.width+'px';row.style.left=r.left+'px';row.style.top=r.top+'px';
+  try{g.setPointerCapture(e.pointerId)}catch(x){}raf=requestAnimationFrame(auto)});
+ function onmove(e){if(act&&e.pointerId===act.pid){act.y=e.clientY;e.preventDefault()}}
+ function end(e){if(!act||e.pointerId!==act.pid)return;cancelAnimationFrame(raf);var a=act;act=null;
+  a.row.classList.remove('drag');a.row.style.width=a.row.style.left=a.row.style.top='';list.insertBefore(a.row,a.ph);a.ph.remove();
+  var neu=[].map.call(list.querySelectorAll('.q'),function(c){return c.dataset.id}),pn=pinned(),by=byId(),k=0,mine={};neu.forEach(function(i){mine[i]=1});
+  /* wolne utwory zajmują swoje miejsca w kolejności w nowym porządku, zablokowane zostają tam, gdzie były */
+  D.order=D.order.map(function(i){return by[i]&&!pn[i]?neu[k++]:i});draw();st('Kolejka zmieniona. Teraz możesz użyć 📌 albo kliknąć Zapisz.')}
+ list.addEventListener('pointermove',onmove);list.addEventListener('pointerup',end);list.addEventListener('pointercancel',end);
+ list.addEventListener('lostpointercapture',end)})();
+
 $('all').onclick=function(){D.tracks.forEach(function(t){if(t.d)t.on=true});draw()};$('none').onclick=function(){D.tracks.forEach(function(t){t.on=false});draw()};
-$('sh').onclick=function(){D.seed=Math.random().toString(36).slice(2,8);draw();st('Nowa losowa kolejność. Pamiętaj o Zapisz.')};
+$('sh').onclick=function(){var by=byId(),pn=pinned(),free=D.order.filter(function(i){return by[i]&&!pn[i]});
+ for(var i=free.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=free[i];free[i]=free[j];free[j]=x}
+ var k=0;D.order=D.order.map(function(i){return by[i]&&!pn[i]?free[k++]:i});draw();st('Kolejka przetasowana. Pamiętaj o Zapisz.')};
 $('rf').onclick=refresh;
-$('sv').onclick=function(){D.base=$('base').value.trim();if(D.base&&D.base.slice(-1)!='/')D.base+='/';
+$('sv').onclick=function(){D.base=$('base').value.trim();if(D.base&&D.base.slice(-1)!='/')D.base+='/';normOrder();
  var slots=D.slots.filter(function(s){return Plan.hms(s.time)!=null&&D.tracks.some(function(t){return t.id==s.track&&t.d>0})}).map(function(s){return{time:s.time,track:s.track}}).sort(function(x,y){return Plan.hms(x.time)-Plan.hms(y.time)}),
- out={base:D.base,seed:D.seed,tracks:D.tracks.map(function(t){return{id:t.id,t:t.t,a:t.a||'',f:t.f,d:t.d,on:t.on}}),slots:slots};
+ out={base:D.base,seed:D.seed,order:D.order,tracks:D.tracks.map(function(t){return{id:t.id,t:t.t,a:t.a||'',f:t.f,d:t.d,on:t.on}}),slots:slots};
  var b={message:'Lëtz Listen: aktualizacja',content:u8(JSON.stringify(out,null,1))};if(sha)b.sha=sha;st('Zapisuję…');
  gh('PUT',b).then(function(j){sha=j.content.sha;st('Zapisano. Radio zmieni się w ciągu kilku minut.')}).catch(function(e){st('Błąd zapisu: '+e.message+(sha?'':' (najpierw wczytaj radio.json: sprawdź repo i token)'))})};
 draw();if($('repo').value&&$('tok').value)load().then(function(){if($('acc').value&&$('kid').value)refresh()}).catch(function(e){st('Błąd GitHuba: '+e.message);$('set').open=true});else $('set').open=true;

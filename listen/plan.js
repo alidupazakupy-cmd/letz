@@ -1,7 +1,8 @@
 /* Lëtz Listen – silnik ramówki (wspólny dla playera i panelu).
    Doba (czas polski) to jeden ciąg pozycji od 00:00 do 24:00.
    - Przypięty utwór startuje dokładnie o swojej godzinie i gra tylko wtedy.
-   - Resztę doby wypełnia rotacja pozostałych (włączonych) utworów, tasowana wg "seed".
+   - Resztę doby wypełnia rotacja pozostałych (włączonych) utworów: w kolejności z "order"
+     (kolejka ustawiana w panelu przeciąganiem); gdy "order" nie ma, tasowana wg "seed".
      Rotacja dobiera utwory tak, żeby mieściły się przed następnym przypięciem; gdy żaden się
      nie mieści, ostatni zostaje ucięty (player wyciesza go w ostatnich sekundach).
    - Plan jest ten sam co dzień i identyczny u każdego słuchacza. */
@@ -27,8 +28,20 @@
     var pool = tracks.filter(function (t) { return t.on !== false && !pinned[t.id] });
     if (!pool.length) pool = tracks.filter(function (t) { return t.on !== false });
 
+    // kolejka ustawiona ręcznie w panelu: rotacja idzie dokładnie w tej kolejności
+    var ordered = Array.isArray(D.order) && D.order.length > 0;
+    if (ordered) {
+      var ix = {};
+      D.order.forEach(function (id, i) { ix[id] = i });
+      pool = pool.map(function (t, i) { return [t, i] })
+        .sort(function (a, b) {
+          var x = a[0].id in ix ? ix[a[0].id] : 1e9 + a[1], y = b[0].id in ix ? ix[b[0].id] : 1e9 + b[1];
+          return x - y
+        }).map(function (p) { return p[0] });
+    }
+
     var out = [], t = 0, queue = [], cyc = 0, last = null, sd = D.seed || 'letz', skipped = [];
-    function top() { while (pool.length && queue.length < pool.length) queue = queue.concat(shuffle(pool, rng(sd + '#' + (cyc++)))) }
+    function top() { while (pool.length && queue.length < pool.length) queue = queue.concat(ordered ? pool : shuffle(pool, rng(sd + '#' + (cyc++)))) }
 
     function fill(to) {
       var g = 0;
