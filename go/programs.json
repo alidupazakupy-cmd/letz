@@ -248,20 +248,32 @@
    "year": "2026",
    "desc": "Spin-off Europe Song Contest dla utworów, które w poprzednich edycjach głównego konkursu zakończyły rywalizację w top 10. Tutaj wracają na scenę po rewanż i walczą o zwycięstwo. Zobacz, czy dawne hity wciąż potrafią zdobyć publiczność.",
    "on": true,
-   "titleImg": "",
-   "textTitle": true,
+   "titleImg": "/go/img/pmxqsictvjlc-title-mxrsggv9.png",
+   "textTitle": false,
    "poster": "",
-   "bgImg": "",
+   "bgImg": "/go/img/pmxqsictvjlc-bg-mxrsh58e.jpg",
    "theme": {
-    "bg": "#14070b",
-    "accent": "#FF0050",
+    "bg": "#3163ac",
+    "accent": "#9e483c",
     "text": "#ffffff",
-    "overlay": 55
+    "overlay": 0
    },
    "seasons": [
     {
-     "name": "Sezon 1",
-     "episodes": []
+     "name": "Edycja 2",
+     "episodes": [],
+     "theme": {
+      "bg": "#3163ac",
+      "accent": "#9e483c",
+      "text": "#ffffff",
+      "overlay": 0
+     },
+     "bgImg": "/go/img/pmxqsictvjlc-bg-mxrsdixn.jpg",
+     "titleAlign": "left",
+     "titleImg": "/go/img/pmxqsictvjlc-title-mxrsfki0.png",
+     "titleSize": 75,
+     "titleX": -5,
+     "year": "2026"
     },
     {
      "name": "Edycja 1",
@@ -287,11 +299,13 @@
       "bg": "#c9351a",
       "accent": "#e6a295",
       "text": "#ffffff",
-      "overlay": 55
-     }
+      "overlay": 0
+     },
+     "titleAlign": "left"
     }
    ],
-   "titleSize": 100
+   "titleSize": 75,
+   "titleX": -5
   }
  ]
 }
