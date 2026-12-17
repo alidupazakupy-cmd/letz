@@ -283,7 +283,9 @@
      ]
     }
    ],
-   "titleSize": 100
+   "titleSize": 100,
+   "cardX": -2.5,
+   "cardY": 3
   },
   {
    "id": "pmxqsictvjlc",
@@ -350,7 +352,9 @@
     }
    ],
    "titleSize": 75,
-   "titleX": -5
+   "titleX": -5,
+   "cardX": 0,
+   "cardY": 0.5
   }
  ]
 }
