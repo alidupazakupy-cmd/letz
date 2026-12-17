@@ -353,7 +353,7 @@
    ],
    "titleSize": 75,
    "titleX": -5,
-   "cardX": 0,
+   "cardX": -0.5,
    "cardY": 0.5
   }
  ]
