@@ -14,10 +14,10 @@ function listView(){var g=$('grid'),ch=$('chips'),all=on(),tags=[];all.forEach(f
  g.textContent='';if(!list.length)return g.append(mk('p','empty',all.length?'Nic nie znaleziono.':'Programy pojawią się wkrótce.'));
  list.forEach(function(p){g.append(GO.card(p))});reveal(g,'.pcard')}
 function detail(p){var v=$('v-detail');v.textContent='';document.title=p.title+' – Lëtz Go';
- var seas=GO.norm(p).filter(function(s){return s&&(s.episodes||[]).length}),si=0,pl=null,now=null,sk=GO.skin(p,seas[0]),sig=JSON.stringify([sk.theme,sk.bgImg,sk.titleImg,sk.textTitle,sk.titleAlign,sk.titleSize,sk.titleX,sk.titleY,sk.tag,sk.year,sk.desc,sk.epCount]);
+ var seas=GO.norm(p).filter(function(s){return s&&(s.episodes||[]).length}),si=0,pl=null,now=null,sk=GO.skin(p,seas[0]),sig=JSON.stringify([sk.theme,sk.bgImg,sk.titleImg,sk.textTitle,sk.titleAlign,sk.titleSize,sk.titleX,sk.titleY,sk.tag,sk.year,sk.desc,sk.epCount,sk.mob]);
  GO.vars(sk,document.body);var hero=GO.hero(sk);v.append(hero);var w=mk('div','wrap');
  /* przełączenie sezonu = przełączenie szaty graficznej (kolory, tło, logo) */
- function applySkin(){var q=GO.skin(p,seas[si]),s2=JSON.stringify([q.theme,q.bgImg,q.titleImg,q.textTitle,q.titleAlign,q.titleSize,q.titleX,q.titleY,q.tag,q.year,q.desc,q.epCount]);if(s2===sig)return;
+ function applySkin(){var q=GO.skin(p,seas[si]),s2=JSON.stringify([q.theme,q.bgImg,q.titleImg,q.textTitle,q.titleAlign,q.titleSize,q.titleX,q.titleY,q.tag,q.year,q.desc,q.epCount,q.mob]);if(s2===sig)return;
   var old=JSON.parse(sig);sig=s2;GO.vars(q,document.body);GO.vars(q,hero);
   var bg=hero.querySelector('.dh-bg');
   if(bg&&old[1]!==q.bgImg){bg.style.opacity=0;setTimeout(function(){if(!q.bgImg){bg.style.backgroundImage='none';bg.style.opacity=1;return}

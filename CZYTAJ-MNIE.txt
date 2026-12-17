@@ -8,6 +8,8 @@ CO JEST NOWE
   Puste pola = wygląd programu. Na stronie programu wygląd zmienia się po kliknięciu
   zakładki sezonu (także gdy odtwarzacz sam przejdzie do kolejnego sezonu).
   Podgląd w panelu pokazuje sezon, który właśnie edytujesz.
+  Logo może mieć osobne położenie i rozmiar na telefonie (zaznacz „📱 Osobne położenie…”),
+  a w podglądzie panelu przełączasz widok PC / Telefon.
   Sezon może też mieć własną kategorię, rok i opis. Liczba odcinków w chipie liczy się
   sama dla wybranego sezonu (gdy program ma więcej niż jeden sezon).
 - Lëtz Go: położenie logo programu (do lewej / na środku / do prawej) jego rozmiar oraz dowolne przesunięcie (w prawo/lewo i w dół/górę).
