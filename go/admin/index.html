@@ -15,6 +15,14 @@ label{display:block;font-size:13px;color:#7a5a5c;margin:10px 0 4px}
 details.box summary{cursor:pointer;font-weight:700}
 .lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:900px){.lay{grid-template-columns:1fr}}
 .pv{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}.pv .frame{border-radius:14px;overflow:hidden;border:1px solid #ecd9db;background:var(--pbg,#14070b)}
+.pvw{position:relative;max-width:340px}
+.psa{display:none;position:absolute;border:2px solid #000;box-shadow:0 0 0 1px rgba(255,255,255,.8);pointer-events:none;z-index:4;box-sizing:border-box}
+.pov{display:none;position:absolute;border:1px dashed transparent;cursor:move;touch-action:none;z-index:5;box-sizing:border-box}.pov:hover,.pov.dr{border-color:rgba(255,255,255,.9)}
+.pov .hd{position:absolute;right:-9px;top:-9px;width:14px;height:14px;background:#fff;border:2px solid #000;border-radius:3px;cursor:nesw-resize}
+.pvw.ed .pcard{pointer-events:none}
+.dotrow{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:14px;color:#7a5a5c}
+button.dot{width:30px;height:30px;border-radius:50%;padding:0;border:2px solid #ddd;background:#ddd;flex:none}
+button.dot.on{background:#111;border-color:#ddd;box-shadow:0 0 0 2px #ddd}
 .pv .cardwrap{padding:14px;background:#0c0608;border:1px solid #333;border-radius:12px;max-width:340px;margin-bottom:8px}
 .plist{display:flex;flex-direction:column;gap:6px}.pi{display:flex;align-items:center;gap:6px;padding:7px 9px;border:2px solid #ecd9db;border-radius:11px;background:#fff;cursor:pointer}
 .pi.on{border-color:#FF0050}.pi b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pi.off b{opacity:.45}.pi button{padding:1px 7px}
@@ -41,7 +49,7 @@ button.p:hover{filter:brightness(1.08)}
 <div class="lay"><div>
 <div class="box"><h2>Programy</h2><div class="plist" id="plist"></div><p style="margin:10px 0 0"><button id="add" class="p">+ Dodaj program</button></p></div>
 <div id="ed"></div></div>
-<div class="pv"><div class="box"><h2>Podgląd kafelka (lista programów)</h2><div class="cardwrap" id="pvc"></div><div id="pcc"></div><h2 style="margin-top:14px">Podgląd strony programu</h2><div style="display:flex;gap:6px;margin:0 0 8px"><button type="button" id="pvpc" class="p">🖥 PC</button><button type="button" id="pvph">📱 Telefon</button></div><div class="frame" id="pvh"></div></div></div></div></div></div>
+<div class="pv"><div class="box"><h2>Podgląd kafelka (lista programów)</h2><div class="pvw" id="pvw"><div class="cardwrap" id="pvc"></div><div class="psa" id="psa"></div><div class="pov" id="pov"><i class="hd" title="Rozmiar"></i></div></div><div class="dotrow"><button type="button" class="dot" id="pvt" aria-pressed="false" title="Pole bezpieczne + przeciąganie logo"></button><span>Pokaż pole bezpieczne i przeciągaj logo (biały róg = rozmiar)</span></div><div id="pcc"></div><h2 style="margin-top:14px">Podgląd strony programu</h2><div style="display:flex;gap:6px;margin:0 0 8px"><button type="button" id="pvpc" class="p">🖥 PC</button><button type="button" id="pvph">📱 Telefon</button></div><div class="frame" id="pvh"></div></div></div></div></div></div>
 <div class="bar"><button class="p" id="save">Zapisz wszystko</button><span id="st"></span></div>
 <script src="/go/render.js?v=20261217a"></script>
 <script>
@@ -73,7 +81,7 @@ function drawList(){var l=$('plist');l.textContent='';if(!D.programs.length)l.ap
  D.programs.forEach(function(p,i){var r=mk('div','pi'+(i===cur?' on':'')+(p.on===false?' off':'')),b=mk('b','',p.title||'Bez tytułu'),u=mk('button','','↑'),d=mk('button','','↓');u.type=d.type='button';
   u.onclick=function(e){e.stopPropagation();mv(i,-1)};d.onclick=function(e){e.stopPropagation();mv(i,1)};r.onclick=function(){cur=i;drawAll()};r.append(b,u,d);l.append(r)})}
 function mv(i,d){var j=i+d;if(j<0||j>=D.programs.length)return;var a=D.programs;var t=a[i];a[i]=a[j];a[j]=t;if(cur===i)cur=j;else if(cur===j)cur=i;drawAll()}
-function preview(){var p=P();$('pvh').textContent='';$('pvc').textContent='';if(!p)return;var q=GO.skin(p,pvS>=0?(p.seasons||[])[pvS]:null);if(!pvPh&&q.mob)q=Object.assign({},q,{mob:null});$('pvh').append(GO.hero(q,res));$('pvc').append(GO.card(p,res,'#'));GO.vars(q,$('pvh'))}
+function preview(){var p=P();$('pvh').textContent='';$('pvc').textContent='';if(!p){placeOv();return}var q=GO.skin(p,pvS>=0?(p.seasons||[])[pvS]:null);if(!pvPh&&q.mob)q=Object.assign({},q,{mob:null});$('pvh').append(GO.hero(q,res));$('pvc').append(GO.card(p,res,'#'));GO.vars(q,$('pvh'));placeOv()}
 function fld(label,el,hint){var l=mk('label','',label);var w=mk('div');w.append(l,el);if(hint)w.append(mk('p','hint',hint));return w}
 function inp(type,key,obj,after){var e=document.createElement(type==='area'?'textarea':'input');if(type!=='area')e.type=type;e.value=obj[key]==null?'':obj[key];e.oninput=function(){obj[key]=type==='range'?+e.value:e.value;if(after)after(e);preview();drawList()};return e}
 function proc(file,kind){return new Promise(function(ok,no){var im=new Image(),u=URL.createObjectURL(file);im.onload=function(){var max=kind==='title'?1000:kind==='poster'?960:1920,k=Math.min(1,max/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
@@ -108,7 +116,8 @@ function posCtl(o,inherit){var sel=document.createElement('select'),opts=[['left
  var w=mk('div');w.append(r,r2);return w}
 function cardCtl(p){var w=mk('div','box');w.style.cssText='margin:0;padding:10px 12px';
  function row(key,lab,min,max,step,unit,def){var e=inp('range',key,p,function(x){x.parentNode.querySelector('label').textContent=lab+': '+x.value+unit});e.min=min;e.max=max;e.step=step;e.value=p[key]==null?def:p[key];var f=fld(lab+': '+e.value+unit,e);f.style.marginBottom='6px';f._e=e;f._lab=lab;f._unit=unit;f._def=def;f._key=key;return f}
- var fs=[row('cardSize','Rozmiar logo',40,250,5,'%',100),row('cardX','Przesuń w prawo / lewo',-60,60,1,'%',0),row('cardY','Przesuń w dół / górę',-35,35,1,'%',0)];
+ var fs=[row('cardSize','Rozmiar logo',40,250,1,'%',100),row('cardX','Przesuń w prawo / lewo',-100,100,.5,'%',0),row('cardY','Przesuń w dół / górę',-60,60,.5,'%',0)];
+ window.cardSync=function(){fs.forEach(function(f){var v=p[f._key]==null?f._def:p[f._key];f._e.value=v;f.querySelector('label').textContent=f._lab+': '+v+f._unit})};;
  fs.forEach(function(f){w.append(f)});
  var rs=mk('button','','Przywróć domyślne (kafelek)');rs.type='button';rs.onclick=function(){fs.forEach(function(f){delete p[f._key];f._e.value=f._def;f.querySelector('label').textContent=f._lab+': '+f._def+f._unit});preview();drawList()};
  w.append(rs,mk('p','hint','Dotyczy tylko małego kafelka na liście programów. 1% = 1% szerokości kafelka.'));return w}
@@ -165,6 +174,29 @@ function drawEd(){var ed=$('ed');ed.textContent='';var p=P();if(!p)return;
  var cbox=mk('div','box');cbox.append(mk('h2','','Sezony i odcinki'));var el=mk('div');el.id='epl';cbox.append(el);var ad=mk('button','p','+ Dodaj sezon');ad.type='button';ad.onclick=function(){p.seasons.push({name:'Sezon '+(p.seasons.length+1),episodes:[]});drawEps()};cbox.append(ad);
  var del=mk('button','d','Usuń ten program');del.type='button';del.onclick=function(){if(confirm('Usunąć program „'+(p.title||'')+'”?')){D.programs.splice(cur,1);cur=D.programs.length?0:-1;drawAll()}};
  ed.append(a,b,cbox,del);drawEps()}
+var ovOn=false;
+var SAFE={l:.075,r:.07,t:.10,b:.125}; /* pole bezpieczne wg logo Lëtz Talk: ułamek szerokości (l,r) i wysokości (t,b) kafelka */
+function placeOv(){var ov=$('pov'),sa=$('psa'),lg=$('pvc').querySelector('.ptitle'),card=$('pvc').querySelector('.pcard'),b=$('pvw').getBoundingClientRect();
+ if(!ovOn){ov.style.display=sa.style.display='none';return}
+ var c=card&&card.getBoundingClientRect();
+ if(c&&c.width){sa.style.display='block';sa.style.left=(c.left-b.left+c.width*SAFE.l)+'px';sa.style.top=(c.top-b.top+c.height*SAFE.t)+'px';sa.style.width=(c.width*(1-SAFE.l-SAFE.r))+'px';sa.style.height=(c.height*(1-SAFE.t-SAFE.b))+'px'}else sa.style.display='none';
+ if(!lg){ov.style.display='none';return}
+ var a=lg.getBoundingClientRect();
+ if(!a.width){lg.addEventListener('load',placeOv,{once:true});return}
+ ov.style.display='block';ov.style.left=(a.left-b.left)+'px';ov.style.top=(a.top-b.top)+'px';ov.style.width=a.width+'px';ov.style.height=a.height+'px'}
+$('pvt').onclick=function(){ovOn=!ovOn;$('pvt').classList.toggle('on',ovOn);$('pvt').setAttribute('aria-pressed',ovOn);$('pvw').classList.toggle('ed',ovOn);placeOv()};
+window.addEventListener('resize',placeOv);
+(function(){var ov=$('pov'),d=null;function cl(v,lo,hi){return Math.max(lo,Math.min(hi,v))}function r5(v){return Math.round(v*2)/2}
+ ov.addEventListener('pointerdown',function(e){var p=P(),card=$('pvc').querySelector('.pcard');if(!p||!card)return;e.preventDefault();var r=ov.getBoundingClientRect();
+  d={p:p,card:card,hd:e.target.classList.contains('hd'),x:e.clientX,y:e.clientY,W:card.getBoundingClientRect().width,cx:p.cardX||0,cy:p.cardY||0,cs:p.cardSize||100,w:r.width,h:r.height,id:e.pointerId};
+  ov.classList.add('dr');try{ov.setPointerCapture(e.pointerId)}catch(x){}});
+ ov.addEventListener('pointermove',function(e){if(!d||e.pointerId!==d.id)return;var dx=e.clientX-d.x,dy=e.clientY-d.y,p=d.p;
+  if(d.hd)p.cardSize=Math.round(cl(d.cs*(1+(dx-dy)/(d.w+d.h)),40,250));
+  else{p.cardX=r5(cl(d.cx+dx/d.W*100,-100,100));p.cardY=r5(cl(d.cy+dy/d.W*100,-60,60))}
+  d.card.style.setProperty('--csz',String(p.cardSize||100));d.card.style.setProperty('--cx',String(p.cardX||0));d.card.style.setProperty('--cy',String(p.cardY||0));
+  placeOv();if(window.cardSync)cardSync()});
+ function end(e){if(!d||e.pointerId!==d.id)return;d=null;ov.classList.remove('dr');preview()}
+ ov.addEventListener('pointerup',end);ov.addEventListener('pointercancel',end)})();
 function drawAll(){pvS=-1;drawList();drawEd();preview()}
 $('add').onclick=function(){D.programs.push({id:uid(),slug:'',title:'Nowy program',tag:'',year:'',desc:'',on:true,titleImg:'',textTitle:true,poster:'',bgImg:'',theme:{bg:'#14070b',accent:'#FF0050',text:'#ffffff',overlay:55},seasons:[{name:'Sezon 1',episodes:[]}]});cur=D.programs.length-1;drawAll()};
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
