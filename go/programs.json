@@ -282,7 +282,13 @@
      "titleSize": 75,
      "year": "2026",
      "titleX": -5,
-     "titleY": 0
+     "titleY": 0,
+     "theme": {
+      "bg": "#c9351a",
+      "accent": "#e6a295",
+      "text": "#ffffff",
+      "overlay": 55
+     }
     }
    ],
    "titleSize": 100
