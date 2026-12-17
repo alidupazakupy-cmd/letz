@@ -37,13 +37,21 @@ details.s{background:var(--card);border:1px solid var(--line);border-radius:14px
 .q.bad{border-style:dashed}
 .q.drag{position:fixed;z-index:50;box-shadow:0 14px 34px rgba(60,10,20,.35);border-color:var(--red);opacity:1;cursor:grabbing;margin:0}
 .ph{border:2px dashed var(--red);border-radius:14px;background:#FFE9EF}
-/* doba */
+/* doba: kafelki jak w kolejce */
 details.day{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}details.day>summary{padding:12px 14px}
-.pl{max-height:60vh;overflow:auto}
-.pr{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px 12px;border-top:1px solid var(--line);font-size:14px}
-.pr time{font-variant-numeric:tabular-nums;color:var(--muted);min-width:68px}.pr .nm{flex:1 1 150px;min-width:0}.pr .du{color:var(--muted);font-size:13px;min-width:38px;text-align:right}
-.pr.pin{background:#FFE9EF}.pr.pin .nm{font-weight:700}.pr.gap{color:var(--muted);font-style:italic}.pr.now{outline:2px solid var(--red);outline-offset:-2px}
-.pr button{padding:2px 8px;border-radius:7px}.bd{font-size:12px;background:var(--pink);border-radius:6px;padding:1px 6px}
+.pl{max-height:70vh;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--bg);border-top:1px solid var(--line)}
+.dt{flex:none;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.dt time{flex:none;min-width:76px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted)}
+.dt .tx{flex:1;min-width:0;display:flex;flex-direction:column}.dt .ti{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dt .au{color:var(--muted);font-size:13px}
+.dt .mt{flex:none;text-align:right;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dt.pin{background:#FFE9EF;border-color:var(--pink)}.dt.pin time{color:var(--red)}
+.dt.gap{border-style:dashed;color:var(--muted);font-style:italic}.dt.now{outline:2px solid var(--red);outline-offset:-2px}
+.dt button{flex:none;padding:6px 9px;border-radius:9px}.bd{font-size:12px;background:var(--pink);border-radius:6px;padding:1px 6px;white-space:nowrap}
+/* edycja przypięć */
+.lk input[type=time]{width:auto;flex:none;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums;padding:5px 8px}
+.lk button{flex:none;padding:6px 10px;border-radius:9px}
+.addpin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:10px 12px;background:var(--card);border:1px dashed var(--pink);border-radius:14px}
+.addpin select{flex:1 1 220px;width:auto;min-width:0}.addpin input{flex:none;width:auto}
 .sv{position:fixed;left:0;right:0;bottom:0;background:var(--mar);color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:60}#st{font-size:14px}
 </style></head><body><div class="w"><h1>Lëtz Listen · panel</h1>
 <details class="s" id="set"><summary>⚙ Ustawienia połączeń (GitHub i Cloudflare R2)</summary><div class="g">
@@ -54,8 +62,9 @@ details.day{margin-top:18px;background:var(--card);border:1px solid var(--line);
 <div><label>R2: nazwa bucketa</label><input id="bkt" placeholder="letz-listen-mp3"></div>
 <div><label>R2: Access Key ID</label><input id="kid"></div>
 <div><label>R2: Secret Access Key</label><input id="sec" type="password"></div></div></details>
-<h2>📌 Zablokowane</h2><p class="hint">Te utwory grają tylko o podanej godzinie (i nigdzie indziej). Żeby przenieść utwór w inne miejsce, kliknij „Odepnij” (wróci do kolejki), ustaw go w kolejce i przypnij jeszcze raz.</p>
+<h2>📌 Zablokowane</h2><p class="hint">Te utwory grają tylko o podanych godzinach. Godzinę zmienisz wprost w polu (HH:MM:SS). Przycisk <b>＋</b> dodaje ten sam utwór jeszcze raz w ciągu doby, a <b>✕</b> usuwa jedno przypięcie. Utwór bez żadnego przypięcia wraca do kolejki.</p>
 <div id="lo"></div>
+<div class="addpin"><b>Przypnij:</b><select id="apt"></select><input type="time" step="1" id="apm" value="12:00:00"><button class="p" id="apb">📌 Przypnij o tej godzinie</button></div>
 <h2>Kolejka</h2><p class="hint">Chwyć <b>☰</b> i przeciągnij utwór w górę lub w dół, tak jak w kolejce na Spotify. Radio gra kolejkę od góry i po ostatnim utworze zaczyna od nowa. Kiedy utwór stoi tam, gdzie chcesz, kliknij <b>📌</b>: zablokuje się dokładnie na godzinie, o której właśnie by zagrał. Kółko ✓ włącza lub wyłącza utwór w kolejce.</p>
 <div class="tb"><button class="p" id="rf">⟳ Odśwież z R2</button><button id="all">✓ Włącz wszystkie</button><button id="none">Wyłącz wszystkie</button><button id="sh">🔀 Przetasuj kolejkę</button><span id="cnt"></span></div>
 <div id="qu" class="queue"></div>
@@ -109,15 +118,25 @@ function pinTrack(t,sec){if(!t.d)return st('Ten plik nie ma odczytanej długośc
  if(sec==null){t.on=true;var P=Plan.build(D);for(var i=0;i<P.length;i++)if(P[i].t&&P[i].t.id==t.id&&!P[i].pin){sec=P[i].s;break}
   if(sec==null)return st('Ten utwór nie mieści się w ramówce. Sprawdź jego długość.')}
  D.slots.push({time:Plan.fmt(sec,true),track:t.id});draw();st('Zablokowano „'+nmT(t)+'” na '+tfmt(sec)+'. Gra tylko wtedy. Pamiętaj o Zapisz.')}
-function unpin(s){D.slots.splice(D.slots.indexOf(s),1);draw();st('Odpięto. Utwór wrócił do kolejki. Pamiętaj o Zapisz.')}
+var focusSlot=null;
+function unpin(s){D.slots.splice(D.slots.indexOf(s),1);draw();st('Usunięto przypięcie. Pamiętaj o Zapisz.')}
+function addPin(id,sec){var t=byId()[id];if(!t||!t.d)return st('Ten plik nie ma odczytanej długości, więc nie da się go przypiąć.');
+ var taken={};D.slots.forEach(function(s){taken[Plan.hms(s.time)]=1});while(taken[sec])sec=(sec+60)%Plan.DAY;
+ var s={time:Plan.fmt(sec,true),track:id};D.slots.push(s);focusSlot=s;draw();st('Przypięto „'+nmT(t)+'” na '+tfmt(sec)+'. Pamiętaj o Zapisz.')}
 
 function drawLocks(){var b=$('lo'),by=byId();b.innerHTML='';
+ var sel=$('apt'),keep=sel.value;sel.innerHTML='';D.tracks.filter(function(t){return t.d>0}).forEach(function(t){var o=h('option','',nmT(t));o.value=t.id;sel.append(o)});if(keep)sel.value=keep;
  var list=D.slots.map(function(s){return{s:s,sec:Plan.hms(s.time),t:by[s.track]}}).filter(function(x){return x.t&&x.sec!=null}).sort(function(a,b){return a.sec-b.sec});
- if(!list.length){b.append(h('div','empty','Nic nie jest zablokowane. Ustaw utwór w kolejce poniżej i kliknij 📌.'));return}
- var box=h('div','lockbox'),skipped=PL.skipped||[];
- list.forEach(function(x){var r=h('div','lk'+(skipped.indexOf(x.s)>=0?' warn':'')),u=h('button','','✕ Odepnij');u.onclick=function(){unpin(x.s)};
-  r.append(h('time','','📌 '+tfmt(x.sec)),h('span','nm',nmT(x.t)),h('span','du',mmss(x.t.d)));
-  if(skipped.indexOf(x.s)>=0)r.append(h('span','bd','⚠ pominięty: ta sama godzina co inny'));r.append(u);box.append(r)});b.append(box)}
+ if(!list.length){b.append(h('div','empty','Nic nie jest zablokowane. Wpisz godzinę poniżej albo ustaw utwór w kolejce i kliknij 📌.'));return}
+ var box=h('div','lockbox'),skipped=PL.skipped||[],fi=null;
+ list.forEach(function(x){var bad=skipped.indexOf(x.s)>=0,r=h('div','lk'+(bad?' warn':'')),tm=h('input');tm.type='time';tm.step='1';tm.value=Plan.fmt(x.sec,true);tm.title='Godzina, o której gra ten utwór';
+  tm.onchange=function(){var v=Plan.hms(tm.value);if(v==null){tm.value=Plan.fmt(x.sec,true);return}x.s.time=Plan.fmt(v,true);draw();st('Zmieniono godzinę na '+tfmt(v)+'. Pamiętaj o Zapisz.')};
+  var pl=h('button','','＋'),u=h('button','','✕');pl.title='Przypnij ten sam utwór jeszcze raz w ciągu doby';u.title='Usuń to przypięcie';
+  pl.onclick=function(){addPin(x.t.id,(x.sec+43200)%Plan.DAY)};u.onclick=function(){unpin(x.s)};
+  r.append(h('span','','📌'),tm,h('span','nm',nmT(x.t)),h('span','du',mmss(x.t.d)));
+  if(bad)r.append(h('span','bd','⚠ pominięty: ta sama godzina co inny'));r.append(pl,u);box.append(r);if(x.s===focusSlot)fi=tm});
+ b.append(box);if(fi){fi.focus();focusSlot=null}}
+$('apb').onclick=function(){var id=$('apt').value,v=Plan.hms($('apm').value);if(!id)return st('Brak utworów do przypięcia.');if(v==null)return st('Wpisz godzinę w formacie GG:MM.');addPin(id,v)};
 
 function drawQueue(){var g=$('qu'),by=byId(),pn=pinned(),first={};g.innerHTML='';
  PL.forEach(function(x){if(x.t&&!x.pin&&first[x.t.id]==null)first[x.t.id]=x.s});
@@ -137,15 +156,17 @@ function drawQueue(){var g=$('qu'),by=byId(),pn=pinned(),first={};g.innerHTML=''
 
 function drawDay(){var b=$('pl'),now=Plan.warsaw();b.innerHTML='';if(!PL)return;
  var n=PL.filter(function(x){return x.t}).length;$('dys').textContent='Podgląd całej doby ('+n+' pozycji) · tak wygląda każdy dzień';
- if(!$('dy').open)return;
- PL.forEach(function(it){var r=h('div','pr'+(it.pin?' pin':'')+(it.t?'':' gap')+(now>=it.s&&now<it.s+it.d?' now':''));
+ if(!$('dy').open)return;var cur=null;
+ PL.forEach(function(it){var on=now>=it.s&&now<it.s+it.d,r=h('div','dt'+(it.pin?' pin':'')+(it.t?'':' gap')+(on?' now':'')),tx=h('div','tx'),mt=h('div','mt');
   r.append(h('time','',Plan.fmt(it.s,true)));
-  if(!it.t){r.append(h('span','nm','cisza'),h('span','du',mmss(it.d)));b.append(r);return}
-  r.append(h('span','nm',(it.pin?'📌 ':'')+nmT(it.t)),h('span','du',mmss(it.d)));
-  if(it.cut)r.append(h('span','bd','✂ ucięty z '+mmss(it.t.d)));
-  if(!it.pin){var pb=h('button','','📌');pb.title='Zablokuj ten utwór na tej godzinie';pb.onclick=function(){pinTrack(it.t,it.s)};r.append(pb)}
-  b.append(r)})}
-$('dy').ontoggle=drawDay;
+  if(!it.t){tx.append(h('div','ti','cisza'));mt.append(h('div','',mmss(it.d)));r.append(tx,mt);b.append(r);return}
+  tx.append(h('div','ti',(it.pin?'📌 ':'')+it.t.t));if(it.t.a)tx.append(h('div','au',it.t.a));
+  mt.append(h('div','',mmss(it.d)));if(it.cut)mt.append(h('div','bd','✂ ucięty z '+mmss(it.t.d)));r.append(tx,mt);
+  var pb=h('button','',it.pin?'✕':'📌');
+  if(it.pin){pb.title='Usuń to przypięcie';pb.onclick=function(){unpin(it.pin)}}else{pb.title='Zablokuj ten utwór na tej godzinie';pb.onclick=function(){pinTrack(it.t,it.s)}}
+  r.append(pb);b.append(r);if(on)cur=r});
+ if(cur&&!drawDay.done){drawDay.done=1;b.scrollTop=cur.offsetTop-b.clientHeight/3}}
+$('dy').ontoggle=function(){drawDay.done=0;drawDay()};
 
 function draw(){normOrder();PL=Plan.build(D);drawLocks();drawQueue();drawDay()}
 

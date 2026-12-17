@@ -7,9 +7,9 @@ function embed(u,auto){var y=yt(u);if(!y.id&&!y.list)return '';var q='rel=0&mode
 function thumb(e){var y=yt(e.v);return e.th||(y.id?'https://i.ytimg.com/vi/'+y.id+'/hqdefault.jpg':'')}
 function rgb(h){h=(h||'').replace('#','');if(h.length==3)h=h.replace(/./g,'$&$&');var n=parseInt(h,16);return isNaN(n)?[0,0,0]:[n>>16&255,n>>8&255,n&255]}
 function ink(h){var c=rgb(h);return (.299*c[0]+.587*c[1]+.114*c[2])>150?'#111':'#fff'}
-var KEYS=['--csz','--pbg','--acc','--acc-ink','--ptx','--ov','--tsz','--tx','--ty','--tszm','--txm','--tym'];
+var KEYS=['--csz','--pbg','--acc','--acc-ink','--ptx','--ov','--tsz','--tx','--ty','--tszm','--txm','--tym','--cx','--cy'];
 function vars(p,el){var t=p.theme||{},a=t.accent||'#FF0050';el.style.setProperty('--pbg',t.bg||'#14070b');el.style.setProperty('--acc',a);el.style.setProperty('--acc-ink',ink(a));
- el.style.setProperty('--ptx',t.text||'#ffffff');el.style.setProperty('--ov',String((t.overlay==null?55:t.overlay)/100));el.style.setProperty('--tsz',String(p.titleSize||100));el.style.setProperty('--csz',String(p.cardSize||100));el.style.setProperty('--tx',String(p.titleX||0));el.style.setProperty('--ty',String(p.titleY||0));el.setAttribute('data-ta',p.titleAlign||'left');
+ el.style.setProperty('--ptx',t.text||'#ffffff');el.style.setProperty('--ov',String((t.overlay==null?55:t.overlay)/100));el.style.setProperty('--tsz',String(p.titleSize||100));el.style.setProperty('--csz',String(p.cardSize||100));el.style.setProperty('--cx',String(p.cardX||0));el.style.setProperty('--cy',String(p.cardY||0));el.style.setProperty('--tx',String(p.titleX||0));el.style.setProperty('--ty',String(p.titleY||0));el.setAttribute('data-ta',p.titleAlign||'left');
  var m=p.mob;if(m){el.style.setProperty('--tszm',String(m.titleSize||100));el.style.setProperty('--txm',String(m.titleX||0));el.style.setProperty('--tym',String(m.titleY||0));el.setAttribute('data-tam',m.titleAlign||'left')}
  else{el.style.removeProperty('--tszm');el.style.removeProperty('--txm');el.style.removeProperty('--tym');el.removeAttribute('data-tam')}}
 function unvars(el){KEYS.forEach(function(k){el.style.removeProperty(k)});el.removeAttribute('data-ta');el.removeAttribute('data-tam')}

@@ -14,8 +14,8 @@ label{display:block;font-size:13px;color:#7a5a5c;margin:10px 0 4px}
 .box{background:#fff;border:1px solid #ecd9db;border-radius:14px;padding:14px;margin-bottom:12px}
 details.box summary{cursor:pointer;font-weight:700}
 .lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:900px){.lay{grid-template-columns:1fr}}
-.pv{position:sticky;top:10px}.pv .frame{border-radius:14px;overflow:hidden;border:1px solid #ecd9db;background:var(--pbg,#14070b)}
-.pv .cardwrap{padding:14px;background:#0c0608;border-top:1px solid #333;max-width:340px}
+.pv{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}.pv .frame{border-radius:14px;overflow:hidden;border:1px solid #ecd9db;background:var(--pbg,#14070b)}
+.pv .cardwrap{padding:14px;background:#0c0608;border:1px solid #333;border-radius:12px;max-width:340px;margin-bottom:8px}
 .plist{display:flex;flex-direction:column;gap:6px}.pi{display:flex;align-items:center;gap:6px;padding:7px 9px;border:2px solid #ecd9db;border-radius:11px;background:#fff;cursor:pointer}
 .pi.on{border-color:#FF0050}.pi b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pi.off b{opacity:.45}.pi button{padding:1px 7px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -41,7 +41,7 @@ button.p:hover{filter:brightness(1.08)}
 <div class="lay"><div>
 <div class="box"><h2>Programy</h2><div class="plist" id="plist"></div><p style="margin:10px 0 0"><button id="add" class="p">+ Dodaj program</button></p></div>
 <div id="ed"></div></div>
-<div class="pv"><div class="box"><h2>Podgląd strony programu</h2><div style="display:flex;gap:6px;margin:0 0 8px"><button type="button" id="pvpc" class="p">🖥 PC</button><button type="button" id="pvph">📱 Telefon</button></div><div class="frame" id="pvh"></div><h2 style="margin-top:14px">Podgląd kafelka</h2><div class="cardwrap" id="pvc"></div></div></div></div></div>
+<div class="pv"><div class="box"><h2>Podgląd kafelka (lista programów)</h2><div class="cardwrap" id="pvc"></div><div id="pcc"></div><h2 style="margin-top:14px">Podgląd strony programu</h2><div style="display:flex;gap:6px;margin:0 0 8px"><button type="button" id="pvpc" class="p">🖥 PC</button><button type="button" id="pvph">📱 Telefon</button></div><div class="frame" id="pvh"></div></div></div></div></div></div>
 <div class="bar"><button class="p" id="save">Zapisz wszystko</button><span id="st"></span></div>
 <script src="/go/render.js?v=20261217a"></script>
 <script>
@@ -106,10 +106,12 @@ function posCtl(o,inherit){var sel=document.createElement('select'),opts=[['left
  function sl(key,lab,min,max){var e=inp('range',key,o,function(x){x.parentNode.querySelector('label').textContent=lab+': '+x.value+' px'});e.min=min;e.max=max;e.step=5;e.value=o[key]||0;return fld(lab+': '+(o[key]||0)+' px',e)}
  var r2=mk('div','row');r2.append(sl('titleX','Przesuń w prawo / lewo',-500,500),sl('titleY','Przesuń w dół / górę',-250,250));
  var w=mk('div');w.append(r,r2);return w}
-function cardCtl(p){var w=mk('div','box');w.style.cssText='margin:12px 0 0;padding:12px 14px';
- var e=inp('range','cardSize',p,function(x){x.parentNode.querySelector('label').textContent='Rozmiar logo na kafelku (lista programów): '+x.value+'%'});e.min=40;e.max=250;e.step=5;e.value=p.cardSize||100;
- var rs=mk('button','','Przywróć 100%');rs.type='button';rs.style.marginTop='6px';rs.onclick=function(){delete p.cardSize;e.value=100;e.parentNode.querySelector('label').textContent='Rozmiar logo na kafelku (lista programów): 100%';preview()};
- var f=fld('Rozmiar logo na kafelku (lista programów): '+(p.cardSize||100)+'%',e,'Dotyczy tylko małego kafelka na liście programów. Podgląd kafelka jest u góry.');f.append(rs);w.append(f);return w}
+function cardCtl(p){var w=mk('div','box');w.style.cssText='margin:0;padding:10px 12px';
+ function row(key,lab,min,max,step,unit,def){var e=inp('range',key,p,function(x){x.parentNode.querySelector('label').textContent=lab+': '+x.value+unit});e.min=min;e.max=max;e.step=step;e.value=p[key]==null?def:p[key];var f=fld(lab+': '+e.value+unit,e);f.style.marginBottom='6px';f._e=e;f._lab=lab;f._unit=unit;f._def=def;f._key=key;return f}
+ var fs=[row('cardSize','Rozmiar logo',40,250,5,'%',100),row('cardX','Przesuń w prawo / lewo',-60,60,1,'%',0),row('cardY','Przesuń w dół / górę',-35,35,1,'%',0)];
+ fs.forEach(function(f){w.append(f)});
+ var rs=mk('button','','Przywróć domyślne (kafelek)');rs.type='button';rs.onclick=function(){fs.forEach(function(f){delete p[f._key];f._e.value=f._def;f.querySelector('label').textContent=f._lab+': '+f._def+f._unit});preview();drawList()};
+ w.append(rs,mk('p','hint','Dotyczy tylko małego kafelka na liście programów. 1% = 1% szerokości kafelka.'));return w}
 function skinBox(p,s,si){var dt=mk('details','box skin'),sm=mk('summary','',GO.hasSkin(s)?'🎨 Własny wygląd tego sezonu (włączony)':'🎨 Własny wygląd tego sezonu (jak w programie)');dt.append(sm);dt.style.margin='0 0 10px';
  if(GO.hasSkin(s))dt.open=true;
  var body=mk('div');dt.append(body);
@@ -155,7 +157,7 @@ function drawEd(){var ed=$('ed');ed.textContent='';var p=P();if(!p)return;
  var tc=document.createElement('input');tc.type='checkbox';tc.checked=!!p.textTitle;tc.style.width='auto';tc.onchange=function(){p.textTitle=tc.checked;preview()};
  var tl=mk('label','');tl.style.cssText='display:flex;gap:8px;align-items:center;color:#2a1213;font-size:15px';tl.append(tc,document.createTextNode('Pokaż tytuł jako tekst (nawet jeśli jest grafika)'));
  b.append(imgf('Tytuł jako grafika (logo programu, najlepiej PNG z przezroczystym tłem)','title','titleImg'),tl,imgf('Tło strony programu (szeroki obraz)','bg','bgImg','Zmniejszy się do 1920 px.'),imgf('Kafelek na liście (16:9, jeśli pusty użyje tła)','poster','poster'),posCtl(p,false),mobCtl(p,false,drawEd));
- b.append(cardCtl(p));
+ var cc=$('pcc');cc.textContent='';cc.append(cardCtl(p));
  p.theme=p.theme||{};var th=p.theme,c=mk('div','row3');
  c.append(fld('Kolor tła',inp('color','bg',th)),fld('Kolor akcentu (przyciski)',inp('color','accent',th)),fld('Kolor tekstu',inp('color','text',th)));
  b.append(c,fld('Przyciemnienie tła (kolor tła na obrazku): '+(th.overlay==null?55:th.overlay)+'%',(function(){var e=inp('range','overlay',th,function(x){x.parentNode.querySelector('label').textContent='Przyciemnienie tła (kolor tła na obrazku): '+x.value+'%'});e.min=0;e.max=100;e.value=th.overlay==null?55:th.overlay;return e})()));
