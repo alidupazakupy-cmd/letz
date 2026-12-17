@@ -274,7 +274,18 @@
    "seasons": [
     {
      "name": "Edycja 2",
-     "episodes": [],
+     "episodes": [
+      {
+       "t": "RECAP - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/7BLuBewXVcg?si=I69DunWNuDugYe7G"
+      },
+      {
+       "t": "RESULTS - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/BzMFlkSA2ig?si=n0L4GpMB2N0gt_Fv"
+      }
+     ],
      "theme": {
       "bg": "#3163ac",
       "accent": "#9e483c",
