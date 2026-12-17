@@ -254,40 +254,6 @@
    "cardY": 8.5
   },
   {
-   "id": "pmxqpm0j5io0",
-   "slug": "letz-talk",
-   "title": "Lëtz Talk!",
-   "tag": "Program śniadaniowy",
-   "year": "2026",
-   "desc": "Prowadzony przez Ize Kisio Program śniadaniowy.",
-   "on": true,
-   "titleImg": "/go/img/pmxqpm0j5io0-title-mxqpnm3c.png",
-   "textTitle": false,
-   "poster": "/go/img/pmxqpm0j5io0-poster-mxqpnfvq.jpg",
-   "bgImg": "/go/img/pmxqpm0j5io0-bg-mxqpnbss.jpg",
-   "theme": {
-    "bg": "#4c108d",
-    "accent": "#ff2a59",
-    "text": "#ffffff",
-    "overlay": 0
-   },
-   "seasons": [
-    {
-     "name": "Sezon 1",
-     "episodes": [
-      {
-       "t": "Odcinek 1",
-       "d": "Tajemnicza Monika naprzeciw Sandry S.",
-       "v": "https://youtu.be/wY2nGoJS27c?si=hToRg7ic7vFdPyuh"
-      }
-     ]
-    }
-   ],
-   "titleSize": 100,
-   "cardX": -2.5,
-   "cardY": 3
-  },
-  {
    "id": "pmxqsictvjlc",
    "slug": "eursc-as",
    "title": "Europe Song Contest: All Stars",
@@ -355,6 +321,71 @@
    "titleX": -5,
    "cardX": -0.5,
    "cardY": 0.5
+  },
+  {
+   "id": "pmxrvv3d1u58",
+   "slug": "asc",
+   "title": "Asia Song Contest",
+   "tag": "Konkurs",
+   "year": "2026",
+   "desc": "Azjatycki spin-off Europe Song Contest. Utwory z całej Azji stają do rywalizacji o zwycięstwo na własnej scenie. Zobacz, która piosenka zdobędzie publiczność.",
+   "on": false,
+   "titleImg": "/go/img/pmxrvv3d1u58-title-mxrw7ge8.png",
+   "textTitle": false,
+   "poster": "",
+   "bgImg": "",
+   "theme": {
+    "bg": "#14070b",
+    "accent": "#FF0050",
+    "text": "#ffffff",
+    "overlay": 55
+   },
+   "seasons": [
+    {
+     "name": "Edycja 10",
+     "episodes": []
+    }
+   ],
+   "cardSize": 173,
+   "cardX": -4,
+   "cardY": 4.5,
+   "titleSize": 85,
+   "titleX": -35,
+   "titleY": 30
+  },
+  {
+   "id": "pmxqpm0j5io0",
+   "slug": "letz-talk",
+   "title": "Lëtz Talk!",
+   "tag": "Program śniadaniowy",
+   "year": "2026",
+   "desc": "Prowadzony przez Ize Kisio Program śniadaniowy.",
+   "on": true,
+   "titleImg": "/go/img/pmxqpm0j5io0-title-mxqpnm3c.png",
+   "textTitle": false,
+   "poster": "/go/img/pmxqpm0j5io0-poster-mxqpnfvq.jpg",
+   "bgImg": "/go/img/pmxqpm0j5io0-bg-mxqpnbss.jpg",
+   "theme": {
+    "bg": "#4c108d",
+    "accent": "#ff2a59",
+    "text": "#ffffff",
+    "overlay": 0
+   },
+   "seasons": [
+    {
+     "name": "Sezon 1",
+     "episodes": [
+      {
+       "t": "Odcinek 1",
+       "d": "Tajemnicza Monika naprzeciw Sandry S.",
+       "v": "https://youtu.be/wY2nGoJS27c?si=hToRg7ic7vFdPyuh"
+      }
+     ]
+    }
+   ],
+   "titleSize": 100,
+   "cardX": -2.5,
+   "cardY": 3
   }
  ]
 }
