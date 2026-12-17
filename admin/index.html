@@ -253,7 +253,7 @@ function build(){var ed=$('ed');ed.textContent='';var T=tabsUI(ed);
  [['lets/logo.png','Logo','image/png',640],['lets/bg.jpg','Tło i pasek na dole','image/jpeg',1500]].forEach(function(m){lg.append(imgBox(m))});
  T.glosowanie2.prepend(lc);T.glosowanie2.append(voteCard(true));T.casting.append(castCard());T.strony.append(pagesCard());
  T.artykuly.prepend(articlesCard());
- [['ramowka','Ramówka'],['wiadomosci','Wiadomości'],['programy','Programy'],['kontakt','Kontakt'],['artykuly','Artykuły']].forEach(function(o){T[o[0]].prepend(offCard(o[0],o[1]))});refreshLinks();
+ [['ramowka','Ramówka'],['wiadomosci','Wiadomości'],['programy','Programy'],['kontakt','Kontakt'],['artykuly','Artykuły'],['letsvote','Drugie głosowanie (/lets/vote/)']].forEach(function(o){var t=o[0]==='letsvote'?'glosowanie2':o[0];T[t].prepend(offCard(o[0],o[1]))});refreshLinks();
  var c=el('section','card');c.append(el('h2',null,'Obrazy'),el('p',null,'Wybierz nowy plik, aby podmienić obraz. Zapisuje się od razu i widać go na stronie po około minucie.'));
  var g=el('div','imgs');IM.forEach(function(m){g.append(imgBox(m))});c.append(g);T.obrazy.append(c);T.start()}
 function imgBox(m){var d=el('div'),im=el('img');im.src='/assets/'+m[0]+'?'+Date.now();im.alt='';var l=el('label',null,m[1]),f=el('input');f.type='file';f.accept='image/*';

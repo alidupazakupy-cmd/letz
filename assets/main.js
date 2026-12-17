@@ -95,12 +95,13 @@ function when(d){var m=/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(d||'')
 function dates(){$$('time[data-d]').forEach(function(e){var v=when(e.getAttribute('data-d'));if(v)e.textContent=v})}
 function norm(p){return p.replace(/index\.html$/,'').replace(/\/?$/,'/')}
 function offSet(C){var s={},o=C.off||{};['ramowka','wiadomosci','programy','kontakt','artykuly'].forEach(function(k){if(o[k])s['/'+k+'/']=1});
+ if(o.letsvote)s['/lets/vote/']=1;
  (C.pages||[]).forEach(function(p){if(p.off&&p.slug)s['/'+p.slug+'/']=1});(C.articles||[]).forEach(function(a){if(a.off&&a.slug)s['/artykuly/'+a.slug+'/']=1});return s}
 function dead(C,u){u=(u||'').trim();if(!u)return false;var x;try{x=new URL(link(u),location.href)}catch(e){return false}
  return x.hostname===location.hostname&&!!offSet(C)[norm(x.pathname)]}
 function lk(C,u,t){u=(u||'').trim();if(!u||dead(C,u))return document.createTextNode(t||'');var a=document.createElement('a'),h=link(u),x;a.className='card-link';a.href=h;a.textContent=t||'';
  try{x=new URL(h,location.href);if(/^https?:$/.test(x.protocol)&&x.hostname!==location.hostname){a.target='_blank';a.rel='noopener'}}catch(e){}return a}
-function gate(C){var k=norm(location.pathname).replace(/\//g,''),o=C.off||{};if(['ramowka','wiadomosci','programy','kontakt','artykuly'].indexOf(k)<0||!o[k])return;
+function gate(C){var k=norm(location.pathname).replace(/\//g,''),o=C.off||{};if(['ramowka','wiadomosci','programy','kontakt','artykuly','letsvote'].indexOf(k)<0||!o[k])return;
  document.title='Strona niedostępna – Lëtz';var m=document.createElement('meta');m.name='robots';m.content='noindex,nofollow';document.head.append(m);
  var h=document.querySelector('.intro.sub h1'),p=document.querySelector('.intro.sub p'),main=document.querySelector('main');
  if(h){h.removeAttribute('data-k');h.textContent='Ta strona jest niedostępna'}if(p){p.removeAttribute('data-k');p.textContent='Strona jest obecnie wyłączona.'}
@@ -143,6 +144,7 @@ function jdLoop(t){var J=JD,b=J.cur,A=J.au;
   b.style.setProperty('--b',v.toFixed(3));b.style.setProperty('--r',((n%2?1:-1)*v*2).toFixed(2)+'deg')}
  if(b||(A&&!A.paused))J.raf=requestAnimationFrame(jdLoop);else J.raf=0}
 function vote(C){var here=location.pathname.replace(/index\.html$/,'').replace(/\/?$/,'/'),two=here==='/lets/vote/';if(!two&&here!=='/vote/')return;
+ if(two&&C&&C.off&&C.off.letsvote)return;
  if(two&&C){var h1=document.querySelector('.intro.sub h1'),p1=document.querySelector('.intro.sub p');if((C.letsTitle||'').trim()){h1.textContent=C.letsTitle;document.title=C.letsTitle+' – Lëtz'}if(p1&&C.letsDesc!=null)p1.textContent=C.letsDesc}
  var host=document.querySelector('main .page');if(!host)return;
  var api=((C&&C.voteApi)||'').trim().replace(/\/$/,''),opts=((C&&(two?C.letsVotes:C.votes))||[]).filter(function(x){return x&&x.id&&(x.n||'').trim()});
