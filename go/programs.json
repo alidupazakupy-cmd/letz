@@ -63,9 +63,9 @@
      "bgImg": "/go/img/demo1-bg-mxqqikgf.jpg",
      "titleImg": "/go/img/demo1-title-mxqqi0za.png",
      "titleSize": 110,
+     "year": "2026",
      "titleX": -90,
-     "titleY": 75,
-     "year": "2026"
+     "titleY": 75
     },
     {
      "name": "Edycja 5",
@@ -90,9 +90,9 @@
      "bgImg": "/go/img/demo1-bg-mxqqyw59.jpg",
      "titleImg": "/go/img/demo1-title-mxqr6o49.png",
      "titleSize": 110,
+     "year": "2026",
      "titleX": -90,
-     "titleY": 75,
-     "year": "2026"
+     "titleY": 75
     },
     {
      "name": "Edycja 4",
@@ -114,12 +114,12 @@
       "text": "#ffffff",
       "overlay": 0
      },
-     "year": "2026",
+     "bgImg": "/go/img/demo1-bg-mxqrlf3r.jpg",
      "titleImg": "/go/img/demo1-title-mxqrjzey.png",
      "titleSize": 110,
+     "year": "2026",
      "titleX": -90,
-     "titleY": 75,
-     "bgImg": "/go/img/demo1-bg-mxqrlf3r.jpg"
+     "titleY": 75
     },
     {
      "name": "Edycja 3",
@@ -135,18 +135,18 @@
        "v": "https://youtu.be/KDkA2hKTndA?si=zZ0_RhAR9YPdnbjo"
       }
      ],
-     "year": "2026",
-     "titleImg": "/go/img/demo1-title-mxqrvqst.png",
-     "bgImg": "/go/img/demo1-bg-mxqrwjnh.jpg",
      "theme": {
       "bg": "#260505",
       "accent": "#a82222",
       "text": "#ffffff",
       "overlay": 0
      },
+     "bgImg": "/go/img/demo1-bg-mxqrwjnh.jpg",
+     "titleImg": "/go/img/demo1-title-mxqrvqst.png",
      "titleSize": 110,
-     "titleY": 75,
-     "titleX": -90
+     "year": "2026",
+     "titleX": -90,
+     "titleY": 75
     },
     {
      "name": "Edycja 2",
@@ -168,12 +168,12 @@
       "text": "#ffffff",
       "overlay": 0
      },
-     "titleImg": "/go/img/demo1-title-mxqs194e.png",
      "bgImg": "/go/img/demo1-bg-mxqs1lbf.jpg",
-     "year": "2026",
+     "titleImg": "/go/img/demo1-title-mxqs194e.png",
      "titleSize": 110,
-     "titleY": 75,
-     "titleX": -90
+     "year": "2026",
+     "titleX": -90,
+     "titleY": 75
     },
     {
      "name": "Edycja 1",
@@ -195,12 +195,12 @@
       "text": "#ffffff",
       "overlay": 0
      },
-     "year": "2025",
+     "bgImg": "/go/img/demo1-bg-mxqs9agz.jpg",
      "titleImg": "/go/img/demo1-title-mxqs8hq8.png",
      "titleSize": 110,
-     "titleY": 75,
+     "year": "2025",
      "titleX": -90,
-     "bgImg": "/go/img/demo1-bg-mxqs9agz.jpg"
+     "titleY": 75
     }
    ],
    "titleSize": 110,
@@ -277,20 +277,15 @@
        "v": "https://youtu.be/-X_sqywjZ64?si=MOHHNjjfDlY1q8G4"
       }
      ],
-     "titleImg": "/go/img/pmxqsictvjlc-title-mxqtdd76.png",
-     "theme": {
-      "bg": "#c82e14",
-      "accent": "#eebeb6",
-      "text": "#ffffff",
-      "overlay": 55
-     },
-     "titleSize": 130,
-     "titleY": 70,
-     "titleX": -80,
      "bgImg": "/go/img/pmxqsictvjlc-bg-mxqt8nzt.jpg",
-     "year": "2026"
+     "titleImg": "/go/img/pmxqsictvjlc-title-mxqtdd76.png",
+     "titleSize": 100,
+     "year": "2026",
+     "titleX": -80,
+     "titleY": 70
     }
-   ]
+   ],
+   "titleSize": 100
   }
  ]
 }
