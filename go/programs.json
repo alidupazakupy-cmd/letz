@@ -239,6 +239,58 @@
     }
    ],
    "titleSize": 100
+  },
+  {
+   "id": "pmxqsictvjlc",
+   "slug": "eursc-as",
+   "title": "Europe Song Contest: All Stars",
+   "tag": "Konkurs",
+   "year": "2026",
+   "desc": "Spin-off Europe Song Contest dla utworów, które w poprzednich edycjach głównego konkursu zakończyły rywalizację w top 10. Tutaj wracają na scenę po rewanż i walczą o zwycięstwo. Zobacz, czy dawne hity wciąż potrafią zdobyć publiczność.",
+   "on": true,
+   "titleImg": "",
+   "textTitle": true,
+   "poster": "",
+   "bgImg": "",
+   "theme": {
+    "bg": "#14070b",
+    "accent": "#FF0050",
+    "text": "#ffffff",
+    "overlay": 55
+   },
+   "seasons": [
+    {
+     "name": "Sezon 1",
+     "episodes": []
+    },
+    {
+     "name": "Edycja 1",
+     "episodes": [
+      {
+       "t": "RECAP - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/PcomXAgl__g?si=YopKpszfO7ia_68c"
+      },
+      {
+       "t": "RESULTS - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/-X_sqywjZ64?si=MOHHNjjfDlY1q8G4"
+      }
+     ],
+     "titleImg": "/go/img/pmxqsictvjlc-title-mxqtdd76.png",
+     "theme": {
+      "bg": "#c82e14",
+      "accent": "#eebeb6",
+      "text": "#ffffff",
+      "overlay": 55
+     },
+     "titleSize": 130,
+     "titleY": 70,
+     "titleX": -80,
+     "bgImg": "/go/img/pmxqsictvjlc-bg-mxqt8nzt.jpg",
+     "year": "2026"
+    }
+   ]
   }
  ]
 }
