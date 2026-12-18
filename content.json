@@ -354,7 +354,7 @@
    "url": "",
    "d": 1040,
    "on": true,
-   "ep": true,
+   "ep": false,
    "list": [
     [
      "nSnOrjK5K2E",
@@ -397,7 +397,10 @@
    "shuf": false,
    "url": "",
    "d": 0,
-   "on": true
+   "on": true,
+   "ep": true,
+   "seasons": 2,
+   "eps": 10
   },
   {
    "id": "omxtjlq1n19vml",
@@ -407,7 +410,10 @@
    "shuf": false,
    "url": "",
    "d": 3600,
-   "on": true
+   "on": true,
+   "ep": true,
+   "seasons": 1,
+   "eps": 12
   },
   {
    "id": "omxtjmgnjtajmk",
@@ -417,7 +423,61 @@
    "shuf": false,
    "url": "",
    "d": 1320,
-   "on": true
+   "on": true,
+   "ep": true,
+   "seasons": 4,
+   "eps": 20
+  },
+  {
+   "id": "omxtjoblb4sdut",
+   "h": "Europe Song Contest: Second Chance",
+   "p": "Spin-off Europe Song Contest dla piosenek, które nie przebiły się w preselekcjach.",
+   "v": "",
+   "shuf": false,
+   "url": "/go/#eursc-sc",
+   "d": 1800,
+   "on": true,
+   "go": "eursc-sc",
+   "ep": true,
+   "skip": "RECAP"
+  },
+  {
+   "id": "omxtjowdy0jdj5",
+   "h": "Europe Song Contest: All Stars",
+   "p": "Spin-off Europe Song Contest dla utworów, które w poprzednich edycjach głównego konkursu zakończyły rywalizację w top 10.",
+   "v": "",
+   "shuf": false,
+   "url": "/go/#eursc-as",
+   "d": 1800,
+   "on": true,
+   "go": "eursc-as",
+   "ep": true,
+   "skip": "RECAP"
+  },
+  {
+   "id": "omxtjpk9rmq8lq",
+   "h": "Lëtz Talk!",
+   "p": "Prowadzony przez Ize Kisio Program śniadaniowy.",
+   "v": "",
+   "shuf": false,
+   "url": "/go/#letz-talk",
+   "d": 1020,
+   "on": false,
+   "ep": true,
+   "skip": ""
+  },
+  {
+   "id": "omxtjqwk56v1bx",
+   "h": "Lëtz Talk!",
+   "p": "Prowadzony przez Ize Kisio Program śniadaniowy.",
+   "v": "",
+   "shuf": false,
+   "url": "/go/#letz-talk",
+   "d": 600,
+   "on": true,
+   "go": "letz-talk",
+   "ep": true,
+   "skip": ""
   }
  ],
  "ram": {
@@ -429,8 +489,17 @@
    "omxtjkxhvrapt4",
    "omxtjldtuufjo2",
    "omxtjlq1n19vml",
-   "omxtjmgnjtajmk"
+   "omxtjmgnjtajmk",
+   "omxtjoblb4sdut",
+   "omxtjowdy0jdj5",
+   "omxtjqwk56v1bx",
+   "omxtjpk9rmq8lq"
   ],
-  "slots": []
+  "slots": [
+   {
+    "time": "08:00:00",
+    "track": "omxtjqwk56v1bx"
+   }
+  ]
  }
 }
