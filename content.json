@@ -481,8 +481,8 @@
   }
  ],
  "ram": {
-  "on": false,
-  "daily": false,
+  "on": true,
+  "daily": true,
   "seed": "letz",
   "order": [
    "omxtjlq1n19vml",
