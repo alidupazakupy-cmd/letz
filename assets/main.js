@@ -88,16 +88,25 @@ function azDay(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-
 function azPool(C){return((C&&C.pool)||[]).filter(function(x){return x&&(x.h||'').trim()&&(x.v||'').trim()&&x.dur>0})}
 function azHM(t){return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
 /* losowa ramówka doby: ta sama dla wszystkich widzów, liczona od dnia startu; program, który trwa po północy, kończy się normalnie w nowej dobie */
+function azMin(t){var m=/^(\d{1,2})[:.](\d{2})/.exec((t||'').trim());return m&&+m[1]<24&&+m[2]<60?(+m[1])*60+(+m[2]):null}
 function azGen(C,now){var pl=azPool(C);if(!pl.length)return null;
+ /* przypięte programy (pin + godzina) startują zawsze o swojej porze; losowanie wypełnia tylko luki między nimi */
+ var pins=[],rnd=[];pl.forEach(function(p,i){var m=p.pin?azMin(p.pt):null;if(m!=null)pins.push({i:i,m:m});else rnd.push(i)});
+ pins.sort(function(a,b){return a.m-b.m});if(!rnd.length)rnd=pl.map(function(_,i){return i});
+ function ln(i){return Math.max(1,Math.round(pl[i].dur/60))}
  var T0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),A=new Date(((C.auto&&C.auto.from)||'')+'T00:00:00');
  if(isNaN(A)||A>T0)A=T0;var n=Math.round((T0-A)/864e5);if(n>800){A=new Date(T0.getFullYear(),T0.getMonth(),T0.getDate()-800);n=800}
  var carry=null,prev=-1,res=[];
- for(var d=0;d<=n;d++){var dd=new Date(A.getFullYear(),A.getMonth(),A.getDate()+d),rg=azRng('letz|'+azDay(dd)+'|'+((C.auto&&C.auto.salt)||'')),it=[],t=0;
-  if(carry){var cs=carry.s-1440;it.push({i:carry.i,s:cs,len:carry.len,k:carry.k,c:1});t=cs+carry.len}
-  while(t<1440){var i=Math.floor(rg()*pl.length);if(pl.length>1&&i===prev)i=(i+1+Math.floor(rg()*(pl.length-1)))%pl.length;prev=i;
-   var len=Math.max(1,Math.round(pl[i].dur/60));it.push({i:i,s:t,len:len,k:azHM(t)});t+=len}
+ for(var d=0;d<=n;d++){var dd=new Date(A.getFullYear(),A.getMonth(),A.getDate()+d),rg=azRng('letz|'+azDay(dd)+'|'+((C.auto&&C.auto.salt)||'')),it=[],t=0,pj=0;
+  if(carry){var cs=carry.s-1440;it.push({i:carry.i,s:cs,len:carry.len,k:carry.k,c:1,pn:carry.pn});t=cs+carry.len}
+  while(true){var np=pins[pj];
+   if(np&&np.m<=t){var pn=ln(np.i);it.push({i:np.i,s:np.m,len:pn,k:azHM(np.m),pn:1});t=np.m+pn;pj++;continue}
+   if(t>=1440)break;
+   var cand=rnd;if(np){var gap=np.m-t,fit=rnd.filter(function(j){return ln(j)<=gap});if(fit.length)cand=fit}
+   var k=Math.floor(rg()*cand.length),i=cand[k];if(cand.length>1&&i===prev)i=cand[(k+1+Math.floor(rg()*(cand.length-1)))%cand.length];prev=i;
+   var len=ln(i);it.push({i:i,s:t,len:len,k:azHM(t)});t+=len}
   var last=it[it.length-1];carry=last.s+last.len>1440?last:null;
-  if(d===n)res=it.map(function(x){var p=pl[x.i];return{t:x.c?'0:00':azHM(x.s),h:p.h,p:p.p||'',v:p.v,url:p.url||'',shuf:false,k:x.k,pre:x.c?-x.s*60:0}})}
+  if(d===n)res=it.map(function(x){var p=pl[x.i];return{t:x.c?'0:00':azHM(x.s),h:p.h,p:p.p||'',v:p.v,url:p.url||'',shuf:false,k:x.k,pre:x.c?-x.s*60:0,pn:x.pn?1:0}})}
  return res}
 function autoApply(C){if(!C||!C.auto||!C.auto.on)return;var now=new Date(),r=azGen(C,now);if(!r)return;C.sched=r;C._ad=azDay(now)}
 function offsetSec(x){var t=x?mins(x.t):null;if(t==null)return 0;var d=new Date(),o=d.getHours()*3600+d.getMinutes()*60+d.getSeconds()-t*60;return(o<0?o+86400:o)+(x.pre>0?x.pre:0)}

@@ -183,27 +183,36 @@ function azDay(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-
 function azPool(C){return((C&&C.pool)||[]).filter(function(x){return x&&(x.h||'').trim()&&(x.v||'').trim()&&x.dur>0})}
 function azHM(t){return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
 /* losowa ramówka doby: ta sama dla wszystkich widzów, liczona od dnia startu; program, który trwa po północy, kończy się normalnie w nowej dobie */
+function azMin(t){var m=/^(\d{1,2})[:.](\d{2})/.exec((t||'').trim());return m&&+m[1]<24&&+m[2]<60?(+m[1])*60+(+m[2]):null}
 function azGen(C,now){var pl=azPool(C);if(!pl.length)return null;
+ /* przypięte programy (pin + godzina) startują zawsze o swojej porze; losowanie wypełnia tylko luki między nimi */
+ var pins=[],rnd=[];pl.forEach(function(p,i){var m=p.pin?azMin(p.pt):null;if(m!=null)pins.push({i:i,m:m});else rnd.push(i)});
+ pins.sort(function(a,b){return a.m-b.m});if(!rnd.length)rnd=pl.map(function(_,i){return i});
+ function ln(i){return Math.max(1,Math.round(pl[i].dur/60))}
  var T0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),A=new Date(((C.auto&&C.auto.from)||'')+'T00:00:00');
  if(isNaN(A)||A>T0)A=T0;var n=Math.round((T0-A)/864e5);if(n>800){A=new Date(T0.getFullYear(),T0.getMonth(),T0.getDate()-800);n=800}
  var carry=null,prev=-1,res=[];
- for(var d=0;d<=n;d++){var dd=new Date(A.getFullYear(),A.getMonth(),A.getDate()+d),rg=azRng('letz|'+azDay(dd)+'|'+((C.auto&&C.auto.salt)||'')),it=[],t=0;
-  if(carry){var cs=carry.s-1440;it.push({i:carry.i,s:cs,len:carry.len,k:carry.k,c:1});t=cs+carry.len}
-  while(t<1440){var i=Math.floor(rg()*pl.length);if(pl.length>1&&i===prev)i=(i+1+Math.floor(rg()*(pl.length-1)))%pl.length;prev=i;
-   var len=Math.max(1,Math.round(pl[i].dur/60));it.push({i:i,s:t,len:len,k:azHM(t)});t+=len}
+ for(var d=0;d<=n;d++){var dd=new Date(A.getFullYear(),A.getMonth(),A.getDate()+d),rg=azRng('letz|'+azDay(dd)+'|'+((C.auto&&C.auto.salt)||'')),it=[],t=0,pj=0;
+  if(carry){var cs=carry.s-1440;it.push({i:carry.i,s:cs,len:carry.len,k:carry.k,c:1,pn:carry.pn});t=cs+carry.len}
+  while(true){var np=pins[pj];
+   if(np&&np.m<=t){var pn=ln(np.i);it.push({i:np.i,s:np.m,len:pn,k:azHM(np.m),pn:1});t=np.m+pn;pj++;continue}
+   if(t>=1440)break;
+   var cand=rnd;if(np){var gap=np.m-t,fit=rnd.filter(function(j){return ln(j)<=gap});if(fit.length)cand=fit}
+   var k=Math.floor(rg()*cand.length),i=cand[k];if(cand.length>1&&i===prev)i=cand[(k+1+Math.floor(rg()*(cand.length-1)))%cand.length];prev=i;
+   var len=ln(i);it.push({i:i,s:t,len:len,k:azHM(t)});t+=len}
   var last=it[it.length-1];carry=last.s+last.len>1440?last:null;
-  if(d===n)res=it.map(function(x){var p=pl[x.i];return{t:x.c?'0:00':azHM(x.s),h:p.h,p:p.p||'',v:p.v,url:p.url||'',shuf:false,k:x.k,pre:x.c?-x.s*60:0}})}
+  if(d===n)res=it.map(function(x){var p=pl[x.i];return{t:x.c?'0:00':azHM(x.s),h:p.h,p:p.p||'',v:p.v,url:p.url||'',shuf:false,k:x.k,pre:x.c?-x.s*60:0,pn:x.pn?1:0}})}
  return res}
 function azVid(u){var m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/))([\w-]{11})(?![\w-])/.exec(u||'');return m?m[1]:null}
 function azDur(s){s=Math.round(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+' h ':'')+m+' min '+x+' s'}
 function autoCard(){var c=el('section','card'),l=el('label'),x=el('input'),list=el('div'),prev=el('div');x.type='checkbox';x.checked=!!C.auto.on;
  x.onchange=function(){C.auto.on=x.checked;if(x.checked&&!C.auto.from)C.auto.from=azDay(new Date());dirty=true;msg('Niezapisane zmiany');pv()};
  l.append(x,' Losuj ramówkę automatycznie każdego dnia');
- c.append(el('h2',null,'Losowanie ramówki'),el('p',null,'Dodaj programy do puli: wklej link do filmu z YouTube, długość pobierze się sama, Ty wpisujesz nazwę. Gdy losowanie jest włączone, strona układa programy jeden po drugim w losowej kolejności, a ręczna ramówka niżej jest wtedy ignorowana (nic się z niej nie kasuje). Doba zaczyna się o 0:00. Program, który trwa w chwili północy, kończy się normalnie po niej, a nowy dzień losuje się dopiero od jego końca. Kolejność jest ta sama dla wszystkich widzów i zmienia się sama każdego dnia, nie trzeba nic robić.'),l,list);
+ c.append(el('h2',null,'Losowanie ramówki'),el('p',null,'Dodaj programy do puli: wklej link do filmu z YouTube, długość pobierze się sama, Ty wpisujesz nazwę. Gdy losowanie jest włączone, strona układa programy jeden po drugim w losowej kolejności, a ręczna ramówka niżej jest wtedy ignorowana (nic się z niej nie kasuje). Program możesz przypiąć do stałej godziny (pole „Przypnij do stałej godziny”): taki program zawsze startuje o swojej porze, a losowanie układa pozostałe programy tylko w lukach między przypiętymi. Przypięty program nie bierze udziału w losowaniu. Doba zaczyna się o 0:00. Program, który trwa w chwili północy, kończy się normalnie po niej, a nowy dzień losuje się dopiero od jego końca. Kolejność jest ta sama dla wszystkich widzów i zmienia się sama każdego dnia, nie trzeba nic robić.'),l,list);
  function pv(){prev.textContent='';if(!C.auto.on)return;var now=new Date(),tm=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),a=azGen(C,now),b=azGen(C,tm);
   if(!a){prev.append(el('p',null,'Dodaj do puli przynajmniej jeden program z nazwą i pobraną długością, wtedy pojawi się podgląd.'));return}
   prev.append(el('h3',null,'Podgląd (wg zapisanych w panelu ustawień)'));
-  [['Dziś',a],['Jutro',b]].forEach(function(g){var u=el('ul');u.style.cssText='margin:6px 0 14px;padding-left:18px';g[1].forEach(function(r){u.append(el('li',null,r.t+'  '+r.h+(r.pre>0?' (dokończenie z poprzedniej doby)':'')))});prev.append(el('strong',null,g[0]),u)})}
+  [['Dziś',a],['Jutro',b]].forEach(function(g){var u=el('ul');u.style.cssText='margin:6px 0 14px;padding-left:18px';g[1].forEach(function(r){u.append(el('li',null,r.t+'  '+(r.pn?'📌 ':'')+r.h+(r.pre>0?' (dokończenie z poprzedniej doby)':'')))});prev.append(el('strong',null,g[0]),u)})}
  function ch(){dirty=true;msg('Niezapisane zmiany');pv()}
  function draw(){list.textContent='';C.pool.forEach(function(it,i){var d=el('div','item'),inf=el('small'),bt=el('button','g s','Pobierz długość z linku');bt.type='button';
   function show(){inf.textContent=it.dur>0?' Długość: '+azDur(it.dur)+' (w ramówce '+Math.max(1,Math.round(it.dur/60))+' min)':' Długość jeszcze nie pobrana, bez niej program nie wejdzie do losowania.'}
@@ -211,8 +220,11 @@ function autoCard(){var c=el('section','card'),l=el('label'),x=el('input'),list=
    ytProbe('https://www.youtube.com/embed/'+id+'?enablejsapi=1&mute=1&autoplay=1&origin='+encodeURIComponent(location.origin),function(q){return q.duration>1?q.duration:null},20000).then(function(v){if(v){it.dur=Math.floor(v);it.durFor=id;ch();show()}else inf.textContent=' Nie udało się pobrać długości. Sprawdź link (film musi być publiczny lub niepubliczny, nie prywatny) i spróbuj jeszcze raz.'}).then(function(){bt.disabled=false})}
   var lw=fld('Link do filmu z YouTube',it.v,function(v){it.v=v;if(it.durFor&&azVid(v)!==it.durFor){it.dur=0}});lw.querySelector('input').onchange=function(){if(azVid(it.v)&&it.durFor!==azVid(it.v))meas();else{ch();show()}};
   d.append(lw,fld('Nazwa programu',it.h,function(v){it.h=v;pv()}),fld('Opis',it.p,function(v){it.p=v}),fld('Odnośnik po kliknięciu (może być pusty)',it.url,function(v){it.url=v},0,'links'));
+  var pw=el('div'),pl2=el('label'),pc=el('input'),pt=el('input'),ph=el('small');pc.type='checkbox';pc.checked=!!it.pin;pt.type='time';pt.value=it.pt||'';pt.style.cssText='width:auto;margin-left:8px;display:'+(it.pin?'inline-block':'none');
+  function phs(){var m=azMin(it.pt);ph.textContent=!it.pin?'':m==null?' Wybierz godzinę. Bez niej program losuje się jak pozostałe.':C.pool.some(function(o){return o!==it&&o.pin&&azMin(o.pt)===m})?' Uwaga: inny przypięty program ma tę samą godzinę.':' Ten program zawsze zaczyna się o '+azHM(m)+' i losowanie go nie rusza.'}
+  pc.onchange=function(){it.pin=pc.checked;pt.style.display=pc.checked?'inline-block':'none';phs();ch()};pt.oninput=function(){it.pt=pt.value;phs();ch()};pl2.style.cssText='display:inline-block;color:var(--ink)';pl2.append(pc,' Przypnij do stałej godziny (nie losuj)');pw.append(pl2,pt,ph);d.append(pw);phs();
   bt.onclick=meas;var r=el('div','row'),dl=el('button','g s','Usuń');dl.type='button';dl.onclick=function(){if(confirm('Usunąć ten program z puli?')){C.pool.splice(i,1);ch();draw()}};r.append(bt,dl);d.append(r,inf);show();list.append(d)});
-  var add=el('button','p','+ Dodaj program do puli');add.type='button';add.onclick=function(){C.pool.push({v:'',h:'',p:'',url:'',dur:0});dirty=true;msg('Niezapisane zmiany');draw()};list.append(add)}
+  var add=el('button','p','+ Dodaj program do puli');add.type='button';add.onclick=function(){C.pool.push({v:'',h:'',p:'',url:'',dur:0,pin:false,pt:''});dirty=true;msg('Niezapisane zmiany');draw()};list.append(add)}
  draw();c.append(prev);pv();return c}
 function offCard(key,name){var c=el('section','card'),l=el('label'),x=el('input');x.type='checkbox';x.checked=!!C.off[key];
  x.onchange=function(){if(x.checked)C.off[key]=true;else delete C.off[key];dirty=true;msg('Niezapisane zmiany')};
