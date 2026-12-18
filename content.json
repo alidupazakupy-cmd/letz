@@ -343,5 +343,94 @@
   }
  ],
  "letsTitle": "Let's GO vote!",
- "letsDesc": "Zagłosuj na swoją ulubioną propozycję! Masz 1 głos - nie zmarnuj go ;)"
+ "letsDesc": "Zagłosuj na swoją ulubioną propozycję! Masz 1 głos - nie zmarnuj go ;)",
+ "lib": [
+  {
+   "id": "omxtjjfwokqnxz",
+   "h": "[Retransmisja] Koncerty Izabeli Kisio-Skorupy",
+   "p": "Utalentowana Izka na WIELKIEJ SCENIE!",
+   "v": "https://youtube.com/playlist?list=PLQcN_we8aQJ8&si=Dc7uWcSAtHMrZvVl",
+   "shuf": true,
+   "url": "",
+   "d": 1040,
+   "on": true,
+   "ep": true,
+   "list": [
+    [
+     "nSnOrjK5K2E",
+     222
+    ],
+    [
+     "I9tl5EmneIc",
+     202
+    ],
+    [
+     "BALiFZe-CRw",
+     142
+    ],
+    [
+     "Ek-9aSwlY0w",
+     232
+    ],
+    [
+     "H-gGxsJ8npc",
+     242
+    ]
+   ],
+   "listFor": "PLQcN_we8aQJ8"
+  },
+  {
+   "id": "omxtjkxhvrapt4",
+   "h": "Rzetelnym okiem Izabeli",
+   "p": "Program publicystyczny",
+   "v": " https://youtube.com/playlist?list=PLG0TvN-KwJdR1XhDBQl5pII-H8Z2QjJ98&si=TqY6MyZ8CnBEwTrs",
+   "shuf": true,
+   "url": "",
+   "d": 3600,
+   "on": true
+  },
+  {
+   "id": "omxtjldtuufjo2",
+   "h": "Rafalala Show",
+   "p": "Nocny talk-show o charakterze erotycznym, w którym prowadząca bez tabu rozmawiała z gośćmi i widzami o seksie oraz tematach obyczajowych.",
+   "v": "",
+   "shuf": false,
+   "url": "",
+   "d": 0,
+   "on": true
+  },
+  {
+   "id": "omxtjlq1n19vml",
+   "h": "Looking for Hookups ~ By Banshee",
+   "p": "Nasza ekspertka Banshee jeździ po całym świecie i szuka randek dla homoseksualistów!",
+   "v": "",
+   "shuf": false,
+   "url": "",
+   "d": 3600,
+   "on": true
+  },
+  {
+   "id": "omxtjmgnjtajmk",
+   "h": "100KG+",
+   "p": "Serial „100KG+” opowiada o paczce przyjaciół plus size, którzy wspólnie mierzą się z codziennością, walczą ze stereotypami, przeżywają pierwsze wielkie miłości i uczą się pełnej samoakceptacji.",
+   "v": "",
+   "shuf": false,
+   "url": "",
+   "d": 1320,
+   "on": true
+  }
+ ],
+ "ram": {
+  "on": false,
+  "daily": false,
+  "seed": "letz",
+  "order": [
+   "omxtjjfwokqnxz",
+   "omxtjkxhvrapt4",
+   "omxtjldtuufjo2",
+   "omxtjlq1n19vml",
+   "omxtjmgnjtajmk"
+  ],
+  "slots": []
+ }
 }
