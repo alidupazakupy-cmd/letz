@@ -387,7 +387,8 @@
    "shuf": true,
    "url": "",
    "d": 3600,
-   "on": true
+   "on": true,
+   "ep": false
   },
   {
    "id": "omxtjldtuufjo2",
@@ -455,18 +456,6 @@
    "skip": "RECAP"
   },
   {
-   "id": "omxtjpk9rmq8lq",
-   "h": "Lëtz Talk!",
-   "p": "Prowadzony przez Ize Kisio Program śniadaniowy.",
-   "v": "",
-   "shuf": false,
-   "url": "/go/#letz-talk",
-   "d": 1020,
-   "on": false,
-   "ep": true,
-   "skip": ""
-  },
-  {
    "id": "omxtjqwk56v1bx",
    "h": "Lëtz Talk!",
    "p": "Prowadzony przez Ize Kisio Program śniadaniowy.",
@@ -478,6 +467,52 @@
    "go": "letz-talk",
    "ep": true,
    "skip": ""
+  },
+  {
+   "id": "omxtjzl6pexxfs",
+   "h": "M jak Miłosierdzie",
+   "p": "Program religijny prowadzony przez Morta, który udziela grzesznicom rad jak się nawrócić.\n(Produkcja VHS MEDIA)",
+   "v": "",
+   "shuf": false,
+   "url": "",
+   "d": 3600,
+   "on": true,
+   "ep": true,
+   "seasons": 3,
+   "eps": 18
+  },
+  {
+   "id": "omxtk0zqpmc1sy",
+   "h": "Tajemnicza Monika - Moja Historia",
+   "p": "",
+   "v": "https://youtu.be/du_SVIOMDiY?si=KFq65J_UYB9UPppP",
+   "shuf": false,
+   "url": "",
+   "d": 2755,
+   "on": true
+  },
+  {
+   "id": "omxtk2uwsk72vp",
+   "h": "Uniwersum - Historia powstania płyty",
+   "p": "dokument",
+   "v": "https://www.youtube.com/watch?v=lXmWavHC0dc",
+   "shuf": false,
+   "url": "",
+   "d": 2823,
+   "on": true
+  },
+  {
+   "id": "omxtk3z5f7oazj",
+   "h": "Sprawa dla Torty",
+   "p": "„Sprawa dla Torty” to autorski program interwencyjno-publicystyczny Alidupy, w którym poprzez reportaże terenowe oraz dyskusje w studiu z udziałem ekspertów poszukuje się rozwiązań trudnych konfliktów społecznych i ludzkich dramatów.",
+   "v": "",
+   "shuf": false,
+   "url": "",
+   "d": 3600,
+   "on": true,
+   "ep": true,
+   "seasons": 2,
+   "eps": 20
   }
  ],
  "ram": {
@@ -485,15 +520,18 @@
   "daily": true,
   "seed": "letz",
   "order": [
-   "omxtjlq1n19vml",
-   "omxtjpk9rmq8lq",
-   "omxtjowdy0jdj5",
+   "omxtjkxhvrapt4",
    "omxtjjfwokqnxz",
-   "omxtjoblb4sdut",
+   "omxtk3z5f7oazj",
    "omxtjmgnjtajmk",
-   "omxtjldtuufjo2",
+   "omxtk2uwsk72vp",
+   "omxtjoblb4sdut",
    "omxtjqwk56v1bx",
-   "omxtjkxhvrapt4"
+   "omxtjzl6pexxfs",
+   "omxtk0zqpmc1sy",
+   "omxtjowdy0jdj5",
+   "omxtjldtuufjo2",
+   "omxtjlq1n19vml"
   ],
   "slots": [
    {
