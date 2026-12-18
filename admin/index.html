@@ -33,6 +33,64 @@ ol.st{padding-left:20px}ol.st li{margin:6px 0}
 #tabs button[aria-current=true]{background:var(--pink);color:#111}
 @media (min-width:700px){#tabs{flex-wrap:wrap;overflow:visible}}
 @media (max-width:640px){.g2,.imgs{grid-template-columns:1fr}}
+
+/* ===== losowa ramówka: kolejka identyczna jak w /listen/admin/ ===== */
+.card.rq{--bg:#FFF6F6;--card:#fff;--ink:#2A1213;--muted:#7A5A5C;--line:#F0D2D2;--red:#FF0050;--pink:#FFA3A3;--mar:#5E2626;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif;padding:18px 14px}
+.rq h2{font-size:18px;margin:26px 0 6px}.rq h2:first-child{margin-top:0;font-size:20px}
+.rq button{font:inherit;font-weight:400;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px}
+.rq button:hover{border-color:var(--red)}.rq button.p{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.rq input:not([type=checkbox]),.rq select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;width:100%}
+.rq label.rqck{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:15px;font-weight:400;color:var(--ink)}.rq label.rqck input{margin-top:3px}
+.rq .hint{color:var(--muted);margin:0 0 10px;font-size:14px}
+.rq .tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.rq .cnt{margin-left:auto;color:var(--muted);font-size:14px}
+.rq .empty{color:var(--muted);padding:18px;border:2px dashed var(--line);border-radius:14px;text-align:center}
+.rq .lockbox{background:#FFE9EF;border:1px solid var(--pink);border-radius:14px;overflow:hidden}
+.rq .lk{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid var(--pink)}
+.rq .lk:first-child{border-top:0}
+.rq .lk time{font-weight:800;font-variant-numeric:tabular-nums;min-width:78px;color:var(--red)}
+.rq .lk .nm{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rq .lk .du{color:var(--muted);font-size:13px}
+.rq .lk.warn{background:#FFF3C9}
+.rq .queue{display:flex;flex-direction:column;gap:6px;position:relative}
+.rq .q{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;touch-action:pan-y}
+.rq .q.off{opacity:.5}
+.rq .q .grip{flex:none;width:34px;height:40px;display:grid;place-items:center;font-size:20px;color:var(--muted);cursor:grab;touch-action:none;user-select:none;border-radius:8px}
+.rq .q .grip:hover{background:#FFE9EF;color:var(--red)}
+.rq .q .num{flex:none;width:22px;text-align:center;color:var(--muted);font-size:13px}
+.rq .q .ck{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent;font-weight:700;padding:0;background:#fff}
+.rq .q:not(.off) .ck{background:var(--red);border-color:var(--red);color:#fff}
+.rq .q .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.rq .q .tx input{border:0;background:transparent;padding:1px 2px;border-bottom:1px dashed transparent;border-radius:0;width:100%}
+.rq .q .tx input:focus{outline:0;border-bottom-color:var(--red)}
+.rq .q .ti{font-weight:700}
+.rq .q .au{color:var(--muted);font-size:13px}
+.rq .q .mt{flex:none;text-align:right;font-size:12px;color:var(--muted);min-width:64px;font-variant-numeric:tabular-nums}
+.rq .q .pn{flex:none;padding:6px 9px;border-radius:9px}
+.rq .q.bad{border-style:dashed}
+.rq .q.drag{position:fixed;z-index:50;box-shadow:0 14px 34px rgba(60,10,20,.35);border-color:var(--red);opacity:1;cursor:grabbing;margin:0}
+.rq .ph{border:2px dashed var(--red);border-radius:14px;background:#FFE9EF}
+.rq details.day{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rq details.day>summary{padding:12px 14px}
+.rq .pl{max-height:70vh;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--bg);border-top:1px solid var(--line)}
+.rq .dt{flex:none;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.rq .dt time{flex:none;min-width:76px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted)}
+.rq .dt .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.rq .dt .ti{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rq .dt .au{color:var(--muted);font-size:13px}
+.rq .dt .mt{flex:none;text-align:right;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rq .dt.pin{background:#FFE9EF;border-color:var(--pink)}
+.rq .dt.pin time{color:var(--red)}
+.rq .dt.gap{border-style:dashed;color:var(--muted);font-style:italic}
+.rq .dt.now{outline:2px solid var(--red);outline-offset:-2px}
+.rq .dt button{flex:none;padding:6px 9px;border-radius:9px}
+.rq .bd{font-size:12px;background:var(--pink);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.rq .lk input[type=time]{width:auto;flex:none;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums;padding:5px 8px}
+.rq .lk button{flex:none;padding:6px 10px;border-radius:9px}
+.rq .addpin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:10px 12px;background:var(--card);border:1px dashed var(--pink);border-radius:14px}
+.rq .addpin select{flex:1 1 220px;width:auto;min-width:0}
+.rq .addpin input{flex:none;width:auto}
+.rq .sv{position:fixed;left:0;right:0;bottom:0;background:var(--mar);color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:60}
+.rq #st{font-size:14px}
 </style></head><body>
 <header><div class="wrap"><h1>Panel Lëtz</h1><div><a href="/" style="color:#111;font-weight:600;margin-right:14px">Zobacz stronę</a><button class="g s" id="out" hidden>Wyloguj</button></div></div></header>
 <main class="wrap">
@@ -52,6 +110,7 @@ ol.st{padding-left:20px}ol.st li{margin:6px 0}
 <div id="ed" hidden></div>
 </main>
 <div id="bar" hidden><span id="msg">Edytujesz stronę</span><button class="p" id="save">Zapisz zmiany</button></div>
+<script src="/assets/plan.js"></script>
 <script>
 (function(){
 var OWNER='alidupazakupy-cmd',REPO='letz',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/',C=null,sha='',dirty=false;
@@ -76,7 +135,7 @@ var TF=[['Strona główna',[['stream','Adres transmisji lub filmu (YouTube albo 
 ['Nagłówek strony Kontakt',[['konT','Tytuł'],['konP','Opis pod tytułem']],'kontakt'],
 ['Kontakt i stopka',[['f1h','Kolumna 1: tytuł'],['f1a','Kolumna 1: tekst'],['f1b','Kolumna 1: e-mail'],['f1u','Kolumna 1: odnośnik po kliknięciu kwadratu na stronie Kontakt (może być pusty)',0,'links'],['f2h','Kolumna 2: tytuł'],['f2a','Kolumna 2: tekst'],['f2b','Kolumna 2: e-mail'],['f2u','Kolumna 2: odnośnik po kliknięciu kwadratu (może być pusty)',0,'links'],['f3h','Kolumna 3: tytuł'],['f3a','Kolumna 3: tekst 1'],['f3b','Kolumna 3: tekst 2'],['f3u','Kolumna 3: odnośnik po kliknięciu kwadratu (może być pusty)',0,'links'],['fine','Dopisek na dole',1]],'kontakt']];
 var LISTS=[['bars','Pasek informacyjny na górze',[['tag','Etykieta, np. PILNE'],['text','Treść paska'],['url','Odnośnik po kliknięciu (może być pusty)'],['page','Gdzie pokazać']],{tag:'PILNE',text:'Treść informacji',url:'',page:''}],['tiles','Klocki na stronie głównej',[['h','Tytuł'],['p','Opis',1],['url','Dokąd prowadzi po kliknięciu, np. /nowastrona/ albo https://…']],{h:'Nowy klocek',p:'',url:''}],['news','Wiadomości',[['d','Data i godzina z kalendarza (na stronie: Dziś, Wczoraj, 11 grudnia…)'],['t','Data jako tekst (używana tylko gdy nie wybrano daty z kalendarza)'],['h','Tytuł'],['p','Treść',1],['url','Odnośnik po kliknięciu kwadratu (może być pusty), np. /artykuly/moj-tekst/ albo https://…']],{d:'',t:'',h:'Nowy tytuł',p:'Treść wiadomości',url:''}],
-['sched','Ramówka (godziny w formacie 20:30)',[['t','Godzina'],['h','Nazwa programu'],['p','Opis'],['v','Film albo playlista z YouTube o tej godzinie (wklej link do filmu lub playlisty)'],['shuf','Playlista: odtwarzaj w losowej kolejności (shuffle)'],['url','Odnośnik po kliknięciu kwadratu (może być pusty), np. /artykuly/moj-tekst/ albo https://…']],{t:'22:00',h:'Nowy program',p:'Opis',v:'',shuf:false,url:''}],
+['sched','Ramówka ręczna (działa, gdy losowa ramówka jest wyłączona; godziny w formacie 20:30)',[['t','Godzina'],['h','Nazwa programu'],['p','Opis'],['v','Film albo playlista z YouTube o tej godzinie (wklej link do filmu lub playlisty)'],['shuf','Playlista: odtwarzaj w losowej kolejności (shuffle)'],['url','Odnośnik po kliknięciu kwadratu (może być pusty), np. /artykuly/moj-tekst/ albo https://…']],{t:'22:00',h:'Nowy program',p:'Opis',v:'',shuf:false,url:''}],
 ['shows','Programy',[['h','Nazwa'],['p','Opis',1],['url','Odnośnik po kliknięciu kwadratu (może być pusty), np. /artykuly/moj-tekst/ albo https://…']],{h:'Nowy program',p:'Opis',url:''}],
 ['votes','Głosowanie – Destination: Faroe Islands (osoby do wyboru)',[['n','Imię'],['s','Podtytuł'],['img','Zdjęcie'],['cut','Wycięcie postaci (PNG z przezroczystością, opcjonalne)'],['audio','Muzyka po najechaniu (mp3, opcjonalnie)'],['bpm','BPM – tempo bujania, np. 128 (puste = 110)']],{n:'Imię',s:'Podtytuł',img:'',cut:'',audio:'',bpm:''}]];
 LISTS.push(['letsVotes','Drugie głosowanie (/lets/vote/): osoby do wyboru',LISTS[LISTS.length-1][2],LISTS[LISTS.length-1][3]]);
@@ -178,54 +237,6 @@ function refreshLinks(){var dl=$('links');if(!dl){dl=el('datalist');dl.id='links
  (C.pages||[]).forEach(function(p){var x=slugify(p.slug||p.h);if(x)o.push(['/'+x+'/',p.h])});
  (C.articles||[]).forEach(function(a){var x=slugify(a.slug||a.h);if(x)o.push(['/artykuly/'+x+'/','Artykuł: '+a.h])});
  o.forEach(function(x){var e=el('option');e.value=x[0];e.label=x[1];dl.append(e)})}
-function azRng(str){for(var i=0,h=1779033703^str.length;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);var a=(h^h>>>16)>>>0;return function(){a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function azDay(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
-function azPool(C){return((C&&C.pool)||[]).filter(function(x){return x&&(x.h||'').trim()&&(x.v||'').trim()&&x.dur>0})}
-function azHM(t){return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
-/* losowa ramówka doby: ta sama dla wszystkich widzów, liczona od dnia startu; program, który trwa po północy, kończy się normalnie w nowej dobie */
-function azMin(t){var m=/^(\d{1,2})[:.](\d{2})/.exec((t||'').trim());return m&&+m[1]<24&&+m[2]<60?(+m[1])*60+(+m[2]):null}
-function azGen(C,now){var pl=azPool(C);if(!pl.length)return null;
- /* przypięte programy (pin + godzina) startują zawsze o swojej porze; losowanie wypełnia tylko luki między nimi */
- var pins=[],rnd=[];pl.forEach(function(p,i){var m=p.pin?azMin(p.pt):null;if(m!=null)pins.push({i:i,m:m});else rnd.push(i)});
- pins.sort(function(a,b){return a.m-b.m});if(!rnd.length)rnd=pl.map(function(_,i){return i});
- function ln(i){return Math.max(1,Math.round(pl[i].dur/60))}
- var T0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),A=new Date(((C.auto&&C.auto.from)||'')+'T00:00:00');
- if(isNaN(A)||A>T0)A=T0;var n=Math.round((T0-A)/864e5);if(n>800){A=new Date(T0.getFullYear(),T0.getMonth(),T0.getDate()-800);n=800}
- var carry=null,prev=-1,res=[];
- for(var d=0;d<=n;d++){var dd=new Date(A.getFullYear(),A.getMonth(),A.getDate()+d),rg=azRng('letz|'+azDay(dd)+'|'+((C.auto&&C.auto.salt)||'')),it=[],t=0,pj=0;
-  if(carry){var cs=carry.s-1440;it.push({i:carry.i,s:cs,len:carry.len,k:carry.k,c:1,pn:carry.pn});t=cs+carry.len}
-  while(true){var np=pins[pj];
-   if(np&&np.m<=t){var pn=ln(np.i);it.push({i:np.i,s:np.m,len:pn,k:azHM(np.m),pn:1});t=np.m+pn;pj++;continue}
-   if(t>=1440)break;
-   var cand=rnd;if(np){var gap=np.m-t,fit=rnd.filter(function(j){return ln(j)<=gap});if(fit.length)cand=fit}
-   var k=Math.floor(rg()*cand.length),i=cand[k];if(cand.length>1&&i===prev)i=cand[(k+1+Math.floor(rg()*(cand.length-1)))%cand.length];prev=i;
-   var len=ln(i);it.push({i:i,s:t,len:len,k:azHM(t)});t+=len}
-  var last=it[it.length-1];carry=last.s+last.len>1440?last:null;
-  if(d===n)res=it.map(function(x){var p=pl[x.i];return{t:x.c?'0:00':azHM(x.s),h:p.h,p:p.p||'',v:p.v,url:p.url||'',shuf:false,k:x.k,pre:x.c?-x.s*60:0,pn:x.pn?1:0}})}
- return res}
-function azVid(u){var m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/))([\w-]{11})(?![\w-])/.exec(u||'');return m?m[1]:null}
-function azDur(s){s=Math.round(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+' h ':'')+m+' min '+x+' s'}
-function autoCard(){var c=el('section','card'),l=el('label'),x=el('input'),list=el('div'),prev=el('div');x.type='checkbox';x.checked=!!C.auto.on;
- x.onchange=function(){C.auto.on=x.checked;if(x.checked&&!C.auto.from)C.auto.from=azDay(new Date());dirty=true;msg('Niezapisane zmiany');pv()};
- l.append(x,' Losuj ramówkę automatycznie każdego dnia');
- c.append(el('h2',null,'Losowanie ramówki'),el('p',null,'Dodaj programy do puli: wklej link do filmu z YouTube, długość pobierze się sama, Ty wpisujesz nazwę. Gdy losowanie jest włączone, strona układa programy jeden po drugim w losowej kolejności, a ręczna ramówka niżej jest wtedy ignorowana (nic się z niej nie kasuje). Program możesz przypiąć do stałej godziny (pole „Przypnij do stałej godziny”): taki program zawsze startuje o swojej porze, a losowanie układa pozostałe programy tylko w lukach między przypiętymi. Przypięty program nie bierze udziału w losowaniu. Doba zaczyna się o 0:00. Program, który trwa w chwili północy, kończy się normalnie po niej, a nowy dzień losuje się dopiero od jego końca. Kolejność jest ta sama dla wszystkich widzów i zmienia się sama każdego dnia, nie trzeba nic robić.'),l,list);
- function pv(){prev.textContent='';if(!C.auto.on)return;var now=new Date(),tm=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),a=azGen(C,now),b=azGen(C,tm);
-  if(!a){prev.append(el('p',null,'Dodaj do puli przynajmniej jeden program z nazwą i pobraną długością, wtedy pojawi się podgląd.'));return}
-  prev.append(el('h3',null,'Podgląd (wg zapisanych w panelu ustawień)'));
-  [['Dziś',a],['Jutro',b]].forEach(function(g){var u=el('ul');u.style.cssText='margin:6px 0 14px;padding-left:18px';g[1].forEach(function(r){u.append(el('li',null,r.t+'  '+(r.pn?'📌 ':'')+r.h+(r.pre>0?' (dokończenie z poprzedniej doby)':'')))});prev.append(el('strong',null,g[0]),u)})}
- function ch(){dirty=true;msg('Niezapisane zmiany');pv()}
- function draw(){list.textContent='';C.pool.forEach(function(it,i){var d=el('div','item'),inf=el('small'),bt=el('button','g s','Pobierz długość z linku');bt.type='button';
-  function show(){inf.textContent=it.dur>0?' Długość: '+azDur(it.dur)+' (w ramówce '+Math.max(1,Math.round(it.dur/60))+' min)':' Długość jeszcze nie pobrana, bez niej program nie wejdzie do losowania.'}
-  function meas(){var id=azVid(it.v);if(!id){inf.textContent=' Wklej link do pojedynczego filmu z YouTube (nie playlisty).';return}bt.disabled=true;inf.textContent=' Pobieram długość… nie zamykaj strony.';
-   ytProbe('https://www.youtube.com/embed/'+id+'?enablejsapi=1&mute=1&autoplay=1&origin='+encodeURIComponent(location.origin),function(q){return q.duration>1?q.duration:null},20000).then(function(v){if(v){it.dur=Math.floor(v);it.durFor=id;ch();show()}else inf.textContent=' Nie udało się pobrać długości. Sprawdź link (film musi być publiczny lub niepubliczny, nie prywatny) i spróbuj jeszcze raz.'}).then(function(){bt.disabled=false})}
-  var lw=fld('Link do filmu z YouTube',it.v,function(v){it.v=v;if(it.durFor&&azVid(v)!==it.durFor){it.dur=0}});lw.querySelector('input').onchange=function(){if(azVid(it.v)&&it.durFor!==azVid(it.v))meas();else{ch();show()}};
-  d.append(lw,fld('Nazwa programu',it.h,function(v){it.h=v;pv()}),fld('Opis',it.p,function(v){it.p=v}),fld('Odnośnik po kliknięciu (może być pusty)',it.url,function(v){it.url=v},0,'links'));
-  var pw=el('div'),pl2=el('label'),pc=el('input'),pt=el('input'),ph=el('small');pc.type='checkbox';pc.checked=!!it.pin;pt.type='time';pt.value=it.pt||'';pt.style.cssText='width:auto;margin-left:8px;display:'+(it.pin?'inline-block':'none');
-  function phs(){var m=azMin(it.pt);ph.textContent=!it.pin?'':m==null?' Wybierz godzinę. Bez niej program losuje się jak pozostałe.':C.pool.some(function(o){return o!==it&&o.pin&&azMin(o.pt)===m})?' Uwaga: inny przypięty program ma tę samą godzinę.':' Ten program zawsze zaczyna się o '+azHM(m)+' i losowanie go nie rusza.'}
-  pc.onchange=function(){it.pin=pc.checked;pt.style.display=pc.checked?'inline-block':'none';phs();ch()};pt.oninput=function(){it.pt=pt.value;phs();ch()};pl2.style.cssText='display:inline-block;color:var(--ink)';pl2.append(pc,' Przypnij do stałej godziny (nie losuj)');pw.append(pl2,pt,ph);d.append(pw);phs();
-  bt.onclick=meas;var r=el('div','row'),dl=el('button','g s','Usuń');dl.type='button';dl.onclick=function(){if(confirm('Usunąć ten program z puli?')){C.pool.splice(i,1);ch();draw()}};r.append(bt,dl);d.append(r,inf);show();list.append(d)});
-  var add=el('button','p','+ Dodaj program do puli');add.type='button';add.onclick=function(){C.pool.push({v:'',h:'',p:'',url:'',dur:0,pin:false,pt:''});dirty=true;msg('Niezapisane zmiany');draw()};list.append(add)}
- draw();c.append(prev);pv();return c}
 function offCard(key,name){var c=el('section','card'),l=el('label'),x=el('input');x.type='checkbox';x.checked=!!C.off[key];
  x.onchange=function(){if(x.checked)C.off[key]=true;else delete C.off[key];dirty=true;msg('Niezapisane zmiany')};
  l.append(x,' Wyłącz stronę „'+name+'”');c.append(el('h2',null,'Dostępność strony'),l,el('p',null,'Po zaznaczeniu nikt nie ma dostępu do tej strony: znika z menu, klocków i paska informacyjnego, a pod jej adresem widać tylko komunikat „Ta strona jest niedostępna”. Nic się nie usuwa, więc po odznaczeniu wszystko wraca.'));return c}
@@ -258,7 +269,7 @@ function articlesCard(){var c=el('section','card'),box=el('div'),ml=el('label'),
 function where(it,label){var w=el('div'),s=el('select');s.style.cssText='width:100%;font:inherit;padding:10px;border-radius:10px';
  [['','Wszystkie strony'],['/','Tylko strona główna'],['/ramowka/','Tylko Ramówka'],['/wiadomosci/','Tylko Wiadomości'],['/programy/','Tylko Programy'],['/kontakt/','Tylko Kontakt']].concat((C.pages||[]).filter(function(p){return slugify(p.slug||p.h)}).map(function(p){return ['/'+slugify(p.slug||p.h)+'/','Tylko: '+p.h]})).forEach(function(o){var x=el('option',null,o[1]);x.value=o[0];s.append(x)});
  s.value=it.page||'';s.onchange=function(){it.page=s.value;dirty=true;msg('Niezapisane zmiany')};w.append(el('label',null,label),s);return w}
-var TABS=[['glowna','Strona główna'],['ramowka','Ramówka'],['wiadomosci','Wiadomości'],['artykuly','Artykuły'],['programy','Programy'],['glosowanie','Głosowanie'],['glosowanie2','Głosowanie 2'],['casting','Casting'],['kontakt','Kontakt i stopka'],['strony','Własne strony'],['obrazy','Obrazy']],
+var TABS=[['glowna','Strona główna'],['ramowka','Ramówka'],['biblioteka','Programy ramówki'],['wiadomosci','Wiadomości'],['artykuly','Artykuły'],['programy','Programy'],['glosowanie','Głosowanie'],['glosowanie2','Głosowanie 2'],['casting','Casting'],['kontakt','Kontakt i stopka'],['strony','Własne strony'],['obrazy','Obrazy']],
 LT={bars:'glowna',tiles:'glowna',sched:'ramowka',news:'wiadomosci',shows:'programy',votes:'glosowanie',letsVotes:'glosowanie2'};
 function tabsUI(ed){var nav=el('nav'),T={},btn={};nav.id='tabs';nav.setAttribute('aria-label','Kategorie');ed.append(nav);
  TABS.forEach(function(t){var b=el('button',null,t[1]);b.type='button';b.onclick=function(){pick(t[0],true)};nav.append(b);btn[t[0]]=b;var d=el('div','tab');d.hidden=true;ed.append(d);T[t[0]]=d});
@@ -268,6 +279,135 @@ function tabsUI(ed){var nav=el('nav'),T={},btn={};nav.id='tabs';nav.setAttribute
   nav.scrollLeft=btn[id].offsetLeft-nav.clientWidth/2+btn[id].offsetWidth/2}
  T.start=function(){var h=(location.hash||'').slice(1),ok=TABS.filter(function(t){return t[0]===h}).length;pick(ok?h:TABS[0][0],false)};
  return T}
+/* ===== Programy ramówki i losowa ramówka (kolejka jak w Lëtz Listen) ===== */
+var RQ={draw:null};
+function ch(){dirty=true;msg('Niezapisane zmiany')}
+function note(t){dirty=true;msg(t+' Pamiętaj o „Zapisz zmiany”.')}
+function ytVid(u){var m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/))([\w-]{11})(?![\w-])/.exec(u||'');return m?m[1]:null}
+function mmss(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+':'+('0'+m).slice(-2)+':'+('0'+x).slice(-2):m+':'+('0'+x).slice(-2)}
+function libDur(p){var w=el('div'),l=el('label',null,'Czas trwania programu (w minutach). Tyle miejsca program zajmie w ramówce'),i=el('input'),b=el('button','g s','Pobierz czas z YouTube'),s=el('small');
+ i.type='text';i.inputMode='decimal';i.placeholder='np. 45';b.type='button';b.style.marginTop='6px';s.style.marginLeft='8px';
+ i.value=p.d?String(+(p.d/60).toFixed(2)):'';
+ i.oninput=function(){var n=parseFloat(String(i.value).replace(',','.'));p.d=n>0?Math.round(n*60):0;ch();RQ.draw&&RQ.draw()};
+ b.onclick=function(){var pl=ytListId(p.v),id=ytVid(p.v);
+  if(!pl&&!id){s.textContent='Wklej link do filmu lub playlisty z YouTube. Dla innych linków wpisz czas ręcznie.';return}
+  b.disabled=true;s.textContent='Pobieram…';
+  var job=pl?measure(p.v,function(k,n){s.textContent='Mierzę film '+k+' z '+n+'…'}).then(function(l){var t=0;l.forEach(function(x){t+=x[1]});p.list=l;p.listFor=pl;p.d=t})
+   :ytProbe('https://www.youtube.com/embed/'+id+'?enablejsapi=1&mute=1&autoplay=1&origin='+encodeURIComponent(location.origin),function(inf){return inf.duration>1?inf.duration:null},15000).then(function(d){if(!d)throw new Error('Nie udało się odczytać długości filmu.');p.d=Math.floor(d)});
+  job.then(function(){i.value=String(+(p.d/60).toFixed(2));ch();RQ.draw&&RQ.draw();s.textContent='Gotowe: '+mmss(p.d)+'.'}).catch(function(e){s.textContent=e.message||'Nie udało się pobrać czasu.'}).then(function(){b.disabled=false})};
+ w.append(l,i,b,s);return w}
+function libCard(){var c=el('section','card'),box=el('div');
+ c.append(el('h2',null,'Programy ramówki'),el('p',null,'Tu wpisujesz programy, które mają lecieć w telewizji: nazwę, opis, link do filmu albo playlisty z YouTube (może być też .m3u8) i czas trwania. Z tych programów układa się losowa ramówka w zakładce „Ramówka”. Program bez linku nie znika z ramówki: w jego godzinach widzowie zobaczą planszę „program niedostępny w Twoim regionie”.'),box);
+ function draw(){box.textContent='';C.lib.forEach(function(p,i){var d=el('div','item'),bd=el('div'),bi=el('img');
+  function board(){bd.style.display=(p.v||'').trim()?'none':'block'}
+  d.append(fld('Nazwa programu',p.h,function(v){p.h=v;RQ.draw&&RQ.draw()}),fld('Opis (w ramówce pod nazwą)',p.p,function(v){p.p=v;RQ.draw&&RQ.draw()},1),
+   fld('Link do filmu lub playlisty (YouTube albo .m3u8). Puste = plansza „program niedostępny w Twoim regionie”',p.v,function(v){p.v=v;board();RQ.draw&&RQ.draw()}));
+  bi.src='/assets/niedostepny.jpg';bi.alt='';bi.style.cssText='width:220px;max-width:100%;border-radius:10px;display:block;margin:8px 0 0';bd.append(el('small',null,'Bez linku widzowie zobaczą taką planszę:'),bi);board();d.append(bd);
+  var sl=el('label'),sx=el('input');sx.type='checkbox';sx.checked=!!p.shuf;sx.onchange=function(){p.shuf=sx.checked;ch()};sl.append(sx,' Playlista: odtwarzaj filmy w losowej kolejności (shuffle)');d.append(sl,libDur(p));
+  d.append(fld('Odnośnik po kliknięciu kafelka w ramówce (może być pusty), np. /artykuly/moj-tekst/ albo https://…',p.url,function(v){p.url=v},0,'links'));
+  var r=el('div','row'),dl=el('button','g s','Usuń program');
+  dl.onclick=function(){if(!confirm('Usunąć ten program? Zniknie też z kolejki i z przypięć.'))return;C.lib.splice(i,1);C.ram.slots=C.ram.slots.filter(function(s){return s.track!==p.id});C.ram.order=C.ram.order.filter(function(x){return x!==p.id});ch();draw();RQ.draw&&RQ.draw()};
+  r.append(dl);d.append(r);box.append(d)});
+  if(!C.lib.length)box.append(el('p',null,'Nie ma jeszcze żadnego programu. Dodaj pierwszy przyciskiem poniżej.'))}
+ draw();var add=el('button','p','+ Dodaj program');add.onclick=function(){var n={id:vid(),h:'Nowy program',p:'',v:'',shuf:false,url:'',d:0,on:true};C.lib.push(n);C.ram.order.push(n.id);ch();draw();RQ.draw&&RQ.draw()};c.append(add);return c}
+
+function ramCard(){var R=C.ram,c=el('section','card rq'),PL=null,focusSlot=null;
+ c.innerHTML='<h2>🎲 Losowa ramówka</h2>'+
+ '<label class="rqck"><input type="checkbox" class="on"><span><b>Używaj losowej ramówki.</b> Strona główna, Ramówka i Lëtz Go pokażą ramówkę ułożoną z poniższej kolejki zamiast ręcznej listy (jest niżej w tej zakładce).</span></label>'+
+ '<label class="rqck"><input type="checkbox" class="daily"><span><b>Losuj nową kolejność każdego dnia.</b> O północy (czas polski) kolejność tasuje się od nowa dla wszystkich widzów. Przypięte programy zostają na swoich godzinach, a ręcznie ułożona kolejka nie obowiązuje.</span></label>'+
+ '<h2>📌 Zablokowane</h2><p class="hint">Te programy lecą tylko o podanych godzinach. Godzinę zmienisz wprost w polu (GG:MM:SS). Przycisk <b>＋</b> dodaje ten sam program jeszcze raz w ciągu doby, a <b>✕</b> usuwa jedno przypięcie. Program bez żadnego przypięcia wraca do kolejki.</p><div class="lo"></div>'+
+ '<div class="addpin"><b>Przypnij:</b><select class="apt"></select><input type="time" step="1" class="apm" value="20:00:00"><button class="p apb" type="button">📌 Przypnij o tej godzinie</button></div>'+
+ '<h2>Kolejka</h2><p class="hint">Chwyć <b>☰</b> i przeciągnij program w górę lub w dół, tak jak w kolejce na Spotify. Ramówka gra kolejkę od góry i po ostatnim programie zaczyna od nowa. Kiedy program stoi tam, gdzie chcesz, kliknij <b>📌</b>: zablokuje się dokładnie na godzinie, o której właśnie by poleciał. Kółko ✓ włącza lub wyłącza program w kolejce. Nazwę i opis zmienisz wprost na kafelku, a link i czas trwania w zakładce „Programy ramówki”.</p>'+
+ '<div class="tb"><button class="all" type="button">✓ Włącz wszystkie</button><button class="none" type="button">Wyłącz wszystkie</button><button class="p sh" type="button">🔀 Wylosuj kolejkę</button><span class="cnt"></span></div>'+
+ '<div class="qu queue"></div>'+
+ '<details class="day"><summary class="dys">Podgląd całej doby</summary><div class="pl"></div></details>';
+ var q=function(s){return c.querySelector(s)},onB=q('.on'),dayB=q('.daily'),QU=q('.qu'),LO=q('.lo'),PLB=q('.pl'),DY=q('.day'),SEL=q('.apt');
+ onB.checked=!!R.on;dayB.checked=!!R.daily;
+ onB.onchange=function(){R.on=onB.checked;note(R.on?'Losowa ramówka włączona.':'Losowa ramówka wyłączona, na stronie działa ręczna lista.')};
+ dayB.onchange=function(){R.daily=dayB.checked;draw();note(R.daily?'Kolejność będzie losowana codziennie.':'Wróciła ręcznie ułożona kolejka.')};
+ function byId(){var m={};C.lib.forEach(function(t){m[t.id]=t});return m}
+ function pinned(){var m={};R.slots.forEach(function(s){m[s.track]=1});return m}
+ function normOrder(){var ids=byId(),seen={},o=[];(R.order||[]).forEach(function(i){if(ids[i]&&!seen[i]){seen[i]=1;o.push(i)}});C.lib.forEach(function(t){if(!seen[t.id]){seen[t.id]=1;o.push(t.id)}});R.order=o}
+ function tfmt(s){return Plan.fmt(s,s%60!==0)}
+ function nmT(t){return t.h||'(bez nazwy)'}
+ function PD(){return{tracks:C.lib,order:R.daily?[]:R.order,slots:R.slots,seed:(R.seed||'letz')+(R.daily?'|'+Plan.today():'')}}
+ function pinTrack(t,sec){if(!t.d)return msg('Ten program nie ma czasu trwania, więc nie da się go przypiąć.');
+  if(sec==null){t.on=true;var P=Plan.build(PD());for(var i=0;i<P.length;i++)if(P[i].t&&P[i].t.id==t.id&&!P[i].pin){sec=P[i].s;break}
+   if(sec==null)return msg('Ten program nie mieści się w ramówce. Sprawdź jego czas trwania.')}
+  R.slots.push({time:Plan.fmt(sec,true),track:t.id});draw();note('Zablokowano „'+nmT(t)+'” na '+tfmt(sec)+'. Leci tylko wtedy.')}
+ function unpin(s){R.slots.splice(R.slots.indexOf(s),1);draw();note('Usunięto przypięcie.')}
+ function addPin(id,sec){var t=byId()[id];if(!t||!t.d)return msg('Ten program nie ma czasu trwania, więc nie da się go przypiąć.');
+  var taken={};R.slots.forEach(function(s){taken[Plan.hms(s.time)]=1});while(taken[sec])sec=(sec+60)%Plan.DAY;
+  var s={time:Plan.fmt(sec,true),track:id};R.slots.push(s);focusSlot=s;draw();note('Przypięto „'+nmT(t)+'” na '+tfmt(sec)+'.')}
+ function drawLocks(){var b=LO,by=byId();b.innerHTML='';
+  var keep=SEL.value;SEL.innerHTML='';C.lib.filter(function(t){return t.d>0}).forEach(function(t){var o=el('option','',nmT(t));o.value=t.id;SEL.append(o)});if(keep)SEL.value=keep;
+  var list=R.slots.map(function(s){return{s:s,sec:Plan.hms(s.time),t:by[s.track]}}).filter(function(x){return x.t&&x.sec!=null}).sort(function(a,b){return a.sec-b.sec});
+  if(!list.length){b.append(el('div','empty','Nic nie jest zablokowane. Wpisz godzinę poniżej albo ustaw program w kolejce i kliknij 📌.'));return}
+  var box=el('div','lockbox'),skipped=PL.skipped||[],fi=null;
+  list.forEach(function(x){var bad=skipped.indexOf(x.s)>=0,r=el('div','lk'+(bad?' warn':'')),tm=el('input');tm.type='time';tm.step='1';tm.value=Plan.fmt(x.sec,true);tm.title='Godzina, o której leci ten program';
+   tm.onchange=function(){var v=Plan.hms(tm.value);if(v==null){tm.value=Plan.fmt(x.sec,true);return}x.s.time=Plan.fmt(v,true);draw();note('Zmieniono godzinę na '+tfmt(v)+'.')};
+   var pl=el('button','','＋'),u=el('button','','✕');pl.type=u.type='button';pl.title='Przypnij ten sam program jeszcze raz w ciągu doby';u.title='Usuń to przypięcie';
+   pl.onclick=function(){addPin(x.t.id,(x.sec+43200)%Plan.DAY)};u.onclick=function(){unpin(x.s)};
+   r.append(el('span','','📌'),tm,el('span','nm',nmT(x.t)),el('span','du',mmss(x.t.d)));
+   if(bad)r.append(el('span','bd','⚠ pominięty: ta sama godzina co inny'));r.append(pl,u);box.append(r);if(x.s===focusSlot)fi=tm});
+  b.append(box);if(fi){fi.focus();focusSlot=null}}
+ q('.apb').onclick=function(){var id=SEL.value,v=Plan.hms(q('.apm').value);if(!id)return msg('Brak programów do przypięcia.');if(v==null)return msg('Wpisz godzinę w formacie GG:MM.');addPin(id,v)};
+ function drawQueue(){var g=QU,by=byId(),pn=pinned(),first={};g.innerHTML='';
+  PL.forEach(function(x){if(x.t&&!x.pin&&first[x.t.id]==null)first[x.t.id]=x.s});
+  var ids=R.order.filter(function(i){return by[i]&&!pn[i]});
+  if(!C.lib.length){g.append(el('div','empty','Brak programów. Dodaj je w zakładce „Programy ramówki”.'));$q('.cnt').textContent='';return}
+  if(!ids.length)g.append(el('div','empty','Wszystkie programy są zablokowane na godzinach. Kolejka jest pusta.'));
+  ids.forEach(function(id,n){var t=by[id],e=el('div','q'+(t.on!==false?'':' off')+(t.d?'':' bad'));e.dataset.id=id;
+   var gr=el('div','grip','☰');gr.title='Przeciągnij, żeby zmienić miejsce w kolejce';
+   var nu=el('span','num',String(n+1)),ck=el('button','ck','✓');ck.type='button';ck.title=t.on!==false?'Wyłącz program w kolejce':'Włącz program w kolejce';ck.onclick=function(){t.on=t.on===false;draw();ch()};
+   var tx=el('div','tx'),ti=el('input','ti'),au=el('input','au');ti.value=t.h||'';ti.placeholder='Nazwa';au.value=t.p||'';au.placeholder='Opis';
+   ti.oninput=function(){t.h=ti.value;ch();drawLocks();drawDay()};au.oninput=function(){t.p=au.value;ch()};tx.append(ti,au);
+   var mt=el('div','mt'),nolink=!(t.v||'').trim();mt.append(el('div','',t.d?mmss(t.d):'brak długości'),el('div','',!t.d?'':t.on===false?'wyłączony':(first[id]!=null?'od '+Plan.fmt(first[id]):'')+(nolink?(first[id]!=null?' · ':'')+'plansza':'')));
+   var pb=el('button','pn','📌');pb.type='button';pb.title='Zablokuj ten program na godzinie, o której teraz leci';pb.onclick=function(){pinTrack(t)};
+   e.append(gr,nu,ck,tx,mt,pb);g.append(e)});
+  var pool=PL.pool,sum=pool.reduce(function(a,t){return a+t.d},0);
+  $q('.cnt').textContent='W kolejce leci: '+pool.length+' z '+C.lib.length+' · łącznie '+Math.floor(sum/3600)+' h '+Math.floor(sum%3600/60)+' min'+(R.daily?' · kolejność losowana codziennie':'')}
+ function $q(s){return c.querySelector(s)}
+ function drawDay(){var b=PLB,now=Plan.warsaw();b.innerHTML='';if(!PL)return;
+  var n=PL.filter(function(x){return x.t}).length;q('.dys').textContent='Podgląd całej doby ('+n+' pozycji) · tak wygląda każdy dzień'+(R.daily?' (dzisiejsze losowanie)':'');
+  if(!DY.open)return;var cur=null;
+  PL.forEach(function(it){var on=now>=it.s&&now<it.s+it.d,r=el('div','dt'+(it.pin?' pin':'')+(it.t?'':' gap')+(on?' now':'')),tx=el('div','tx'),mt=el('div','mt');
+   r.append(el('time','',Plan.fmt(it.s,true)));
+   if(!it.t){tx.append(el('div','ti','plansza: program niedostępny'));mt.append(el('div','',mmss(it.d)));r.append(tx,mt);b.append(r);return}
+   tx.append(el('div','ti',(it.pin?'📌 ':'')+nmT(it.t)));if(it.t.p)tx.append(el('div','au',it.t.p));
+   mt.append(el('div','',mmss(it.d)));if(it.cut)mt.append(el('div','bd','✂ ucięty z '+mmss(it.t.d)));r.append(tx,mt);
+   var pb=el('button','',it.pin?'✕':'📌');pb.type='button';
+   if(it.pin){pb.title='Usuń to przypięcie';pb.onclick=function(){unpin(it.pin)}}else{pb.title='Zablokuj ten program na tej godzinie';pb.onclick=function(){pinTrack(it.t,it.s)}}
+   r.append(pb);b.append(r);if(on)cur=r});
+  if(cur&&!drawDay.done){drawDay.done=1;b.scrollTop=cur.offsetTop-b.clientHeight/3}}
+ DY.ontoggle=function(){drawDay.done=0;drawDay()};
+ function draw(){normOrder();PL=Plan.build(PD());drawLocks();drawQueue();drawDay()}
+ RQ.draw=draw;
+ /* przeciąganie kolejki (myszka i dotyk), jak w /listen/admin/ */
+ (function(){var list=QU,act=null,raf=0;
+  function auto(){if(!act)return;var y=act.y,m=70,H=window.innerHeight;if(y<m+50)window.scrollBy(0,-Math.ceil((m+50-y)/6));else if(y>H-m-50)window.scrollBy(0,Math.ceil((y-(H-m-50))/6));move();raf=requestAnimationFrame(auto)}
+  function move(){var a=act;a.row.style.top=(a.y-a.off)+'px';
+   var kids=[].filter.call(list.children,function(k){return k!==a.row&&k!==a.ph}),before=null;
+   for(var i=0;i<kids.length;i++){var r=kids[i].getBoundingClientRect();if(a.y<r.top+r.height/2){before=kids[i];break}}
+   if(before){if(a.ph.nextSibling!==before)list.insertBefore(a.ph,before)}else if(list.lastChild!==a.ph)list.append(a.ph)}
+  list.addEventListener('pointerdown',function(e){var g=e.target.closest('.grip');if(!g||(e.button&&e.button!==0))return;e.preventDefault();
+   var row=g.closest('.q'),r=row.getBoundingClientRect(),ph=el('div','ph');ph.style.height=r.height+'px';
+   act={row:row,ph:ph,off:e.clientY-r.top,y:e.clientY,pid:e.pointerId,g:g};
+   row.after(ph);row.classList.add('drag');row.style.width=r.width+'px';row.style.left=r.left+'px';row.style.top=r.top+'px';
+   try{g.setPointerCapture(e.pointerId)}catch(x){}raf=requestAnimationFrame(auto)});
+  function onmove(e){if(act&&e.pointerId===act.pid){act.y=e.clientY;e.preventDefault()}}
+  function end(e){if(!act||e.pointerId!==act.pid)return;cancelAnimationFrame(raf);var a=act;act=null;
+   a.row.classList.remove('drag');a.row.style.width=a.row.style.left=a.row.style.top='';list.insertBefore(a.row,a.ph);a.ph.remove();
+   var neu=[].map.call(list.querySelectorAll('.q'),function(k){return k.dataset.id}),pn=pinned(),by=byId(),k=0;
+   /* wolne programy zajmują swoje miejsca w kolejności w nowym porządku, zablokowane zostają tam, gdzie były */
+   R.order=R.order.map(function(i){return by[i]&&!pn[i]?neu[k++]:i});draw();note('Kolejka zmieniona.')}
+  list.addEventListener('pointermove',onmove);list.addEventListener('pointerup',end);list.addEventListener('pointercancel',end);
+  list.addEventListener('lostpointercapture',end)})();
+ q('.all').onclick=function(){C.lib.forEach(function(t){if(t.d)t.on=true});draw();ch()};q('.none').onclick=function(){C.lib.forEach(function(t){t.on=false});draw();ch()};
+ q('.sh').onclick=function(){var by=byId(),pn=pinned(),free=R.order.filter(function(i){return by[i]&&!pn[i]});
+  for(var i=free.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=free[i];free[i]=free[j];free[j]=x}
+  var k=0;R.order=R.order.map(function(i){return by[i]&&!pn[i]?free[k++]:i});draw();note(R.daily?'Kolejka przetasowana (przy losowaniu codziennym liczy się losowanie dnia).':'Kolejka przetasowana.')};
+ draw();return c}
 function ytListId(u){var m=/[?&]list=([\w-]+)/.exec(u||'');return m?m[1]:null}
 function ytProbe(src,want,ms){return new Promise(function(res){var f=document.createElement('iframe'),done=false,to;
  f.style.cssText='position:fixed;left:-9999px;top:0;width:320px;height:180px;border:0';f.allow='autoplay; encrypted-media';
@@ -300,13 +440,13 @@ function build(){var ed=$('ed');ed.textContent='';var T=tabsUI(ed);
  lc.append(el('h2',null,'Drugie głosowanie: wygląd'),fld('Tytuł',C.letsTitle,function(v){C.letsTitle=v}),fld('Opis pod tytułem',C.letsDesc,function(v){C.letsDesc=v}),el('p',null,'Nowe logo i tło zapisują się od razu i widać je po około minucie.'),lg,la);
  [['lets/logo.png','Logo','image/png',640],['lets/bg.jpg','Tło i pasek na dole','image/jpeg',1500]].forEach(function(m){lg.append(imgBox(m))});
  T.glosowanie2.prepend(lc);T.glosowanie2.append(voteCard(true));T.casting.append(castCard());T.strony.append(pagesCard());
- T.artykuly.prepend(articlesCard());T.ramowka.prepend(autoCard());
- [['ramowka','Ramówka'],['wiadomosci','Wiadomości'],['programy','Programy'],['kontakt','Kontakt'],['artykuly','Artykuły'],['letsvote','Drugie głosowanie (/lets/vote/)']].forEach(function(o){var t=o[0]==='letsvote'?'glosowanie2':o[0];T[t].prepend(offCard(o[0],o[1]))});refreshLinks();
+ T.artykuly.prepend(articlesCard());T.biblioteka.append(libCard());T.ramowka.prepend(ramCard());
+ [['ramowka','Ramówka'],['wiadomosci','Wiadomości'],['programy','Programy'],['kontakt','Kontakt'],['artykuly','Artykuły']].forEach(function(o){T[o[0]].prepend(offCard(o[0],o[1]))});refreshLinks();
  var c=el('section','card');c.append(el('h2',null,'Obrazy'),el('p',null,'Wybierz nowy plik, aby podmienić obraz. Zapisuje się od razu i widać go na stronie po około minucie.'));
  var g=el('div','imgs');IM.forEach(function(m){g.append(imgBox(m))});c.append(g);T.obrazy.append(c);T.start()}
 function imgBox(m){var d=el('div'),im=el('img');im.src='/assets/'+m[0]+'?'+Date.now();im.alt='';var l=el('label',null,m[1]),f=el('input');f.type='file';f.accept='image/*';
   f.onchange=function(){upload(m,f.files[0],im);f.value=''};d.append(im,l,f);return d}
-function load(){return gh('content.json?ts='+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){sha=j.sha;C=JSON.parse(dec(j.content));C.texts=C.texts||{};['news','sched','shows','tiles','bars','votes','letsVotes'].forEach(function(k){C[k]=C[k]||[]});C.voteApi=C.voteApi||'';C.castingApi=C.castingApi||'';C.votes.concat(C.letsVotes).forEach(function(v){if(!v.id)v.id=vid()});C.pages=C.pages||[];C.off=C.off||{};C.pool=C.pool||[];C.auto=C.auto||{on:false};C.artMenu=!!C.artMenu;C.articles=C.articles||[];C.articles.forEach(function(a){if(!a.id)a.id=vid()});live=C.pages.map(pagePath).concat(C.articles.map(artPath))})}
+function load(){return gh('content.json?ts='+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){sha=j.sha;C=JSON.parse(dec(j.content));C.texts=C.texts||{};['news','sched','shows','tiles','bars','votes','letsVotes'].forEach(function(k){C[k]=C[k]||[]});C.voteApi=C.voteApi||'';C.castingApi=C.castingApi||'';C.votes.concat(C.letsVotes).forEach(function(v){if(!v.id)v.id=vid()});C.pages=C.pages||[];C.off=C.off||{};C.lib=C.lib||[];C.lib.forEach(function(p){if(!p.id)p.id=vid();if(p.on==null)p.on=true});C.ram=C.ram||{};C.ram.on=!!C.ram.on;C.ram.daily=!!C.ram.daily;C.ram.seed=C.ram.seed||'letz';C.ram.order=C.ram.order||[];C.ram.slots=C.ram.slots||[];C.artMenu=!!C.artMenu;C.articles=C.articles||[];C.articles.forEach(function(a){if(!a.id)a.id=vid()});live=C.pages.map(pagePath).concat(C.articles.map(artPath))})}
 function put(path,b64,s,note){var body={message:note,content:b64};if(s)body.sha=s;return gh(path,{method:'PUT',body:JSON.stringify(body)})}
 function save(){var b=$('save');b.disabled=true;msg('Zapisuję…');
  function go(retry){return put('content.json',enc(JSON.stringify(C,null,1)),sha,'Aktualizacja treści (panel)').then(function(r){

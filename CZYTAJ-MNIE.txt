@@ -1,3 +1,20 @@
+AKTUALIZACJA 18.12 – LOSOWA RAMÓWKA
+- Panel /admin/, nowa zakładka „Programy ramówki”: tu wpisujesz programy (nazwa, opis, link do
+  filmu lub playlisty z YouTube albo .m3u8, czas trwania, shuffle playlisty, odnośnik kafelka).
+  Przycisk „Pobierz czas z YouTube” sam odczytuje długość filmu lub całej playlisty.
+  Program bez linku nie znika: w jego godzinach na stronie głównej i w Lëtz Go leci plansza
+  „program niedostępny w Twoim regionie” (assets/niedostepny.jpg).
+- Panel /admin/, zakładka „Ramówka”, u góry karta „Losowa ramówka”: kolejka kafelków identyczna
+  jak w /listen/admin/ (te same rozmiary, przeciąganie za ☰, przypinanie 📌 na godzinie,
+  sekcja Zablokowane, podgląd doby, przycisk „Wylosuj kolejkę”). Zaznacz „Używaj losowej
+  ramówki” i kliknij „Zapisz zmiany”. Opcja „Losuj nową kolejność każdego dnia” tasuje
+  kolejność o północy (przypięcia zostają na swoich godzinach).
+- Ramówka (strona główna, /ramowka/, Lëtz Go) i transmisja liczą się z tej samej kolejki,
+  więc każdy widz widzi to samo w tej samej chwili. Ręczna lista ramówki zostaje i działa,
+  gdy losowa jest wyłączona.
+  Pliki do wgrania: admin/index.html, assets/main.js, assets/plan.js, assets/niedostepny.jpg.
+  Nie nadpisuj content.json (tam zapisują się programy i kolejka).
+
 AKTUALIZACJA 17.12
 - Lëtz Go: rozmiar logo na kafelku listy programów. W panelu /go/admin/ w „Wygląd programu”
   jest suwak „Rozmiar logo na kafelku” (40–250%), a podgląd kafelka widać u góry.
