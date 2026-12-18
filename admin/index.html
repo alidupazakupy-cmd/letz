@@ -74,6 +74,16 @@ ol.st{padding-left:20px}ol.st li{margin:6px 0}
 .rq .pl{max-height:70vh;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--bg);border-top:1px solid var(--line)}
 .rq .dt{flex:none;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
 .rq .dt time{flex:none;min-width:76px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted)}
+.rq .addgo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rq .addgo input.gl{flex:2 1 220px;width:auto}.rq .addgo select{flex:1 1 180px;width:auto}
+.rq .addgo .gm{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}.rq .addgo .gmin{width:74px}
+.rq .gst{display:block;color:var(--red);min-height:1em;margin-top:6px}
+.rq .q{flex-wrap:wrap}.rq .q .epx{flex:1 0 100%;border-top:1px dashed var(--line);margin-top:2px;padding-top:8px;font-size:14px}
+.rq .epx label.rqck{margin:0;font-size:14px}
+.rq .epx .epr{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 2px}.rq .epx .epr label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted);flex:1 1 140px}
+.rq .epx small{display:block;color:var(--muted);margin-top:4px}.rq .epx small.warn{color:#B25A00}
+.rq .epx details{margin-top:8px;border:1px solid var(--line);border-radius:10px;background:#fff}.rq .epx summary{padding:8px 10px;cursor:pointer;font-weight:600}
+.rq .epx .gx{padding:2px 10px 10px;display:flex;flex-direction:column;gap:8px}.rq .epx .gx label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}
+.rq .epx .gx .gl2{display:flex;flex-wrap:wrap;gap:8px}.rq .epx .gx .gl2 input{flex:2 1 200px;width:auto}.rq .epx .gx .gl2 select{flex:1 1 160px;width:auto}
 .rq .dt .tx{flex:1;min-width:0;display:flex;flex-direction:column}
 .rq .dt .ti{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rq .dt .au{color:var(--muted);font-size:13px}
@@ -280,14 +290,27 @@ function tabsUI(ed){var nav=el('nav'),T={},btn={};nav.id='tabs';nav.setAttribute
  T.start=function(){var h=(location.hash||'').slice(1),ok=TABS.filter(function(t){return t[0]===h}).length;pick(ok?h:TABS[0][0],false)};
  return T}
 /* ===== Programy ramówki i losowa ramówka (kolejka jak w Lëtz Listen) ===== */
-var RQ={draw:null};
+var RQ={draw:null,lib:null};
+/* programy z Lëtz Go (go/programs.json): do łączenia z ramówką i do podglądu losowania */
+var GOL=[],GOM={};
+function loadGo(){return fetch('/go/programs.json?ts='+Date.now(),{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(j){
+ GOL=((j&&j.programs)||[]).filter(function(g){return g&&g.slug&&g.on!==false});GOM={};GOL.forEach(function(g){GOM[g.slug]=g});RQ.draw&&RQ.draw();RQ.lib&&RQ.lib()})}
+/* z linku do Lëtz Go (…/go/#nazwa-programu) albo z samej nazwy wyciąga slug programu */
+function goSlug(u){u=(u||'').trim();if(!u)return '';var m=/#([^#\/?\s]+)\s*$/.exec(u)||/[?&](?:p|program|slug)=([^&#\s]+)/.exec(u),sl='';
+ if(m){try{sl=decodeURIComponent(m[1])}catch(e){sl=m[1]}}
+ if(!sl){var mm=/\/go\/([^\/?#\s]+)/.exec(u);if(mm&&mm[1]!=='admin'&&!/^index/i.test(mm[1]))sl=mm[1]}
+ if(!sl&&/^[\w-]+$/.test(u))sl=u;return sl}
+function shortDesc(t){t=String(t||'').trim();if(t.length<=140)return t;var m=/^(.{30,140}?[.!?])\s/.exec(t);return m?m[1]:t.slice(0,137).replace(/\s+\S*$/,'')+'…'}
+function fillGoSel(sel,cur){sel.innerHTML='';var o=el('option','','— albo wybierz z listy —');o.value='';sel.append(o);GOL.forEach(function(g){var x=el('option','',g.title||g.slug);x.value=g.slug;sel.append(x)});sel.value=cur||''}
+function goStat(t){var g=GOM[t.go];if(!g)return GOL.length?'Nie ma w Lëtz Go programu „'+t.go+'” (albo jest tam wyłączony). Gra zwykły link programu, a gdy go nie ma, plansza.':'Czekam na listę programów z Lëtz Go…';
+ var pool=Plan.goEps(t,GOM),ns=(g.seasons||[]).length;return 'Sezonów: '+ns+' · do losowania '+pool.length+' z '+pool.total+' odcinków'+(pool.length<pool.total?' (pominięto '+(pool.total-pool.length)+')':'')+(pool.length?'':'. Wszystkie odcinki są wykluczone, więc poleci plansza.')}
 function ch(){dirty=true;msg('Niezapisane zmiany')}
 function note(t){dirty=true;msg(t+' Pamiętaj o „Zapisz zmiany”.')}
 function ytVid(u){var m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/))([\w-]{11})(?![\w-])/.exec(u||'');return m?m[1]:null}
 function mmss(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+':'+('0'+m).slice(-2)+':'+('0'+x).slice(-2):m+':'+('0'+x).slice(-2)}
 function libDur(p){var w=el('div'),l=el('label',null,'Czas trwania programu (w minutach). Tyle miejsca program zajmie w ramówce'),i=el('input'),b=el('button','g s','Pobierz czas z YouTube'),s=el('small');
  i.type='text';i.inputMode='decimal';i.placeholder='np. 45';b.type='button';b.style.marginTop='6px';s.style.marginLeft='8px';
- i.value=p.d?String(+(p.d/60).toFixed(2)):'';
+ i.value=p.d?String(+(p.d/60).toFixed(2)):'';if(p.go)b.style.display='none';
  i.oninput=function(){var n=parseFloat(String(i.value).replace(',','.'));p.d=n>0?Math.round(n*60):0;ch();RQ.draw&&RQ.draw()};
  b.onclick=function(){var pl=ytListId(p.v),id=ytVid(p.v);
   if(!pl&&!id){s.textContent='Wklej link do filmu lub playlisty z YouTube. Dla innych linków wpisz czas ręcznie.';return}
@@ -300,16 +323,17 @@ function libCard(){var c=el('section','card'),box=el('div');
  c.append(el('h2',null,'Programy ramówki'),el('p',null,'Tu wpisujesz programy, które mają lecieć w telewizji: nazwę, opis, link do filmu albo playlisty z YouTube (może być też .m3u8) i czas trwania. Z tych programów układa się losowa ramówka w zakładce „Ramówka”. Program bez linku nie znika z ramówki: w jego godzinach widzowie zobaczą planszę „program niedostępny w Twoim regionie”.'),box);
  function draw(){box.textContent='';C.lib.forEach(function(p,i){var d=el('div','item'),bd=el('div'),bi=el('img');
   function board(){bd.style.display=(p.v||'').trim()?'none':'block'}
-  d.append(fld('Nazwa programu',p.h,function(v){p.h=v;RQ.draw&&RQ.draw()}),fld('Opis (w ramówce pod nazwą)',p.p,function(v){p.p=v;RQ.draw&&RQ.draw()},1),
-   fld('Link do filmu lub playlisty (YouTube albo .m3u8). Puste = plansza „program niedostępny w Twoim regionie”',p.v,function(v){p.v=v;board();RQ.draw&&RQ.draw()}));
+  d.append(fld('Nazwa programu',p.h,function(v){p.h=v;RQ.draw&&RQ.draw()}),fld('Opis (w ramówce pod nazwą)',p.p,function(v){p.p=v;RQ.draw&&RQ.draw()},1));
+  if(p.go){d.append(el('p',null,'🔗 Program z Lëtz Go („'+p.go+'”). Link bierze się z wylosowanego odcinka. Sezony, odcinki i pomijanie słów ustawisz na kafelku w zakładce „Ramówka”. Tutaj wpisz tylko czas, jaki program zajmuje w ramówce (krótszy odcinek będzie się zapętlał).'),libDur(p))}
+  else{d.append(fld('Link do filmu lub playlisty (YouTube albo .m3u8). Puste = plansza „program niedostępny w Twoim regionie”',p.v,function(v){p.v=v;board();RQ.draw&&RQ.draw()}));
   bi.src='/assets/niedostepny.jpg';bi.alt='';bi.style.cssText='width:220px;max-width:100%;border-radius:10px;display:block;margin:8px 0 0';bd.append(el('small',null,'Bez linku widzowie zobaczą taką planszę:'),bi);board();d.append(bd);
-  var sl=el('label'),sx=el('input');sx.type='checkbox';sx.checked=!!p.shuf;sx.onchange=function(){p.shuf=sx.checked;ch()};sl.append(sx,' Playlista: odtwarzaj filmy w losowej kolejności (shuffle)');d.append(sl,libDur(p));
+  var sl=el('label'),sx=el('input');sx.type='checkbox';sx.checked=!!p.shuf;sx.onchange=function(){p.shuf=sx.checked;ch()};sl.append(sx,' Playlista: odtwarzaj filmy w losowej kolejności (shuffle)');d.append(sl,libDur(p))}
   d.append(fld('Odnośnik po kliknięciu kafelka w ramówce (może być pusty), np. /artykuly/moj-tekst/ albo https://…',p.url,function(v){p.url=v},0,'links'));
   var r=el('div','row'),dl=el('button','g s','Usuń program');
   dl.onclick=function(){if(!confirm('Usunąć ten program? Zniknie też z kolejki i z przypięć.'))return;C.lib.splice(i,1);C.ram.slots=C.ram.slots.filter(function(s){return s.track!==p.id});C.ram.order=C.ram.order.filter(function(x){return x!==p.id});ch();draw();RQ.draw&&RQ.draw()};
   r.append(dl);d.append(r);box.append(d)});
   if(!C.lib.length)box.append(el('p',null,'Nie ma jeszcze żadnego programu. Dodaj pierwszy przyciskiem poniżej.'))}
- draw();var add=el('button','p','+ Dodaj program');add.onclick=function(){var n={id:vid(),h:'Nowy program',p:'',v:'',shuf:false,url:'',d:0,on:true};C.lib.push(n);C.ram.order.push(n.id);ch();draw();RQ.draw&&RQ.draw()};c.append(add);return c}
+ RQ.lib=draw;draw();var add=el('button','p','+ Dodaj program');add.onclick=function(){var n={id:vid(),h:'Nowy program',p:'',v:'',shuf:false,url:'',d:0,on:true};C.lib.push(n);C.ram.order.push(n.id);ch();draw();RQ.draw&&RQ.draw()};c.append(add);return c}
 
 function ramCard(){var R=C.ram,c=el('section','card rq'),PL=null,focusSlot=null;
  c.innerHTML='<h2>🎲 Losowa ramówka</h2>'+
@@ -317,7 +341,9 @@ function ramCard(){var R=C.ram,c=el('section','card rq'),PL=null,focusSlot=null;
  '<label class="rqck"><input type="checkbox" class="daily"><span><b>Losuj nową kolejność każdego dnia.</b> O północy (czas polski) kolejność tasuje się od nowa dla wszystkich widzów. Przypięte programy zostają na swoich godzinach, a ręcznie ułożona kolejka nie obowiązuje.</span></label>'+
  '<h2>📌 Zablokowane</h2><p class="hint">Te programy lecą tylko o podanych godzinach. Godzinę zmienisz wprost w polu (GG:MM:SS). Przycisk <b>＋</b> dodaje ten sam program jeszcze raz w ciągu doby, a <b>✕</b> usuwa jedno przypięcie. Program bez żadnego przypięcia wraca do kolejki.</p><div class="lo"></div>'+
  '<div class="addpin"><b>Przypnij:</b><select class="apt"></select><input type="time" step="1" class="apm" value="20:00:00"><button class="p apb" type="button">📌 Przypnij o tej godzinie</button></div>'+
- '<h2>Kolejka</h2><p class="hint">Chwyć <b>☰</b> i przeciągnij program w górę lub w dół, tak jak w kolejce na Spotify. Ramówka gra kolejkę od góry i po ostatnim programie zaczyna od nowa. Kiedy program stoi tam, gdzie chcesz, kliknij <b>📌</b>: zablokuje się dokładnie na godzinie, o której właśnie by poleciał. Kółko ✓ włącza lub wyłącza program w kolejce. Nazwę i opis zmienisz wprost na kafelku, a link i czas trwania w zakładce „Programy ramówki”.</p>'+
+ '<h2>🔗 Dodaj program z Lëtz Go</h2><p class="hint">Wklej link do programu w Lëtz Go (np. <b>…/go/#nazwa-programu</b>) albo wybierz go z listy. Ramówka sama przeczyta jego sezony i odcinki, wylosuje odcinek i puści jego link. Program trafi na koniec kolejki.</p>'+
+ '<div class="addgo"><input class="gl" type="text" placeholder="Link do programu w Lëtz Go"><select class="gs"></select><label class="gm">Czas w ramówce <input class="gmin" type="number" min="1" step="1" value="30"> min</label><button class="p gb" type="button">＋ Dodaj do ramówki</button></div><small class="gst"></small>'+
+ '<h2>Kolejka</h2><p class="hint">Chwyć <b>☰</b> i przeciągnij program w górę lub w dół, tak jak w kolejce na Spotify. Ramówka gra kolejkę od góry i po ostatnim programie zaczyna od nowa. Kiedy program stoi tam, gdzie chcesz, kliknij <b>📌</b>: zablokuje się dokładnie na godzinie, o której właśnie by poleciał. Kółko ✓ włącza lub wyłącza program w kolejce. Nazwę i opis zmienisz wprost na kafelku, a link i czas trwania w zakładce „Programy ramówki”. Ptaszek <b>Pokaż sezon i odcinek</b> pod kafelkiem pokazuje na stronie, który sezon i odcinek właśnie leci.</p>'+
  '<div class="tb"><button class="all" type="button">✓ Włącz wszystkie</button><button class="none" type="button">Wyłącz wszystkie</button><button class="p sh" type="button">🔀 Wylosuj kolejkę</button><span class="cnt"></span></div>'+
  '<div class="qu queue"></div>'+
  '<details class="day"><summary class="dys">Podgląd całej doby</summary><div class="pl"></div></details>';
@@ -351,7 +377,38 @@ function ramCard(){var R=C.ram,c=el('section','card rq'),PL=null,focusSlot=null;
    r.append(el('span','','📌'),tm,el('span','nm',nmT(x.t)),el('span','du',mmss(x.t.d)));
    if(bad)r.append(el('span','bd','⚠ pominięty: ta sama godzina co inny'));r.append(pl,u);box.append(r);if(x.s===focusSlot)fi=tm});
   b.append(box);if(fi){fi.focus();focusSlot=null}}
+ q('.gb').onclick=function(){var st=q('.gst'),sl=(q('.gl').value.trim()?goSlug(q('.gl').value):'')||q('.gs').value,g=GOM[sl],min=parseFloat(String(q('.gmin').value).replace(',','.'));
+  if(!sl){st.textContent='Wklej link do programu w Lëtz Go albo wybierz program z listy.';return}
+  if(!g){st.textContent=GOL.length?'Nie ma w Lëtz Go programu „'+sl+'” (albo jest tam wyłączony). Sprawdź link.':'Lista programów Lëtz Go jeszcze się nie wczytała. Spróbuj za chwilę.';return}
+  if(!(min>0)){st.textContent='Wpisz, ile minut program ma trwać w ramówce.';return}
+  var n={id:vid(),h:g.title||sl,p:shortDesc(g.desc),v:'',shuf:false,url:'/go/#'+sl,d:Math.round(min*60),on:true,go:sl,ep:true,skip:''};
+  C.lib.push(n);R.order.push(n.id);openGo[n.id]=1;q('.gl').value='';q('.gs').value='';st.textContent='';draw();RQ.lib&&RQ.lib();note('Dodano „'+nmT(n)+'” z Lëtz Go na koniec kolejki.')};
  q('.apb').onclick=function(){var id=SEL.value,v=Plan.hms(q('.apm').value);if(!id)return msg('Brak programów do przypięcia.');if(v==null)return msg('Wpisz godzinę w formacie GG:MM.');addPin(id,v)};
+
+ /* panel pod kafelkiem: sezon i odcinek na kafelku + podpięcie programu z Lëtz Go */
+ var openGo={};
+ function linkGo(t,slug){var g=GOM[slug];if(!g)return false;t.go=slug;if(!t.h||t.h==='Nowy program')t.h=g.title||slug;if(!(t.p||'').trim())t.p=shortDesc(g.desc);if(!(t.url||'').trim())t.url='/go/#'+slug;openGo[t.id]=1;draw();RQ.lib&&RQ.lib();note('Połączono „'+nmT(t)+'” z Lëtz Go.');return true}
+ function epPanel(t){var w=el('div','epx'),body=el('div');w.append(body);
+  function paint(){body.textContent='';
+   var l=el('label','rqck'),cb=el('input'),sp=el('span');cb.type='checkbox';cb.checked=!!t.ep;
+   sp.append(el('b',null,'Pokaż sezon i odcinek na kafelku. '),document.createTextNode(t.go?'Na kafelku w ramówce pojawi się sezon i odcinek wylosowany z Lëtz Go.':'Losuje sezon i odcinek z podanego zakresu. Działa, gdy program nie ma linku (leci plansza).'));
+   l.append(cb,sp);body.append(l);
+   cb.onchange=function(){t.ep=cb.checked;ch();paint();drawDay()};
+   if(t.ep&&!t.go){var row=el('div','epr');
+    [['Liczba sezonów','seasons'],['Odcinków w sezonie','eps']].forEach(function(f){var lb=el('label',null,f[0]),i=el('input');i.type='number';i.min='0';i.step='1';i.placeholder='np. 3';i.value=t[f[1]]>0?t[f[1]]:'';
+     i.oninput=function(){var n=Math.floor(parseFloat(i.value));t[f[1]]=n>0?n:0;ch();drawDay()};lb.append(i);row.append(lb)});body.append(row);
+    if((t.v||'').trim())body.append(el('small','warn','Ten program ma link do filmu, więc sezon i odcinek nie będą pokazywane (działają tylko na planszy). Usuń link w „Programy ramówki”, jeśli ma lecieć plansza.'));
+    else if(!(t.seasons>0)&&!(t.eps>0))body.append(el('small',null,'Wpisz liczbę sezonów i/lub odcinków, z których ma losować.'))}
+   var dt=el('details'),sm=el('summary',null,t.go?'🔗 Lëtz Go: '+((GOM[t.go]&&GOM[t.go].title)||t.go):'🔗 Połącz z programem z Lëtz Go'),gx=el('div','gx');dt.open=!!(t.go||openGo[t.id]);dt.ontoggle=function(){openGo[t.id]=dt.open};dt.append(sm,gx);body.append(dt);
+   if(t.go){var st=el('small',null,goStat(t)),sk=el('label',null,'Pomiń odcinki, w których tytule jest słowo (kilka słów oddziel przecinkiem). Wystarczy samo słowo lub jego fragment, nie cały tytuł, np. „recap, zapowiedź”.'),si=el('input'),ub=el('button','',' Odłącz od Lëtz Go');
+    si.type='text';si.placeholder='np. recap, zapowiedź';si.value=t.skip||'';si.oninput=function(){t.skip=si.value;st.textContent=goStat(t);ch();drawDay()};sk.append(si);
+    ub.type='button';ub.onclick=function(){delete t.go;draw();RQ.lib&&RQ.lib();note('Odłączono „'+nmT(t)+'” od Lëtz Go.')};
+    gx.append(st,sk,ub)}
+   else{var r=el('div','gl2'),li=el('input'),se=el('select'),bt=el('button','p','Połącz'),ms=el('small');li.type='text';li.placeholder='Link do programu w Lëtz Go';fillGoSel(se,'');bt.type='button';
+    bt.onclick=function(){var sl=(li.value.trim()?goSlug(li.value):'')||se.value;if(!sl){ms.textContent='Wklej link albo wybierz program z listy.';return}
+     if(!linkGo(t,sl))ms.textContent=GOL.length?'Nie ma w Lëtz Go programu „'+sl+'” (albo jest tam wyłączony). Sprawdź link.':'Lista programów Lëtz Go jeszcze się nie wczytała. Spróbuj za chwilę.'};
+    r.append(li,se,bt);gx.append(el('small',null,'Po połączeniu ramówka czyta sezony i odcinki z Lëtz Go, losuje odcinek i puszcza jego link (zamiast linku programu).'),r,ms)}}
+  paint();return w}
  function drawQueue(){var g=QU,by=byId(),pn=pinned(),first={};g.innerHTML='';
   PL.forEach(function(x){if(x.t&&!x.pin&&first[x.t.id]==null)first[x.t.id]=x.s});
   var ids=R.order.filter(function(i){return by[i]&&!pn[i]});
@@ -362,9 +419,9 @@ function ramCard(){var R=C.ram,c=el('section','card rq'),PL=null,focusSlot=null;
    var nu=el('span','num',String(n+1)),ck=el('button','ck','✓');ck.type='button';ck.title=t.on!==false?'Wyłącz program w kolejce':'Włącz program w kolejce';ck.onclick=function(){t.on=t.on===false;draw();ch()};
    var tx=el('div','tx'),ti=el('input','ti'),au=el('input','au');ti.value=t.h||'';ti.placeholder='Nazwa';au.value=t.p||'';au.placeholder='Opis';
    ti.oninput=function(){t.h=ti.value;ch();drawLocks();drawDay()};au.oninput=function(){t.p=au.value;ch()};tx.append(ti,au);
-   var mt=el('div','mt'),nolink=!(t.v||'').trim();mt.append(el('div','',t.d?mmss(t.d):'brak długości'),el('div','',!t.d?'':t.on===false?'wyłączony':(first[id]!=null?'od '+Plan.fmt(first[id]):'')+(nolink?(first[id]!=null?' · ':'')+'plansza':'')));
+   var mt=el('div','mt'),nolink=!t.go&&!(t.v||'').trim();mt.append(el('div','',t.d?mmss(t.d):'brak długości'),el('div','',!t.d?'':t.on===false?'wyłączony':(first[id]!=null?'od '+Plan.fmt(first[id]):'')+(nolink?(first[id]!=null?' · ':'')+'plansza':'')));
    var pb=el('button','pn','📌');pb.type='button';pb.title='Zablokuj ten program na godzinie, o której teraz leci';pb.onclick=function(){pinTrack(t)};
-   e.append(gr,nu,ck,tx,mt,pb);g.append(e)});
+   e.append(gr,nu,ck,tx,mt,pb,epPanel(t));g.append(e)});
   var pool=PL.pool,sum=pool.reduce(function(a,t){return a+t.d},0);
   $q('.cnt').textContent='W kolejce leci: '+pool.length+' z '+C.lib.length+' · łącznie '+Math.floor(sum/3600)+' h '+Math.floor(sum%3600/60)+' min'+(R.daily?' · kolejność losowana codziennie':'')}
  function $q(s){return c.querySelector(s)}
@@ -375,13 +432,14 @@ function ramCard(){var R=C.ram,c=el('section','card rq'),PL=null,focusSlot=null;
    r.append(el('time','',Plan.fmt(it.s,true)));
    if(!it.t){tx.append(el('div','ti','plansza: program niedostępny'));mt.append(el('div','',mmss(it.d)));r.append(tx,mt);b.append(r);return}
    tx.append(el('div','ti',(it.pin?'📌 ':'')+nmT(it.t)));if(it.t.p)tx.append(el('div','au',it.t.p));
+   var pk=null;try{pk=Plan.episode(it.t,Plan.today(),it.s,GOM)}catch(x){}if(pk&&pk.label)tx.append(el('div','au','🎞 '+pk.label+(pk.title?' – '+pk.title:'')));
    mt.append(el('div','',mmss(it.d)));if(it.cut)mt.append(el('div','bd','✂ ucięty z '+mmss(it.t.d)));r.append(tx,mt);
    var pb=el('button','',it.pin?'✕':'📌');pb.type='button';
    if(it.pin){pb.title='Usuń to przypięcie';pb.onclick=function(){unpin(it.pin)}}else{pb.title='Zablokuj ten program na tej godzinie';pb.onclick=function(){pinTrack(it.t,it.s)}}
    r.append(pb);b.append(r);if(on)cur=r});
   if(cur&&!drawDay.done){drawDay.done=1;b.scrollTop=cur.offsetTop-b.clientHeight/3}}
  DY.ontoggle=function(){drawDay.done=0;drawDay()};
- function draw(){normOrder();PL=Plan.build(PD());drawLocks();drawQueue();drawDay()}
+ function draw(){normOrder();PL=Plan.build(PD());drawLocks();drawQueue();drawDay();fillGoSel(q('.gs'),q('.gs').value)}
  RQ.draw=draw;
  /* przeciąganie kolejki (myszka i dotyk), jak w /listen/admin/ */
  (function(){var list=QU,act=null,raf=0;
@@ -439,8 +497,8 @@ function build(){var ed=$('ed');ed.textContent='';var T=tabsUI(ed);
  var lc=el('section','card'),lg=el('div','imgs'),la=el('a',null,'Otwórz /lets/vote/');la.href='/lets/vote/';la.target='_blank';la.style.color='inherit';
  lc.append(el('h2',null,'Drugie głosowanie: wygląd'),fld('Tytuł',C.letsTitle,function(v){C.letsTitle=v}),fld('Opis pod tytułem',C.letsDesc,function(v){C.letsDesc=v}),el('p',null,'Nowe logo i tło zapisują się od razu i widać je po około minucie.'),lg,la);
  [['lets/logo.png','Logo','image/png',640],['lets/bg.jpg','Tło i pasek na dole','image/jpeg',1500]].forEach(function(m){lg.append(imgBox(m))});
- T.glosowanie2.prepend(lc);T.glosowanie2.append(voteCard(true));T.casting.append(castCard());T.strony.append(pagesCard());
- T.artykuly.prepend(articlesCard());T.biblioteka.append(libCard());T.ramowka.prepend(ramCard());
+ T.glosowanie2.prepend(lc);T.glosowanie2.prepend(offCard('letsvote','Głosowanie 2 (/lets/vote/)'));T.glosowanie2.append(voteCard(true));T.casting.append(castCard());T.strony.append(pagesCard());
+ T.artykuly.prepend(articlesCard());T.biblioteka.append(libCard());T.ramowka.prepend(ramCard());loadGo();
  [['ramowka','Ramówka'],['wiadomosci','Wiadomości'],['programy','Programy'],['kontakt','Kontakt'],['artykuly','Artykuły']].forEach(function(o){T[o[0]].prepend(offCard(o[0],o[1]))});refreshLinks();
  var c=el('section','card');c.append(el('h2',null,'Obrazy'),el('p',null,'Wybierz nowy plik, aby podmienić obraz. Zapisuje się od razu i widać go na stronie po około minucie.'));
  var g=el('div','imgs');IM.forEach(function(m){g.append(imgBox(m))});c.append(g);T.obrazy.append(c);T.start()}

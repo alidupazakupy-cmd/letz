@@ -1,3 +1,25 @@
+AKTUALIZACJA 18.12 – UKRYWANIE /lets/vote/
+- Panel /admin/, zakładka „Głosowanie 2”, u góry karta „Dostępność strony”: zaznacz „Wyłącz stronę
+  Głosowanie 2 (/lets/vote/)” i zapisz. Strona pokaże komunikat „Ta strona jest niedostępna”, a klocek
+  i pasek PILNE prowadzące do /lets/vote/ znikną. Odznaczenie przywraca wszystko.
+  Pliki do wgrania: admin/index.html, assets/main.js. UWAGA: w content.json w paczce to pole jest już
+  zaznaczone, więc jeśli wgrasz tamten plik, głosowanie 2 będzie ukryte.
+
+AKTUALIZACJA 18.12 – SEZON I ODCINEK W RAMÓWCE
+- Panel /admin/, zakładka „Ramówka”, pod każdym kafelkiem kolejki jest ptaszek „Pokaż sezon i odcinek
+  na kafelku”. Dla programu bez linku (leci plansza) wpisujesz liczbę sezonów i odcinków w sezonie.
+  Strona losuje sezon i odcinek (raz na pozycję w ramówce, ten sam u każdego widza, inny każdego dnia)
+  i pokazuje je na kafelku w ramówce (strona główna, /ramowka/, Lëtz Go), a w Lëtz Go także przy „Teraz w programie”.
+- Program z Lëtz Go: w „Ramówka” jest blok „Dodaj program z Lëtz Go” (wklej link …/go/#nazwa albo wybierz
+  z listy, wpisz czas w ramówce). Można też połączyć istniejący program w sekcji „Połącz z programem z Lëtz Go”
+  pod kafelkiem. Ramówka czyta sezony i odcinki z go/programs.json, losuje odcinek i puszcza jego link.
+  Na kafelku widać wtedy sezon, numer i tytuł odcinka (jeśli ptaszek zaznaczony).
+- Pomijanie odcinków: przy programie z Lëtz Go pole „Pomiń odcinki, w których tytule jest słowo”
+  (po przecinku, wystarczy fragment, bez względu na wielkość liter i polskie znaki). Numery odcinków zostają prawdziwe.
+- Czas w ramówce jest nadal ustawiany ręcznie; krótszy odcinek zapętla się do końca bloku.
+  Pliki do wgrania: admin/index.html, assets/main.js, assets/plan.js, assets/style.css.
+  Nie nadpisuj content.json (tam zapisują się programy i kolejka).
+
 AKTUALIZACJA 18.12 – LOSOWA RAMÓWKA
 - Panel /admin/, nowa zakładka „Programy ramówki”: tu wpisujesz programy (nazwa, opis, link do
   filmu lub playlisty z YouTube albo .m3u8, czas trwania, shuffle playlisty, odnośnik kafelka).

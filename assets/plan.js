@@ -94,6 +94,55 @@
     return p.year + '-' + p.month + '-' + p.day;
   }
 
-  var Plan = { today: today, build: build, at: at, hms: hms, fmt: fmt, warsaw: warsaw, DAY: DAY };
+  /* ===== sezon i odcinek =====
+     Program może mieć:
+     - ep   : pokaż na kafelku, jaki sezon i odcinek leci,
+     - seasons / eps : zakres do losowania (liczba sezonów, liczba odcinków w sezonie) – działa, gdy program nie ma linku (plansza),
+     - go   : adres programu w Lëtz Go (slug). Wtedy sezony i odcinki (oraz ich linki) są czytane z go/programs.json,
+     - skip : słowa (po przecinku); odcinki z takim słowem w tytule nie biorą udziału w losowaniu.
+     Wylosowany odcinek zależy tylko od programu, dnia i godziny startu, więc jest taki sam u każdego widza. */
+  function fold(s) { s = String(s == null ? '' : s).toLowerCase(); try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') } catch (e) { } return s.replace(/ł/g, 'l') }
+  function words(str) { return String(str || '').split(/[,;\n]+/).map(function (x) { return fold(x.trim()) }).filter(Boolean) }
+
+  // odcinki programu z Lëtz Go, które wolno losować (po odrzuceniu tych ze słowem z "skip"); null = brak danych Go
+  function goEps(tr, goMap) {
+    var g = tr && tr.go && goMap && goMap[tr.go];
+    if (!g) return null;
+    var bad = words(tr.skip), ok = [], all = 0;
+    (g.seasons || []).forEach(function (s, si) {
+      (s.episodes || []).forEach(function (e, ei) {
+        if (!e) return;
+        all++;
+        var t = fold(e.t);
+        if (bad.some(function (w) { return t.indexOf(w) >= 0 })) return;
+        ok.push({ si: si, ei: ei, s: s, e: e })
+      })
+    });
+    ok.total = all; ok.prog = g;
+    return ok
+  }
+
+  // wylosowany odcinek dla pozycji planu: { label, title, v, go } albo null (wtedy program gra jak dotąd)
+  function episode(tr, day, start, goMap) {
+    if (!tr) return null;
+    var r = rng((tr.id || '') + '|' + day + '|' + start + '|odc');
+    if (tr.go) {
+      var pool = goEps(tr, goMap);
+      if (!pool) return null;
+      if (!pool.length) return { go: 1, v: '', label: '', title: '' };
+      var x = pool[Math.floor(r() * pool.length)], sn = String(x.s.name || '').trim() || ('Sezon ' + (x.si + 1));
+      return { go: 1, v: String(x.e.v || '').trim(), title: String(x.e.t || '').trim(), label: tr.ep ? sn + ' · Odcinek ' + (x.ei + 1) : '' }
+    }
+    if (tr.ep && !String(tr.v || '').trim()) {
+      var S = Math.floor(+tr.seasons) || 0, E = Math.floor(+tr.eps) || 0, parts = [];
+      if (S < 1 && E < 1) return null;
+      if (S >= 1) parts.push('Sezon ' + (1 + Math.floor(r() * S)));
+      if (E >= 1) parts.push('Odcinek ' + (1 + Math.floor(r() * E)));
+      return { go: 0, v: '', title: '', label: parts.join(' · ') }
+    }
+    return null
+  }
+
+  var Plan = { today: today, build: build, at: at, hms: hms, fmt: fmt, warsaw: warsaw, DAY: DAY, episode: episode, goEps: goEps, words: words, fold: fold };
   if (typeof module !== 'undefined' && module.exports) module.exports = Plan; else root.Plan = Plan;
 })(this);
