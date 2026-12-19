@@ -472,6 +472,37 @@
       "titleY": 0
      },
      "year": "2026"
+    },
+    {
+     "name": "Edycja 7",
+     "episodes": [
+      {
+       "t": "RECAP - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/I2D_m3vZvnA?si=iOHgf6OqE8pasI-C"
+      },
+      {
+       "t": "RESULTS - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/1FpxB6ZjNUA?si=vhONLjBsu5i95Lpc"
+      }
+     ],
+     "theme": {
+      "bg": "#7304a9",
+      "accent": "#fd6dfc",
+      "text": "#ffffff",
+      "overlay": 0
+     },
+     "year": "2026",
+     "bgImg": "/go/img/pmxrvv3d1u58-bg-mxumbyy2.jpg",
+     "titleImg": "/go/img/pmxrvv3d1u58-title-mxumdzo4.png",
+     "mob": {
+      "titleAlign": "left",
+      "titleSize": 100,
+      "titleX": -25,
+      "titleY": 0
+     },
+     "titleX": -30
     }
    ],
    "cardSize": 173,
