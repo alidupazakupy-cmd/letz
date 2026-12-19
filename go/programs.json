@@ -534,6 +534,26 @@
       "titleY": 0
      },
      "titleX": -30
+    },
+    {
+     "name": "Edycja 5",
+     "episodes": [],
+     "titleImg": "/go/img/pmxrvv3d1u58-title-mxunirs9.png",
+     "mob": {
+      "titleAlign": "left",
+      "titleSize": 100,
+      "titleX": -25,
+      "titleY": 0
+     },
+     "titleX": -30,
+     "bgImg": "/go/img/pmxrvv3d1u58-bg-mxunk5v3.jpg",
+     "theme": {
+      "bg": "#fca706",
+      "accent": "#fd5a00",
+      "text": "#ffffff",
+      "overlay": 0
+     },
+     "year": "2026"
     }
    ],
    "cardSize": 173,
