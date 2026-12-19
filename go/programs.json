@@ -373,7 +373,54 @@
     },
     {
      "name": "Edycja 9",
-     "episodes": []
+     "episodes": [
+      {
+       "t": "RECAP - Big Six",
+       "d": "",
+       "v": "https://youtu.be/YjKeiR7zaRM?si=VSTwdhP5biLCdD2R"
+      },
+      {
+       "t": "RECAP - First Semi-Final",
+       "d": "",
+       "v": "https://youtu.be/OMR8nYoLAJ4?si=Tf8HovCMu4ZHJvSM"
+      },
+      {
+       "t": "RECAP - Second Semi-Final",
+       "d": "",
+       "v": "https://youtu.be/ndc4l8U0TeQ?si=jTfh6ZMZOfPSTJgn"
+      },
+      {
+       "t": "RESULTS - Semi-Finals",
+       "d": "",
+       "v": "https://youtu.be/cbFQ27NkUO8?si=eMwjRE7Rj0jcfKXw"
+      },
+      {
+       "t": "RECAP - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/NxlvlX3gHns?si=I3P1CsbDiqr40-TA"
+      },
+      {
+       "t": "RESULTS - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/h3KnK2ILGCA?si=QZffAuGqTStqedkn"
+      }
+     ],
+     "theme": {
+      "bg": "#e77590",
+      "accent": "#d68aa3",
+      "text": "#ffffff",
+      "overlay": 0
+     },
+     "year": "2026",
+     "titleImg": "/go/img/pmxrvv3d1u58-title-mxuloi6z.png",
+     "titleX": -30,
+     "mob": {
+      "titleAlign": "left",
+      "titleSize": 100,
+      "titleX": -25,
+      "titleY": 0
+     },
+     "bgImg": "/go/img/pmxrvv3d1u58-bg-mxulpfvt.jpg"
     }
    ],
    "cardSize": 173,
