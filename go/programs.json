@@ -503,6 +503,37 @@
       "titleY": 0
      },
      "titleX": -30
+    },
+    {
+     "name": "Edycja 6",
+     "episodes": [
+      {
+       "t": "RECAP - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/QFuTEVUIhCQ?si=s2jI1iAhOjNFS6Gm"
+      },
+      {
+       "t": "RESULTS - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/PqroHAjmW2A?si=M364aRAJrGb4GlGM"
+      }
+     ],
+     "theme": {
+      "bg": "#226b7c",
+      "accent": "#eca014",
+      "text": "#ffffff",
+      "overlay": 0
+     },
+     "year": "2026",
+     "bgImg": "/go/img/pmxrvv3d1u58-bg-mxumh4vk.jpg",
+     "titleImg": "/go/img/pmxrvv3d1u58-title-mxumjng3.png",
+     "mob": {
+      "titleAlign": "left",
+      "titleSize": 100,
+      "titleX": -25,
+      "titleY": 0
+     },
+     "titleX": -30
     }
    ],
    "cardSize": 173,
