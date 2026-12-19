@@ -340,20 +340,39 @@
    "tag": "Konkurs",
    "year": "2026",
    "desc": "Azjatycki spin-off Europe Song Contest. Utwory z całej Azji stają do rywalizacji o zwycięstwo na własnej scenie. Zobacz, która piosenka zdobędzie publiczność.",
-   "on": false,
+   "on": true,
    "titleImg": "/go/img/pmxrvv3d1u58-title-mxrw7ge8.png",
    "textTitle": false,
    "poster": "",
-   "bgImg": "",
+   "bgImg": "/go/img/pmxrvv3d1u58-bg-mxull971.jpg",
    "theme": {
-    "bg": "#14070b",
-    "accent": "#FF0050",
+    "bg": "#e15567",
+    "accent": "#552d79",
     "text": "#ffffff",
-    "overlay": 55
+    "overlay": 0
    },
    "seasons": [
     {
      "name": "Edycja 10",
+     "episodes": [],
+     "year": "2026",
+     "bgImg": "/go/img/pmxrvv3d1u58-bg-mxuldo8q.jpg",
+     "titleImg": "/go/img/pmxrvv3d1u58-title-mxulexdd.png",
+     "mob": {
+      "titleAlign": "left",
+      "titleSize": 100,
+      "titleX": -25,
+      "titleY": 0
+     },
+     "theme": {
+      "bg": "#e15567",
+      "accent": "#552d79",
+      "text": "#ffffff",
+      "overlay": 0
+     }
+    },
+    {
+     "name": "Edycja 9",
      "episodes": []
     }
    ],
