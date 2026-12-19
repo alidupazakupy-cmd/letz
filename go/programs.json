@@ -537,7 +537,18 @@
     },
     {
      "name": "Edycja 5",
-     "episodes": [],
+     "episodes": [
+      {
+       "t": "RECAP - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/5pCurIWFs-M?si=6rYy4xFaQVt6I9-R"
+      },
+      {
+       "t": "RESULTS - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/XShpqNcyYIo?si=9CNCiPM9NCpxQyGJ"
+      }
+     ],
      "titleImg": "/go/img/pmxrvv3d1u58-title-mxunirs9.png",
      "mob": {
       "titleAlign": "left",
@@ -554,6 +565,99 @@
       "overlay": 0
      },
      "year": "2026"
+    },
+    {
+     "name": "Edycja 4",
+     "episodes": [
+      {
+       "t": "RECAP - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/RTSAULi8Rjw?si=4lfM6eKRjfiZRUyz"
+      },
+      {
+       "t": "RESULTS - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/Ptrilb5pXFg?si=QHKDdbKTEn02fmrz"
+      }
+     ],
+     "theme": {
+      "bg": "#071f66",
+      "accent": "#fa074c",
+      "text": "#ffffff",
+      "overlay": 0
+     },
+     "bgImg": "/go/img/pmxrvv3d1u58-bg-mxunrxxq.jpg",
+     "titleImg": "/go/img/pmxrvv3d1u58-title-mxunu3ad.png",
+     "mob": {
+      "titleAlign": "left",
+      "titleSize": 100,
+      "titleX": -25,
+      "titleY": 0
+     },
+     "titleX": -30,
+     "year": "2026"
+    },
+    {
+     "name": "Edycja 2",
+     "episodes": [
+      {
+       "t": "RECAP - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/u0qfP3XyQs4?si=Zise8aaq07iF-U_b"
+      },
+      {
+       "t": "RESULTS - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/FZC7hr1uFv8?si=LXYIdiOHMgqxP1Ql"
+      }
+     ],
+     "theme": {
+      "bg": "#e3110c",
+      "accent": "#f7d01e",
+      "text": "#ffffff",
+      "overlay": 0
+     },
+     "bgImg": "/go/img/pmxrvv3d1u58-bg-mxunytjc.jpg",
+     "titleImg": "/go/img/pmxrvv3d1u58-title-mxuo5wis.png",
+     "mob": {
+      "titleAlign": "left",
+      "titleSize": 100,
+      "titleX": -25,
+      "titleY": 0
+     },
+     "titleX": -30,
+     "year": "2026"
+    },
+    {
+     "name": "Recapy (edycja 1 i 3)",
+     "episodes": [
+      {
+       "t": "RECAP - Grand Final (ASC 01)",
+       "d": "",
+       "v": "https://youtu.be/cNt2rD_J19s?si=uLIJWcQjshWwPinT"
+      },
+      {
+       "t": "RECAP - Grand Final (ASC 03)",
+       "d": "",
+       "v": "https://youtu.be/_-nTh_B28Qw?si=BYwOJaR_VkQvpXGI"
+      }
+     ],
+     "theme": {
+      "bg": "#a4055b",
+      "accent": "#a259f8",
+      "text": "#ffffff",
+      "overlay": 0
+     },
+     "year": "2025/2026",
+     "titleImg": "/go/img/pmxrvv3d1u58-title-mxuo6ue7.png",
+     "mob": {
+      "titleAlign": "left",
+      "titleSize": 100,
+      "titleX": -25,
+      "titleY": 0
+     },
+     "titleX": -30,
+     "bgImg": "/go/img/pmxrvv3d1u58-bg-mxuo7w2j.jpg"
     }
    ],
    "cardSize": 173,
