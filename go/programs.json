@@ -421,6 +421,57 @@
       "titleY": 0
      },
      "bgImg": "/go/img/pmxrvv3d1u58-bg-mxulpfvt.jpg"
+    },
+    {
+     "name": "Edycja 8",
+     "episodes": [
+      {
+       "t": "RECAP - Big Six",
+       "d": "",
+       "v": "https://youtu.be/Hm7eSrnQDXc?si=A2M62hdr_FuR8m24"
+      },
+      {
+       "t": "RECAP - First Semi-Final",
+       "d": "",
+       "v": "https://youtu.be/80cTDd6BQd4?si=ZnpREpRHl89G2K7L"
+      },
+      {
+       "t": "RECAP - Second Semi-Final",
+       "d": "",
+       "v": "https://youtu.be/UQwRs_YwHPY?si=hFjW2uXmoNGVm2E0"
+      },
+      {
+       "t": "RESULTS - Semi-Finals",
+       "d": "",
+       "v": "https://youtu.be/DHU6YVGmCPw?si=b041_2C4lXY2_TzT"
+      },
+      {
+       "t": "RECAP - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/x-4Nkn--X4g?si=f1oi5JqiDI3rm-lx"
+      },
+      {
+       "t": "RESULTS - Grand Final",
+       "d": "",
+       "v": "https://youtu.be/DcrxzGUrrNc?si=_l4y2HpTJxn2PNXO"
+      }
+     ],
+     "theme": {
+      "bg": "#009aa0",
+      "accent": "#aee0bc",
+      "text": "#ffffff",
+      "overlay": 0
+     },
+     "bgImg": "/go/img/pmxrvv3d1u58-bg-mxum0ro3.jpg",
+     "titleImg": "/go/img/pmxrvv3d1u58-title-mxum2imd.png",
+     "titleX": -30,
+     "mob": {
+      "titleAlign": "left",
+      "titleSize": 100,
+      "titleX": -25,
+      "titleY": 0
+     },
+     "year": "2026"
     }
    ],
    "cardSize": 173,
