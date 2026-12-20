@@ -344,7 +344,7 @@
    "titleImg": "/go/img/pmxrvv3d1u58-title-mxrw7ge8.png",
    "textTitle": false,
    "poster": "",
-   "bgImg": "/go/img/pmxrvv3d1u58-bg-mxull971.jpg",
+   "bgImg": "/go/img/pmxrvv3d1u58-bg-mxvnu2rw.jpg",
    "theme": {
     "bg": "#e15567",
     "accent": "#552d79",
@@ -355,8 +355,13 @@
     {
      "name": "Edycja 10",
      "episodes": [],
-     "year": "2026",
-     "bgImg": "/go/img/pmxrvv3d1u58-bg-mxuldo8q.jpg",
+     "theme": {
+      "bg": "#e15567",
+      "accent": "#552d79",
+      "text": "#ffffff",
+      "overlay": 0
+     },
+     "bgImg": "/go/img/pmxrvv3d1u58-bg-mxvnu8jc.jpg",
      "titleImg": "/go/img/pmxrvv3d1u58-title-mxulexdd.png",
      "mob": {
       "titleAlign": "left",
@@ -364,12 +369,7 @@
       "titleX": -25,
       "titleY": 0
      },
-     "theme": {
-      "bg": "#e15567",
-      "accent": "#552d79",
-      "text": "#ffffff",
-      "overlay": 0
-     }
+     "year": "2026"
     },
     {
      "name": "Edycja 9",
@@ -411,16 +411,16 @@
       "text": "#ffffff",
       "overlay": 0
      },
-     "year": "2026",
+     "bgImg": "/go/img/pmxrvv3d1u58-bg-mxulpfvt.jpg",
      "titleImg": "/go/img/pmxrvv3d1u58-title-mxuloi6z.png",
-     "titleX": -30,
      "mob": {
       "titleAlign": "left",
       "titleSize": 100,
       "titleX": -25,
       "titleY": 0
      },
-     "bgImg": "/go/img/pmxrvv3d1u58-bg-mxulpfvt.jpg"
+     "year": "2026",
+     "titleX": -30
     },
     {
      "name": "Edycja 8",
@@ -464,14 +464,14 @@
      },
      "bgImg": "/go/img/pmxrvv3d1u58-bg-mxum0ro3.jpg",
      "titleImg": "/go/img/pmxrvv3d1u58-title-mxum2imd.png",
-     "titleX": -30,
      "mob": {
       "titleAlign": "left",
       "titleSize": 100,
       "titleX": -25,
       "titleY": 0
      },
-     "year": "2026"
+     "year": "2026",
+     "titleX": -30
     },
     {
      "name": "Edycja 7",
@@ -493,7 +493,6 @@
       "text": "#ffffff",
       "overlay": 0
      },
-     "year": "2026",
      "bgImg": "/go/img/pmxrvv3d1u58-bg-mxumbyy2.jpg",
      "titleImg": "/go/img/pmxrvv3d1u58-title-mxumdzo4.png",
      "mob": {
@@ -502,6 +501,7 @@
       "titleX": -25,
       "titleY": 0
      },
+     "year": "2026",
      "titleX": -30
     },
     {
@@ -524,7 +524,6 @@
       "text": "#ffffff",
       "overlay": 0
      },
-     "year": "2026",
      "bgImg": "/go/img/pmxrvv3d1u58-bg-mxumh4vk.jpg",
      "titleImg": "/go/img/pmxrvv3d1u58-title-mxumjng3.png",
      "mob": {
@@ -533,6 +532,7 @@
       "titleX": -25,
       "titleY": 0
      },
+     "year": "2026",
      "titleX": -30
     },
     {
@@ -549,6 +549,13 @@
        "v": "https://youtu.be/XShpqNcyYIo?si=9CNCiPM9NCpxQyGJ"
       }
      ],
+     "theme": {
+      "bg": "#fca706",
+      "accent": "#fd5a00",
+      "text": "#ffffff",
+      "overlay": 0
+     },
+     "bgImg": "/go/img/pmxrvv3d1u58-bg-mxunk5v3.jpg",
      "titleImg": "/go/img/pmxrvv3d1u58-title-mxunirs9.png",
      "mob": {
       "titleAlign": "left",
@@ -556,15 +563,8 @@
       "titleX": -25,
       "titleY": 0
      },
-     "titleX": -30,
-     "bgImg": "/go/img/pmxrvv3d1u58-bg-mxunk5v3.jpg",
-     "theme": {
-      "bg": "#fca706",
-      "accent": "#fd5a00",
-      "text": "#ffffff",
-      "overlay": 0
-     },
-     "year": "2026"
+     "year": "2026",
+     "titleX": -30
     },
     {
      "name": "Edycja 4",
@@ -594,8 +594,8 @@
       "titleX": -25,
       "titleY": 0
      },
-     "titleX": -30,
-     "year": "2026"
+     "year": "2026",
+     "titleX": -30
     },
     {
      "name": "Edycja 2",
@@ -625,8 +625,8 @@
       "titleX": -25,
       "titleY": 0
      },
-     "titleX": -30,
-     "year": "2026"
+     "year": "2026",
+     "titleX": -30
     },
     {
      "name": "Recapy (edycja 1 i 3)",
@@ -648,7 +648,7 @@
       "text": "#ffffff",
       "overlay": 0
      },
-     "year": "2025/2026",
+     "bgImg": "/go/img/pmxrvv3d1u58-bg-mxuo7w2j.jpg",
      "titleImg": "/go/img/pmxrvv3d1u58-title-mxuo6ue7.png",
      "mob": {
       "titleAlign": "left",
@@ -656,8 +656,8 @@
       "titleX": -25,
       "titleY": 0
      },
-     "titleX": -30,
-     "bgImg": "/go/img/pmxrvv3d1u58-bg-mxuo7w2j.jpg"
+     "year": "2025/2026",
+     "titleX": -30
     }
    ],
    "cardSize": 173,
