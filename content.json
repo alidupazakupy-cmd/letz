@@ -247,20 +247,67 @@
  "voteApi": "https://letz-vote.alidupa-zakupy.workers.dev",
  "votes": [
   {
-   "n": "test2",
-   "s": "test2",
-   "img": "/assets/vote/omxl1ersdaivor.jpg?v=1797251638885",
+   "n": "SOUVENIRS MAUVAIS",
+   "s": "SARAH SEY",
+   "img": "/assets/vote/omxl1ersdaivor.jpg?v=1798498561888",
    "id": "omxl1ersdaivor",
-   "cut": "/assets/vote/omxl1ersdaivor-cut.png?v=1797251643844",
-   "audio": "/assets/vote/omxl1ersdaivor-audio.mp3?v=1797251671907"
+   "cut": "/assets/vote/omxl1ersdaivor-cut.png?v=1798498519406",
+   "audio": "/assets/vote/omxl1ersdaivor-audio.mp3?v=1798498615474",
+   "bpm": "97"
   },
   {
-   "n": "test1",
-   "s": "test1",
-   "img": "/assets/vote/omxl1ezj447scz.jpg?v=1797251687484",
+   "n": "Love Triangle",
+   "s": "Angèle, Caroline Polachek, SebastiAn",
+   "img": "/assets/vote/omxl1ezj447scz.jpg?v=1798498929818",
    "id": "omxl1ezj447scz",
-   "cut": "/assets/vote/omxl1ezj447scz-cut.png?v=1797251694233",
-   "audio": "/assets/vote/omxl1ezj447scz-audio.mp3?v=1797251718681"
+   "cut": "/assets/vote/omxl1ezj447scz-cut.png?v=1798498883562",
+   "audio": "/assets/vote/omxl1ezj447scz-audio.mp3?v=1798498870284",
+   "bpm": "97"
+  },
+  {
+   "n": "Champagne",
+   "s": "Suzane",
+   "img": "/assets/vote/omy7vtqw9jbirv.jpg?v=1798499122229",
+   "cut": "/assets/vote/omy7vtqw9jbirv-cut.png?v=1798499077489",
+   "audio": "/assets/vote/omy7vtqw9jbirv-audio.mp3?v=1798498981956",
+   "bpm": "125",
+   "id": "omy7vtqw9jbirv"
+  },
+  {
+   "n": "Influenceur",
+   "s": "ascendant vierge",
+   "img": "/assets/vote/omy7vxrxkxsj62.jpg?v=1798499322245",
+   "cut": "/assets/vote/omy7vxrxkxsj62-cut.png?v=1798499292369",
+   "audio": "/assets/vote/omy7vxrxkxsj62-audio.mp3?v=1798499186442",
+   "bpm": "170",
+   "id": "omy7vxrxkxsj62"
+  },
+  {
+   "n": "Je connais déjà",
+   "s": "ascendant vierge, Rebeka Warrior",
+   "img": "/assets/vote/omy7w27lq6zo8l.jpg?v=1798499475700",
+   "cut": "/assets/vote/omy7w27lq6zo8l-cut.png?v=1798499486420",
+   "audio": "/assets/vote/omy7w27lq6zo8l-audio.mp3?v=1798499497634",
+   "bpm": "108",
+   "id": "omy7w27lq6zo8l"
+  },
+  {
+   "n": "Sometimes",
+   "s": "Mattyeux, Princess Chelsea, Videoclub",
+   "img": "/assets/vote/omy7w7f0d1m72b.jpg?v=1798499698225",
+   "cut": "/assets/vote/omy7w7f0d1m72b-cut.png?v=1798499668654",
+   "audio": "/assets/vote/omy7w7f0d1m72b-audio.mp3?v=1798499615615",
+   "bpm": "86",
+   "id": "omy7w7f0d1m72b"
+  },
+  {
+   "n": "FAM",
+   "s": "Jain, Meryl",
+   "img": "",
+   "cut": "",
+   "audio": "/assets/vote/omy7wbcnjegkss-audio.mp3?v=1798499770099",
+   "bpm": "",
+   "id": "omy7wbcnjegkss"
   }
  ],
  "castingApi": "https://letz-casting.alidupa-zakupy.workers.dev",
