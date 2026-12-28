@@ -176,23 +176,30 @@ function vote(C){var here=location.pathname.replace(/index\.html$/,'').replace(/
  var box=document.createElement('div');box.className='vote';host.append(box);
  if(!opts.length)return box.append(mk('p','Głosowanie jeszcze się nie rozpoczęło.'));
  if(!api)return box.append(mk('p','Głosowanie jeszcze nie zostało uruchomione.'));
- var sel=null,keep=null,back=0,list=document.createElement('div'),btn=mk('button','Oddaj głos'),msg=mk('p','');
+ var sel=[],max=1,keep=null,back=0,list=document.createElement('div'),btn=mk('button','Oddaj głos'),msg=mk('p','');
  list.className='opts';list.setAttribute('role','radiogroup');btn.type='button';btn.className='btn';btn.disabled=true;msg.className='vmsg';msg.setAttribute('role','status');
  var hv=matchMedia('(hover:hover)').matches,rmo=matchMedia('(prefers-reduced-motion:reduce)').matches,fx=!rmo;
  opts.forEach(function(o){var fxo=!rmo,b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');var pic=document.createElement('div');pic.className='pic';if(okp(o.img)){var im=document.createElement('img');im.src=o.img;im.alt='';im.loading='lazy';pic.append(im)}if(pic.firstChild||okp(o.cut))b.append(pic);if(okp(o.cut)){var ct=document.createElement('img');ct.className='cut';ct.onload=function(){try{var cv=document.createElement('canvas');cv.width=cv.height=16;var cx=cv.getContext('2d');cx.drawImage(ct,0,0,16,16);var d=cx.getImageData(0,0,16,16).data,i,t=0;for(i=3;i<d.length;i+=4)if(d[i]<250)t=1;if(!t){b.classList.remove('hascut');ct.remove()}}catch(e){}};ct.src=o.cut;ct.alt='';b.append(ct);b.classList.add('hascut')}if(okp(o.audio))b.dataset.au=o.audio;b.dataset.bpm=o.bpm||'';b.append(mk('strong',o.n));if((o.s||'').trim())b.append(mk('small',o.s));
   function go(){clearTimeout(back);[].forEach.call(list.children,function(x){if(x!==b)jdOff(x)});jdOn(b,o.audio)}
   function rest(){if(keep===b)return;clearTimeout(back);back=setTimeout(function(){if(b.matches(':hover'))return;jdOff(b);if(keep)jdOn(keep,keep.dataset.au)},200)}
-  b.onclick=function(){var stop=keep===b;sel=o.id;[].forEach.call(list.children,function(x){x.setAttribute('aria-checked',x===b?'true':'false')});btn.disabled=false;
-   if(!fxo)return;if(stop){keep=null;jdOff(b)}else{keep=b;go()}};
+  b.onclick=function(){var i=sel.indexOf(o.id),stop;
+   if(max>1){if(i>=0){sel.splice(i,1);b.setAttribute('aria-checked','false');stop=true}
+    else{if(sel.length>=max){msg.textContent='Możesz wybrać maksymalnie '+max+'. Odznacz coś, żeby zmienić wybór.';return}sel.push(o.id);b.setAttribute('aria-checked','true')}
+    count()}
+   else{stop=keep===b;sel=[o.id];[].forEach.call(list.children,function(x){x.setAttribute('aria-checked',x===b?'true':'false')})}
+   btn.disabled=!sel.length;
+   if(!fxo)return;if(stop){if(keep===b)keep=null;jdOff(b)}else{keep=b;go()}};
   if(fxo&&hv){b.onmouseenter=go;b.onmouseleave=rest;b.onfocus=function(){if(b.matches(':focus-visible'))go()};b.onblur=rest}list.append(b)});
  var quiet=fx&&opts.some(function(o){return okp(o.audio)})?jdSound(box,hv):null;
  function done(t){if(quiet)quiet();keep=null;clearTimeout(back);[].forEach.call(list.children,jdOff);list.remove();btn.remove();msg.textContent=t}
+ function count(){msg.textContent='Wybrano '+sel.length+' z '+max+'.'}
+ function setMax(n){n=Math.min(Math.floor(+n)||1,opts.length);if(n<2)return;max=n;list.setAttribute('role','group');[].forEach.call(list.children,function(x){x.setAttribute('role','checkbox')});count()}
  function mark(){}
  box.append(list,btn,msg);
  try{localStorage.removeItem('letz_voted')}catch(e){}
- fetch(api+'/status').then(function(r){return r.json()}).then(function(j){if(j&&j.voted){mark();done('Twój głos został już oddany. Dziękujemy!')}}).catch(function(){});
- btn.onclick=function(){if(!sel)return;btn.disabled=true;msg.textContent='Wysyłam…';
-  fetch(api+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:sel})}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {st:r.status,j:j||{}}})}).then(function(x){
+ fetch(api+'/status').then(function(r){return r.json()}).then(function(j){if(j&&j.voted){mark();done('Twój głos został już oddany. Dziękujemy!')}else if(j)setMax(j.max)}).catch(function(){});
+ btn.onclick=function(){if(!sel.length)return;btn.disabled=true;msg.textContent='Wysyłam…';
+  fetch(api+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:sel[0],ids:sel})}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {st:r.status,j:j||{}}})}).then(function(x){
    if(x.st===200&&x.j.ok===true)return done('Dziękujemy! Twój głos został oddany.');
    if(x.st===409)return done('Z tego połączenia internetowego oddano już głos.');
    throw new Error('błąd '+x.st+(x.j.error?': '+x.j.error:''))}).catch(function(e){var m=(e&&e.message)||'';msg.textContent='Nie udało się oddać głosu ('+(m.indexOf('błąd')===0?m:'brak połączenia z serwerem')+'). Spróbuj ponownie.';btn.disabled=false})}}

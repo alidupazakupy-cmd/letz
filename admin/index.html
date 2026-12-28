@@ -207,6 +207,9 @@ function voteCard(two){var c=el('section','card'),out=el('div'),k=el('input'),kl
  c.append(el('h2',null,two?'Drugie głosowanie: wyniki':'Głosowanie: wyniki i ustawienia'),el('p',null,'Wyniki widzisz tylko tutaj. Odwiedzający widzą jedynie listę osób i przycisk głosowania. Osoby do wyboru dodajesz w sekcji powyżej.'));
  if(!two)c.append(fld('Adres serwera głosowania, np. https://letz-vote.twojanazwa.workers.dev',C.voteApi,function(v){C.voteApi=v.trim()}));
  k.type='password';k.autocomplete='off';k.className='vk';k.value=voteKey();k.oninput=function(){try{localStorage.setItem('letz_votekey',k.value)}catch(e){}[].forEach.call(document.querySelectorAll('.vk'),function(x){x.value=k.value})};c.append(kl,k);
+ var mk=two?'letsVoteMax':'voteMax',mi=el('input');mi.type='number';mi.min=1;mi.step=1;mi.value=C[mk]||1;
+ mi.oninput=function(){C[mk]=Math.max(1,Math.floor(+mi.value)||1);dirty=true;msg('Niezapisane zmiany')};
+ c.append(el('label',null,'Ile osób może wybrać jeden użytkownik (maksymalnie)'),mi);
  var r=el('div','row'),sh=el('button','p','Pokaż wyniki'),rs=el('button','g s','Wyzeruj głosy');r.append(sh,rs);c.append(r,out);
  function call(path){var api=(C.voteApi||'').trim().replace(/\/$/,'');if(!api){out.textContent='Najpierw wpisz adres serwera głosowania.';return Promise.reject()}
   return fetch(api+(two?'/lets':'')+path,{method:'POST',headers:{'X-Admin-Key':k.value}}).then(function(x){if(x.status===401)throw new Error('Zły klucz administratora.');if(!x.ok)throw new Error('Błąd serwera ('+x.status+').');return x.json()})}
