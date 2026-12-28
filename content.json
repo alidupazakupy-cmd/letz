@@ -209,12 +209,11 @@
  "imgv": 0,
  "pages": [
   {
-   "h": "wybory prezydenta Starogardu",
+   "h": "ZAGLOSUJ W \"Destination: Faroe Islands\"",
    "slug": "vote",
-   "p": "Zagłosuj na swojego faworyta!",
+   "p": "zagłosuj na swoich 3 faworytów!",
    "body": "",
-   "menu": false,
-   "off": true
+   "menu": false
   },
   {
    "h": "CASTING DO \"Looking for Hookups ~ By Banshee\" ",
@@ -226,9 +225,9 @@
  ],
  "tiles": [
   {
-   "h": "Let's GO vote!",
-   "p": "Zagłosuj już teraz w Guamskich preselekcjach!",
-   "url": "/lets/vote"
+   "h": "Lëtz GO vote!",
+   "p": "Zagłosuj już teraz w Luksemburskich preselekcjach!",
+   "url": "/vote/"
   }
  ],
  "bars": [
@@ -240,7 +239,7 @@
   },
   {
    "tag": "PILNE",
-   "text": "Zagłosuj już teraz w Guamskich preselekcjach \"Let's Go!\"",
+   "text": "Zagłosuj już teraz w luksemburskich preselekcjach \"Destination: Faroe Islands\"",
    "url": "/lets/vote",
    "page": ""
   }
@@ -539,5 +538,6 @@
     "track": "omxtjqwk56v1bx"
    }
   ]
- }
+ },
+ "voteMax": 3
 }
