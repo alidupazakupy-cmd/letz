@@ -303,11 +303,20 @@
   {
    "n": "FAM",
    "s": "Jain, Meryl",
-   "img": "",
-   "cut": "",
+   "img": "/assets/vote/omy7wbcnjegkss.jpg?v=1798587159627",
+   "cut": "/assets/vote/omy7wbcnjegkss-cut.png?v=1798587173568",
    "audio": "/assets/vote/omy7wbcnjegkss-audio.mp3?v=1798499770099",
-   "bpm": "",
+   "bpm": "109",
    "id": "omy7wbcnjegkss"
+  },
+  {
+   "n": "Unperfect Girl",
+   "s": "Irokz",
+   "img": "/assets/vote/omy9cedt7vy7a2.jpg?v=1798587253150",
+   "cut": "/assets/vote/omy9cedt7vy7a2-cut.png?v=1798587259943",
+   "audio": "/assets/vote/omy9cedt7vy7a2-audio.mp3?v=1798587272738",
+   "bpm": "135",
+   "id": "omy9cedt7vy7a2"
   }
  ],
  "castingApi": "https://letz-casting.alidupa-zakupy.workers.dev",
