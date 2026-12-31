@@ -664,7 +664,7 @@
    ]
   },
   {
-   "slug": "wyniki-asc11",
+   "slug": "lets-wyniki",
    "h": "Wyniki głosowania",
    "two": true,
    "date": "31.12.2026",
@@ -701,5 +701,8 @@
   "slug": "wyniki",
   "redirect": true
  },
- "letsVoteEnd": null
+ "letsVoteEnd": {
+  "slug": "lets-wyniki",
+  "redirect": true
+ }
 }
