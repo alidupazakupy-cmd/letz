@@ -8,6 +8,9 @@ function canon(p){p=npath(p);for(var k in RT)if(RT[k]===p)return k;return p}
 function here(){return canon(location.pathname)}
 function pub(u){var m=/^(\/[^?#]*)([?#].*)?$/.exec(u||'');if(!m)return u;var n=npath(m[1]);return RT[n]?RT[n]+(m[2]||''):u}
 function relink(){$$('a[href^="/"]').forEach(function(a){a.setAttribute('href',pub(a.getAttribute('href')))})}
+/* każda strona pod adresem /lets/… ma logo i tło z drugiego głosowania */
+function letsLook(){if(npath(location.pathname).indexOf('/lets/')!==0)return;
+ $$('img[src^="/assets/logo.png"],img[src^="/assets/pat.jpg"]').forEach(function(i){i.src=i.getAttribute('src').replace('/assets/logo.png','/assets/lets/logo.png').replace('/assets/pat.jpg','/assets/lets/bg.jpg')})}
 function mins(t){var m=/^(\d{1,2})[:.](\d{2})/.exec((t||'').trim());return m?(+m[1])*60+(+m[2]):null}
 /* losowa ramówka: plan doby z kolejki i przypięć z panelu (silnik /assets/plan.js), ten sam u każdego widza */
 var GEN=false,GP=null,GK='',CC=null,GOM={};
@@ -255,6 +258,6 @@ fetch('/content.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():
  RT=(C&&C.routes)||{};
  /* strona 404: stary adres przeniesionej strony prowadzi na nowy */
  if(document.body.hasAttribute('data-404')){var to=RT[npath(location.pathname)];if(to)return location.replace(to+location.search+location.hash)}
- function boot(){if(C){try{gate(C)}catch(e){}try{texts(C);lists(C);imgs(C);menu(C);tiles(C);ticker(C);vote(C)}catch(e){}}try{dates()}catch(e){}try{casting(C||{})}catch(e){}try{relink()}catch(e){}init(C)}
+ function boot(){if(C){try{gate(C)}catch(e){}try{texts(C);lists(C);imgs(C);menu(C);tiles(C);ticker(C);vote(C)}catch(e){}}try{dates()}catch(e){}try{casting(C||{})}catch(e){}try{relink()}catch(e){}try{letsLook()}catch(e){}init(C)}
  if(C&&C.ram&&C.ram.on&&(C.lib||[]).length)needPlan(function(){GEN=genOn(C);CC=C;if(GEN)needGo(C,boot);else boot()});else boot()});
 })();
