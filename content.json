@@ -653,10 +653,47 @@
      "c": 2
     }
    ]
+  },
+  {
+   "slug": "wyniki-asc11",
+   "h": "Wyniki głosowania",
+   "two": true,
+   "date": "31.12.2026",
+   "total": 9,
+   "rows": [
+    {
+     "n": "Like Me",
+     "s": "Chase Icon",
+     "img": "/assets/vote/omxnbxdbgs31u6.jpg?v=1797256247558",
+     "c": 4
+    },
+    {
+     "n": "make a wish",
+     "s": "Bayymack, Ayesha Erotica, strgurrl",
+     "img": "/assets/vote/omxnboog0e5js7.jpg?v=1797255801737",
+     "c": 3
+    },
+    {
+     "n": "Hands On Me",
+     "s": "Ayesha Erotica",
+     "img": "/assets/vote/omxnbw0s5u8rre.jpg?v=1797256210788",
+     "c": 1
+    },
+    {
+     "n": "Mistress",
+     "s": "BJ Lips, callmespice",
+     "img": "/assets/vote/omxnbyyzw8dmfl.jpg?v=1797256262629",
+     "c": 1
+    }
+   ]
   }
  ],
  "voteEnd": {
   "slug": "wyniki",
+  "redirect": true
+ },
+ "letsVoteEnd": {
+  "slug": "wyniki-asc11",
   "redirect": true
  }
 }
