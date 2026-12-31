@@ -236,12 +236,6 @@
    "text": "TRWA CASTING DO \"Looking for Hookups ~ By Banshee\" ",
    "url": "/looking-for-you/",
    "page": ""
-  },
-  {
-   "tag": "PILNE",
-   "text": "Zagłosuj już teraz w luksemburskich preselekcjach \"Destination: Faroe Islands\"",
-   "url": "/lets/vote",
-   "page": ""
   }
  ],
  "voteApi": "https://letz-vote.alidupa-zakupy.workers.dev",
