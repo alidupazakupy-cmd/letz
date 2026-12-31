@@ -169,6 +169,13 @@ function articleHtml(a){var img=/^\/assets\/articles\//.test(a.img||'')?a.img:''
   intro:((a.d||a.t)?'<time'+(a.d?' data-d="'+esc(a.d)+'"':'')+'>'+esc(absPl(a.d)||a.t)+'</time>':'')+'<h1>'+esc(a.h)+'</h1>'+(a.p?'<p>'+esc(a.p)+'</p>':''),
   main:'<article class="sec artbody">'+(a.by?'<p class="by">'+esc(a.by)+'</p>':'')+body(a.body)+'<p class="artback"><a class="btn alt" href="/artykuly/">Wszystkie artykuły</a></p></article>'})}
 function getFile(path){return gh(path+'?ts='+Date.now()).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error(r.status);return r.json()})}
+function resPath(r){return r.slug+'/index.html'}
+function resultsHtml(r){var n=r.rows.length,max=n?r.rows[0].c:0,place=0,prev=null;
+ var tr=r.rows.map(function(x,i){if(x.c!==prev){place=i+1;prev=x.c}var pct=r.total?Math.round(x.c/r.total*100):0;
+  return '<tr'+(max&&x.c===max?' class="win"':'')+' style="--d:'+((n-1-i)*.25).toFixed(2)+'s;--w:'+(max?x.c/max:0).toFixed(3)+'"><td class="pl">'+place+'</td><th scope="row"><div class="who">'+(/^\/assets\/vote\//.test(x.img||'')?'<img src="'+esc(x.img)+'" alt="">':'')+'<div><strong>'+esc(x.n)+'</strong>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+'<i class="bar"></i></div></div></th><td class="num" data-count="'+x.c+'">'+x.c+'</td><td class="num">'+pct+'%</td></tr>'}).join('');
+ var d='Oddanych głosów: '+r.total+'. Stan z '+r.date+'.';
+ return shell({title:r.h,desc:d,bg:r.two?'<img src="/assets/lets/bg.jpg" alt="">':'',intro:'<h1>'+esc(r.h)+'</h1><p>'+esc(d)+'</p>',
+  main:'<section class="sec page"><table class="results"><thead><tr><th scope="col">Miejsce</th><th scope="col">Kandydat</th><th scope="col" class="num">Głosy</th><th scope="col" class="num">Udział</th></tr></thead><tbody>'+tr+'</tbody></table></section>'})}
 function entries(){var list=[],seen={},bad='';
  C.pages.forEach(function(p){p.slug=slugify(p.slug||p.h);var path=p.slug+'/index.html';
   if(!p.slug)bad=bad||'Każda strona musi mieć adres.';else if(RES.indexOf(p.slug)>=0||seen[path])bad=bad||'Adres „'+p.slug+'” jest już zajęty. Wybierz inny.';
@@ -176,6 +183,8 @@ function entries(){var list=[],seen={},bad='';
  C.articles.forEach(function(a){a.slug=slugify(a.slug||a.h);var path='artykuly/'+a.slug+'/index.html';
   if(!a.slug)bad=bad||'Każdy artykuł musi mieć adres.';else if(seen[path])bad=bad||'Adres artykułu „'+a.slug+'” jest już zajęty. Wybierz inny.';
   seen[path]=1;list.push({path:path,name:'artykuly/'+a.slug,html:a.off?offHtml():articleHtml(a)})});
+ C.results.forEach(function(r){var path=resPath(r);if(seen[path])bad=bad||'Adres „'+r.slug+'” jest już zajęty przez wyniki głosowania.';
+  seen[path]=1;list.push({path:path,name:r.slug,html:resultsHtml(r)})});
  return {list:list,seen:seen,bad:bad}}
 function delFile(path,note,mark){return getFile(path).then(function(f){if(!f)return;if(mark&&dec(f.content).indexOf(MARK)<0)return;return gh(path,{method:'DELETE',body:JSON.stringify({message:note,sha:f.sha})}).then(function(r){if(!r.ok)throw new Error(r.status)})})}
 function syncPages(){var E=entries();if(E.bad)return Promise.reject(new Error(E.bad));var chain=Promise.resolve(),rm=removedImgs.slice();
@@ -218,9 +227,35 @@ function voteCard(two){var c=el('section','card'),out=el('div'),k=el('input'),kl
   rows.sort(function(a,b){return b.c-a.c});out.textContent='';out.append(el('p',null,'Oddanych głosów: '+tot));
   rows.forEach(function(x){var d=el('div','item'),b=el('div');b.style.cssText='height:10px;border-radius:6px;background:var(--pink);margin-top:8px;width:'+(tot?Math.round(x.c/tot*100):0)+'%';
    d.append(el('strong',null,x.n+(x.s?' – '+x.s:'')),el('div',null,x.c+' ('+(tot?Math.round(x.c/tot*100):0)+'%)'),b);out.append(d)})}).catch(function(e){if(e)out.textContent=e.message||'Nie udało się pobrać wyników.'})}
+ var cb=closeBox(two,call);c.redrawClose=cb.redraw;c.append(cb);
  sh.onclick=show;
- rs.onclick=function(){if(!confirm('Na pewno wyzerować głosy w '+(two?'DRUGIM':'PIERWSZYM')+' głosowaniu? Tego nie da się cofnąć, a wszyscy będą mogli w nim głosować od nowa.'))return;call('/reset').then(show).catch(function(e){if(e)out.textContent=e.message})};
+ rs.onclick=function(){if(!confirm('Na pewno wyzerować głosy w '+(two?'DRUGIM':'PIERWSZYM')+' głosowaniu? Tego nie da się cofnąć, a wszyscy będą mogli w nim głosować od nowa.'))return;call('/reset').then(function(){show();var ek=two?'letsVoteEnd':'voteEnd';if(C[ek]){C[ek]=null;dirty=true;c.redrawClose();return save()}}).catch(function(e){if(e)out.textContent=e.message})};
  return c}
+function closeBox(two,call){var w=el('div'),ek=two?'letsVoteEnd':'voteEnd',url=two?'/lets/vote/':'/vote/',title='Wyniki głosowania',addr='wyniki';
+ function touch(){dirty=true;msg('Niezapisane zmiany')}
+ function redirBox(on,set){var l=el('label'),x=el('input');x.type='checkbox';x.checked=on;x.onchange=function(){set(x.checked)};l.append(x,' Po zamknięciu '+url+' przenosi od razu na stronę z wynikami');return l}
+ function draw(){w.textContent='';var end=C[ek],redirect=true;w.append(el('h2',null,end?'Głosowanie jest zamknięte':'Zamknięcie głosowania'));
+  if(end){w.append(redirBox(end.redirect,function(v){end.redirect=v;touch()}));
+   var op=el('button','g s','Otwórz ponownie (bez zerowania głosów)');op.onclick=function(){C[ek]=null;dirty=true;draw();save()};w.append(op)}
+  else{w.append(el('p',null,'Wyniki zostaną zapisane w obecnym stanie i opublikowane jako tabela. Zapiszą się też inne niezapisane zmiany.'),
+    fld('Nazwa (nagłówek strony z wynikami)',title,function(v){title=v}),fld('Adres, np. wyniki-faroe',addr,function(v){addr=v}),redirBox(true,function(v){redirect=v}));
+   var go=el('button','p','Zamknij głosowanie i opublikuj wyniki');go.onclick=function(){
+    var slug=slugify(addr),old=C.results.filter(function(r){return r.slug===slug})[0];
+    if(!slug||RES.concat('vote','go','listen').indexOf(slug)>=0)return msg('Wybierz inny adres.','err');
+    if(!confirm(old?'Pod /'+slug+'/ są już wyniki. Zastąpić je?':'Zamknąć głosowanie i opublikować wyniki pod /'+slug+'/?'))return;
+    go.disabled=true;msg('Pobieram wyniki…');
+    (old?Promise.resolve(null):getFile(slug+'/index.html')).then(function(f){if(f)throw new Error('Pod adresem „'+slug+'” jest już inna strona.');return call('/results')}).then(function(j){
+     var m={},tot=0;(j.counts||[]).forEach(function(x){m[x.id]=x.n});
+     var rows=(two?C.letsVotes:C.votes).filter(function(v){return (v.n||'').trim()}).map(function(v){var n=m[v.id]||0;tot+=n;return {n:v.n,s:v.s||'',img:v.img||'',c:n}}).sort(function(a,b){return b.c-a.c});
+     var r={slug:slug,h:title.trim()||'Wyniki głosowania',two:!!two,date:new Date().toLocaleDateString('pl-PL'),total:tot,rows:rows};
+     C.results=C.results.filter(function(x){return x.slug!==slug}).concat(r);C[ek]={slug:slug,redirect:redirect};dirty=true;draw();return save()
+    }).catch(function(e){go.disabled=false;msg((e&&e.message)||'Nie udało się pobrać wyników.','err')})};
+   w.append(go)}
+  C.results.filter(function(r){return !!r.two===!!two}).forEach(function(r){var d=el('div','item'),a=el('a',null,r.h+' (/'+r.slug+'/)'),x=el('button','g s','Usuń stronę z wynikami');
+   a.href='/'+r.slug+'/';a.target='_blank';a.style.color='inherit';
+   x.onclick=function(){if(!confirm('Usunąć stronę /'+r.slug+'/?'))return;C.results=C.results.filter(function(y){return y!==r});dirty=true;draw();save()};
+   d.append(a,el('br'),x);w.append(d)})}
+ draw();w.redraw=draw;return w}
 function castCard(){var c=el('section','card'),out=el('div'),k=el('input'),kl=el('label',null,'Klucz administratora serwera castingu (zostaje tylko w tej przeglądarce)');
  c.append(el('h2',null,'Casting: zgłoszenia'),el('p',null,'Tutaj widzisz zgłoszenia z formularza na stronie castingu: nazwę na Discordzie, wiek i opis. Odwiedzający ich nie widzą.'));
  c.append(fld('Adres serwera castingu, np. https://letz-casting.twojanazwa.workers.dev',C.castingApi,function(v){C.castingApi=v.trim()}));
@@ -507,7 +542,7 @@ function build(){var ed=$('ed');ed.textContent='';var T=tabsUI(ed);
  var g=el('div','imgs');IM.forEach(function(m){g.append(imgBox(m))});c.append(g);T.obrazy.append(c);T.start()}
 function imgBox(m){var d=el('div'),im=el('img');im.src='/assets/'+m[0]+'?'+Date.now();im.alt='';var l=el('label',null,m[1]),f=el('input');f.type='file';f.accept='image/*';
   f.onchange=function(){upload(m,f.files[0],im);f.value=''};d.append(im,l,f);return d}
-function load(){return gh('content.json?ts='+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){sha=j.sha;C=JSON.parse(dec(j.content));C.texts=C.texts||{};['news','sched','shows','tiles','bars','votes','letsVotes'].forEach(function(k){C[k]=C[k]||[]});C.voteApi=C.voteApi||'';C.castingApi=C.castingApi||'';C.votes.concat(C.letsVotes).forEach(function(v){if(!v.id)v.id=vid()});C.pages=C.pages||[];C.off=C.off||{};C.lib=C.lib||[];C.lib.forEach(function(p){if(!p.id)p.id=vid();if(p.on==null)p.on=true});C.ram=C.ram||{};C.ram.on=!!C.ram.on;C.ram.daily=!!C.ram.daily;C.ram.seed=C.ram.seed||'letz';C.ram.order=C.ram.order||[];C.ram.slots=C.ram.slots||[];C.artMenu=!!C.artMenu;C.articles=C.articles||[];C.articles.forEach(function(a){if(!a.id)a.id=vid()});live=C.pages.map(pagePath).concat(C.articles.map(artPath))})}
+function load(){return gh('content.json?ts='+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){sha=j.sha;C=JSON.parse(dec(j.content));C.texts=C.texts||{};['news','sched','shows','tiles','bars','votes','letsVotes'].forEach(function(k){C[k]=C[k]||[]});C.voteApi=C.voteApi||'';C.castingApi=C.castingApi||'';C.votes.concat(C.letsVotes).forEach(function(v){if(!v.id)v.id=vid()});C.pages=C.pages||[];C.off=C.off||{};C.lib=C.lib||[];C.results=C.results||[];C.lib.forEach(function(p){if(!p.id)p.id=vid();if(p.on==null)p.on=true});C.ram=C.ram||{};C.ram.on=!!C.ram.on;C.ram.daily=!!C.ram.daily;C.ram.seed=C.ram.seed||'letz';C.ram.order=C.ram.order||[];C.ram.slots=C.ram.slots||[];C.artMenu=!!C.artMenu;C.articles=C.articles||[];C.articles.forEach(function(a){if(!a.id)a.id=vid()});live=C.pages.map(pagePath).concat(C.articles.map(artPath),C.results.map(resPath))})}
 function put(path,b64,s,note){var body={message:note,content:b64};if(s)body.sha=s;return gh(path,{method:'PUT',body:JSON.stringify(body)})}
 function save(){var b=$('save');b.disabled=true;msg('Zapisuję…');
  function go(retry){return put('content.json',enc(JSON.stringify(C,null,1)),sha,'Aktualizacja treści (panel)').then(function(r){
