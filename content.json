@@ -595,5 +595,68 @@
    }
   ]
  },
- "voteMax": 3
+ "voteMax": 3,
+ "results": [
+  {
+   "slug": "wyniki",
+   "h": "Wyniki głosowania",
+   "two": false,
+   "date": "31.12.2026",
+   "total": 30,
+   "rows": [
+    {
+     "n": "Sometimes",
+     "s": "Mattyeux, Princess Chelsea, Videoclub",
+     "img": "/assets/vote/omy7w7f0d1m72b.jpg?v=1798499698225",
+     "c": 6
+    },
+    {
+     "n": "SOUVENIRS MAUVAIS",
+     "s": "SARAH SEY",
+     "img": "/assets/vote/omxl1ersdaivor.jpg?v=1798498561888",
+     "c": 5
+    },
+    {
+     "n": "Love Triangle",
+     "s": "Angèle, Caroline Polachek, SebastiAn",
+     "img": "/assets/vote/omxl1ezj447scz.jpg?v=1798498929818",
+     "c": 4
+    },
+    {
+     "n": "Champagne",
+     "s": "Suzane",
+     "img": "/assets/vote/omy7vtqw9jbirv.jpg?v=1798499122229",
+     "c": 4
+    },
+    {
+     "n": "Influenceur",
+     "s": "ascendant vierge",
+     "img": "/assets/vote/omy7vxrxkxsj62.jpg?v=1798499322245",
+     "c": 4
+    },
+    {
+     "n": "Unperfect Girl",
+     "s": "Irokz",
+     "img": "/assets/vote/omy9cedt7vy7a2.jpg?v=1798587253150",
+     "c": 3
+    },
+    {
+     "n": "Je connais déjà",
+     "s": "ascendant vierge, Rebeka Warrior",
+     "img": "/assets/vote/omy7w27lq6zo8l.jpg?v=1798499475700",
+     "c": 2
+    },
+    {
+     "n": "FAM",
+     "s": "Jain, Meryl",
+     "img": "/assets/vote/omy7wbcnjegkss.jpg?v=1798587159627",
+     "c": 2
+    }
+   ]
+  }
+ ],
+ "voteEnd": {
+  "slug": "wyniki",
+  "redirect": true
+ }
 }
