@@ -704,5 +704,9 @@
  "letsVoteEnd": {
   "slug": "lets-wyniki",
   "redirect": true
- }
+ },
+ "routes": {
+  "/lets-wyniki/": "/lets/wyniki/"
+ },
+ "meta": {}
 }
