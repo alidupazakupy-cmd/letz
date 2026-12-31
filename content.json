@@ -701,8 +701,5 @@
   "slug": "wyniki",
   "redirect": true
  },
- "letsVoteEnd": {
-  "slug": "wyniki-asc11",
-  "redirect": true
- }
+ "letsVoteEnd": null
 }
