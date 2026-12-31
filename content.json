@@ -320,9 +320,7 @@
   }
  ],
  "castingApi": "https://letz-casting.alidupa-zakupy.workers.dev",
- "off": {
-  "letsvote": true
- },
+ "off": {},
  "articles": [
   {
    "id": "omybutpq7mscya",
