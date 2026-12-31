@@ -207,6 +207,10 @@ function finalize(h,oldR){
  h=h.replace(/<(h1|h2|h3|p|span|small|a)\b([^>]*?\sdata-k="(\w+)"[^>]*)>([^<]*)<\/\1>/g,function(all,tag,attr,k){var v=C.texts[k];if(v==null)return all;if(tag==='a'&&v.indexOf('@')>=0)attr=attr.replace(/href="[^"]*"/,function(){return 'href="mailto:'+esc(v)+'"'});return '<'+tag+attr+'>'+esc(v)+'</'+tag+'>'});
  if(h.indexOf(MARK)<0)h=h.replace(/<!DOCTYPE html>/i,function(d){return d+'\n'+MARK});
  return h}
+/* grafiki według adresu: pod /lets/… logo i tło z drugiego głosowania (zdjęcia artykułów zostają) */
+function look(h,p){if(pubp(p.id).indexOf('/lets/')===0)return h.replace(/(src=")\/assets\/logo\.png/g,'$1/assets/lets/logo.png').replace(/(src=")\/assets\/pat\.jpg/g,'$1/assets/lets/bg.jpg');
+ if(p.type==='main'&&p.id!=='/lets/vote/')return h.replace(/(src=")\/assets\/lets\/logo\.png/g,'$1/assets/logo.png').replace(/(src=")\/assets\/lets\/bg\.jpg/g,'$1/assets/pat.jpg');
+ return h}
 function api(path,method,body){return fetch(REPOAPI+path,{method:method||'GET',cache:'no-store',headers:{'Authorization':'Bearer '+tok(),'Accept':'application/vnd.github+json'},body:body?JSON.stringify(body):undefined}).then(function(r){if(!r.ok){var e=new Error(String(r.status));e.status=r.status;throw e}return r.json()})}
 function checkAddresses(list){var ids={},used={};list.forEach(function(p){if(ids[p.id])return;ids[p.id]=p});
  if((C.pages||[]).some(function(p){return !pslug(p)}))return 'Każda strona musi mieć adres.';
@@ -242,7 +246,7 @@ function publish(retry){var head,oldC,oldR,tree={},list,rm=removedImgs.slice();
        if(at!==orig&&tree[orig])return blob(orig).then(function(h){return h.indexOf(MARK)<0||!tree[at]?h:blob(at)});
        if(!tree[at]){if(!tree[orig])return Promise.resolve(null);at=orig}
        return blob(at)}
-      return taken().then(source).then(function(h){if(h==null)return;h=finalize(h,oldR);if(C.meta[p.id]&&!(p.it&&p.it.off))h=setMeta(h,C.meta[p.id]);files[target]=h})});
+      return taken().then(source).then(function(h){if(h==null)return;h=look(finalize(h,oldR),p);if(C.meta[p.id]&&!(p.it&&p.it.off))h=setMeta(h,C.meta[p.id]);files[target]=h})});
     if(tree['404.html'])jobs.push(blob('404.html').then(function(h){files['404.html']=finalize(h,oldR)}));
     return Promise.all(jobs).then(function(){
      files['content.json']=JSON.stringify(C,null,1);
