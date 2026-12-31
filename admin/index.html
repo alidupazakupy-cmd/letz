@@ -150,7 +150,7 @@ var LISTS=[['bars','Pasek informacyjny na górze',[['tag','Etykieta, np. PILNE']
 ['votes','Głosowanie – Destination: Faroe Islands (osoby do wyboru)',[['n','Imię'],['s','Podtytuł'],['img','Zdjęcie'],['cut','Wycięcie postaci (PNG z przezroczystością, opcjonalne)'],['audio','Muzyka po najechaniu (mp3, opcjonalnie)'],['bpm','BPM – tempo bujania, np. 128 (puste = 110)']],{n:'Imię',s:'Podtytuł',img:'',cut:'',audio:'',bpm:''}]];
 LISTS.push(['letsVotes','Drugie głosowanie (/lets/vote/): osoby do wyboru',LISTS[LISTS.length-1][2],LISTS[LISTS.length-1][3]]);
 var IM=[['logo.png','Logo','image/png',640],['hero.jpg','Okno transmisji (wzór z logo)','image/jpeg',1500],['pat.jpg','Tło i pasek (sam wzór)','image/jpeg',1500],['watermark.png','Znak wodny na transmisji (logo w rogu)','image/png',640]];
-var live=[],removedImgs=[],MARK='<!-- letz-panel -->',RES=['lets','admin','assets','artykuly','ramowka','wiadomosci','programy','kontakt'];
+var PAGESBOX=null,live=[],removedImgs=[],MARK='<!-- letz-panel -->',RES=['lets','admin','assets','artykuly','ramowka','wiadomosci','programy','kontakt'];
 function pagePath(p){return slugify(p.slug||p.h)+'/index.html'}
 function artPath(a){return 'artykuly/'+slugify(a.slug||a.h)+'/index.html'}
 function vid(){return 'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
@@ -176,24 +176,106 @@ function resultsHtml(r){var n=r.rows.length,max=n?r.rows[0].c:0,place=0,prev=nul
  var d='Oddanych głosów: '+r.total+'. Stan z '+r.date+'.';
  return shell({title:r.h,desc:d,bg:r.two?'<img src="/assets/lets/bg.jpg" alt="">':'',intro:'<h1>'+esc(r.h)+'</h1><p>'+esc(d)+'</p>',
   main:'<section class="sec page"><table class="results"><thead><tr><th scope="col">Miejsce</th><th scope="col">Kandydat</th><th scope="col" class="num">Głosy</th><th scope="col" class="num">Udział</th></tr></thead><tbody>'+tr+'</tbody></table></section>'})}
-function entries(){var list=[],seen={},bad='';
- C.pages.forEach(function(p){p.slug=slugify(p.slug||p.h);var path=p.slug+'/index.html';
-  if(!p.slug)bad=bad||'Każda strona musi mieć adres.';else if(RES.indexOf(p.slug)>=0||seen[path])bad=bad||'Adres „'+p.slug+'” jest już zajęty. Wybierz inny.';
-  seen[path]=1;list.push({path:path,name:p.slug,html:p.off?offHtml():page(p)})});
- C.articles.forEach(function(a){a.slug=slugify(a.slug||a.h);var path='artykuly/'+a.slug+'/index.html';
-  if(!a.slug)bad=bad||'Każdy artykuł musi mieć adres.';else if(seen[path])bad=bad||'Adres artykułu „'+a.slug+'” jest już zajęty. Wybierz inny.';
-  seen[path]=1;list.push({path:path,name:'artykuly/'+a.slug,html:a.off?offHtml():articleHtml(a)})});
- C.results.forEach(function(r){var path=resPath(r);if(seen[path])bad=bad||'Adres „'+r.slug+'” jest już zajęty przez wyniki głosowania.';
-  seen[path]=1;list.push({path:path,name:r.slug,html:resultsHtml(r)})});
- return {list:list,seen:seen,bad:bad}}
-function delFile(path,note,mark){return getFile(path).then(function(f){if(!f)return;if(mark&&dec(f.content).indexOf(MARK)<0)return;return gh(path,{method:'DELETE',body:JSON.stringify({message:note,sha:f.sha})}).then(function(r){if(!r.ok)throw new Error(r.status)})})}
-function syncPages(){var E=entries();if(E.bad)return Promise.reject(new Error(E.bad));var chain=Promise.resolve(),rm=removedImgs.slice();
- E.list.forEach(function(e){chain=chain.then(function(){var b=enc(e.html);return getFile(e.path).then(function(f){
-   if(f){if(dec(f.content).indexOf(MARK)<0)throw new Error('Pod adresem „'+e.name+'” jest już inna strona.');if(f.content.replace(/\s/g,'')===b)return}
-   return put(e.path,b,f&&f.sha,'Strona '+e.name+' (panel)').then(function(r){if(!r.ok)throw new Error(r.status);if(live.indexOf(e.path)<0)live.push(e.path)})})})});
- live.filter(function(x){return !E.seen[x]}).forEach(function(x){chain=chain.then(function(){return delFile(x,'Usunięta strona '+x+' (panel)',true)})});
- rm.forEach(function(x){chain=chain.then(function(){return delFile(x,'Usunięte zdjęcie artykułu (panel)',false)})});
- return chain.then(function(){live=Object.keys(E.seen);removedImgs=removedImgs.filter(function(x){return rm.indexOf(x)<0})})}
+/* ===== adresy stron i podglądy linków ===== */
+var REPOAPI='https://api.github.com/repos/'+OWNER+'/'+REPO,APPLIED={};
+var BUILTIN=[['/','Strona główna'],['/ramowka/','Ramówka'],['/wiadomosci/','Wiadomości'],['/programy/','Programy'],['/artykuly/','Artykuły'],['/kontakt/','Kontakt'],['/lets/vote/','Głosowanie 2'],['/go/','Lëtz Go'],['/listen/','Lëtz Listen (radio)']];
+function copy(o){return JSON.parse(JSON.stringify(o||{}))}
+function pubp(id){return (C.routes&&C.routes[id])||id}
+function npath(p){return p.replace(/index\.html$/,'').replace(/\/?$/,'/')}
+function fileOf(path){return path.slice(1)+'index.html'}
+/* lista wszystkich stron z danej wersji content.json */
+function pageList(D){var out=BUILTIN.map(function(b){return {id:b[0],n:b[1],type:'main'}});
+ (D.pages||[]).forEach(function(p){var x=slugify(p.slug||p.h);if(x)out.push({id:'/'+x+'/',n:p.h,type:'page',it:p})});
+ (D.articles||[]).forEach(function(a){var x=slugify(a.slug||a.h);if(x)out.push({id:'/artykuly/'+x+'/',n:'Artykuł: '+a.h,type:'art',it:a})});
+ (D.results||[]).forEach(function(r){out.push({id:'/'+r.slug+'/',n:'Wyniki: '+r.h+' (/'+r.slug+'/)',type:'res',it:r})});
+ return out}
+function cleanAddr(v){v=(v||'').trim().replace(/^https?:\/\/[^\/]*/i,'').replace(/^(www\.)?(letz|lëtz)\.media\.pl/i,'');return v.split('/').map(slugify).filter(Boolean).join('/')}
+function setMeta(h,m){var t0=(/<title>([\s\S]*?)<\/title>/.exec(h)||[])[1]||'';
+ function cur(re){var x=re.exec(h);return x?x[1]:''}
+ var title=m.t?esc(m.t):t0;
+ var desc=m.d!=null?esc(m.d):(cur(/<meta name="description" content="([^"]*)"/)||cur(/<meta property="og:description" content="([^"]*)"/));
+ var img=m.i?esc(location.origin+m.i):cur(/<meta property="og:image" content="([^"]*)"/);
+ var ogt=m.t?title:(cur(/<meta property="og:title" content="([^"]*)"/)||title);
+ h=h.replace(/\s*<meta (?:name="description"|property="og:(?:title|description|image)"|name="twitter:card") content="[^"]*">/g,'');
+ var tags=(desc?'<meta name="description" content="'+desc+'">':'')+'<meta property="og:title" content="'+ogt+'">'+(desc?'<meta property="og:description" content="'+desc+'">':'')+(img?'<meta property="og:image" content="'+img+'"><meta name="twitter:card" content="summary_large_image">':'');
+ return h.replace(/<title>[\s\S]*?<\/title>/,function(){return '<title>'+title+'</title>'+tags})}
+/* poprawia odnośniki, wpisuje aktualne teksty w HTML (bez mignięcia starych) i oznacza plik */
+function finalize(h,oldR){
+ h=h.replace(/(<a\b[^>]*?\shref=")(\/[^"?#]*)([^"]*")/g,function(all,pre,path,post){if(/\.[a-z0-9]+$/i.test(path)&&!/index\.html$/.test(path))return all;var n=npath(path),id=n,k;for(k in oldR)if(oldR[k]===n)id=k;return pre+pubp(id)+post});
+ h=h.replace(/<(h1|h2|h3|p|span|small|a)\b([^>]*?\sdata-k="(\w+)"[^>]*)>([^<]*)<\/\1>/g,function(all,tag,attr,k){var v=C.texts[k];if(v==null)return all;if(tag==='a'&&v.indexOf('@')>=0)attr=attr.replace(/href="[^"]*"/,function(){return 'href="mailto:'+esc(v)+'"'});return '<'+tag+attr+'>'+esc(v)+'</'+tag+'>'});
+ if(h.indexOf(MARK)<0)h=h.replace(/<!DOCTYPE html>/i,function(d){return d+'\n'+MARK});
+ return h}
+function api(path,method,body){return fetch(REPOAPI+path,{method:method||'GET',cache:'no-store',headers:{'Authorization':'Bearer '+tok(),'Accept':'application/vnd.github+json'},body:body?JSON.stringify(body):undefined}).then(function(r){if(!r.ok){var e=new Error(String(r.status));e.status=r.status;throw e}return r.json()})}
+function checkAddresses(list){var ids={},used={};list.forEach(function(p){if(ids[p.id])return;ids[p.id]=p});
+ if((C.pages||[]).some(function(p){return !slugify(p.slug||p.h)}))return 'Każda strona musi mieć adres.';
+ if((C.articles||[]).some(function(a){return !slugify(a.slug||a.h)}))return 'Każdy artykuł musi mieć adres.';
+ for(var i=0;i<list.length;i++){var p=list[i],to=pubp(p.id),seg=to.split('/').filter(Boolean);
+  if(used[to])return 'Adres „'+to+'” mają dwie strony: „'+used[to]+'” i „'+p.n+'”. Wybierz inny.';used[to]=p.n;
+  if(to!==p.id&&ids[to])return 'Adres „'+to+'” jest zarezerwowany dla strony „'+ids[to].n+'”. Wybierz inny.';
+  if(p.id!=='/'&&(!seg.length||seg[0]==='admin'||seg[0]==='assets'||/^(admin|assets|img)$/.test(seg[seg.length-1])))return 'Adresu „'+to+'” nie można użyć.'}
+ return ''}
+function publish(retry){var head,oldC,oldR,tree={},list,rm=removedImgs.slice();
+ return api('').then(function(repo){var br=repo.default_branch;
+  return api('/git/ref/heads/'+br+'?ts='+Date.now()).then(function(ref){head=ref.object.sha;return api('/git/commits/'+head)}).then(function(cm){head={sha:head,tree:cm.tree.sha};return api('/git/trees/'+head.tree+'?recursive=1')}).then(function(tr){
+   tr.tree.forEach(function(x){if(x.type==='blob')tree[x.path]=x.sha});
+   if(tr.truncated)throw new Error('Repozytorium jest za duże, żeby bezpiecznie opublikować.');
+   function blob(path){return api('/git/blobs/'+tree[path]).then(function(b){return dec(b.content)})}
+   return (tree['content.json']?blob('content.json').then(JSON.parse):Promise.resolve({})).then(function(o){oldC=o;oldR=o.routes||{};
+    (C.pages||[]).forEach(function(p){p.slug=slugify(p.slug||p.h)});(C.articles||[]).forEach(function(a){a.slug=slugify(a.slug||a.h)});
+    list=pageList(C);var ids={};list.forEach(function(p){ids[p.id]=1});
+    [C.routes,C.meta].forEach(function(m){Object.keys(m).forEach(function(k){if(!ids[k])delete m[k]})});
+    /* stare publiczne adresy wpisane ręcznie w odnośnikach zamieniamy na pierwotne, żeby działały po każdej zmianie */
+    var back={};Object.keys(oldR).forEach(function(k){back[oldR[k]]=k});
+    ['tiles','bars','news','sched','shows','lib'].forEach(function(k){(C[k]||[]).forEach(function(it){if(it.url&&back[npath(it.url)]&&it.url.charAt(0)==='/')it.url=back[npath(it.url)]})});
+    var bad=checkAddresses(list);if(bad)throw new Error(bad);
+    var oldList=pageList(oldC),managed={};oldList.forEach(function(p){managed[fileOf(oldR[p.id]||p.id)]=1;if(oldR[p.id])managed[fileOf(p.id)]=1});
+    var files={},jobs=list.map(function(p){var target=fileOf(pubp(p.id)),own=p.type==='main'&&pubp(p.id)===p.id;
+      function taken(){if(!tree[target]||managed[target]||own)return Promise.resolve();return blob(target).then(function(h){if(h.indexOf(MARK)<0)throw new Error('Pod adresem „'+pubp(p.id)+'” jest już inna strona.')})}
+      function source(){
+       if(p.type==='page')return Promise.resolve(p.it.off?offHtml():page(p.it));
+       if(p.type==='art')return Promise.resolve(p.it.off?offHtml():articleHtml(p.it));
+       if(p.type==='res')return Promise.resolve(resultsHtml(p.it));
+       var at=fileOf(oldR[p.id]||p.id),orig=fileOf(p.id);
+       /* świeżo wgrany plik pod pierwotnym adresem (aktualizacja strony) ma pierwszeństwo */
+       if(at!==orig&&tree[orig])return blob(orig).then(function(h){return h.indexOf(MARK)<0||!tree[at]?h:blob(at)});
+       if(!tree[at]){if(!tree[orig])return Promise.resolve(null);at=orig}
+       return blob(at)}
+      return taken().then(source).then(function(h){if(h==null)return;h=finalize(h,oldR);if(C.meta[p.id]&&!(p.it&&p.it.off))h=setMeta(h,C.meta[p.id]);files[target]=h})});
+    if(tree['404.html'])jobs.push(blob('404.html').then(function(h){files['404.html']=finalize(h,oldR)}));
+    return Promise.all(jobs).then(function(){
+     files['content.json']=JSON.stringify(C,null,1);
+     var entries=Object.keys(files).map(function(f){return {path:f,mode:'100644',type:'blob',content:files[f]}});
+     Object.keys(managed).concat(rm).forEach(function(f){if(tree[f]&&files[f]==null)entries.push({path:f,mode:'100644',type:'blob',sha:null})});
+     return api('/git/trees','POST',{base_tree:head.tree,tree:entries})}).then(function(t){
+     if(t.sha===head.tree)return;
+     return api('/git/commits','POST',{message:'Aktualizacja treści i stron (panel)',tree:t.sha,parents:[head.sha]}).then(function(c){return api('/git/refs/heads/'+br,'PATCH',{sha:c.sha})})})})})})
+ .then(function(){APPLIED=copy(C.routes);live=C.pages.map(pagePath).concat(C.articles.map(artPath),C.results.map(resPath));removedImgs=removedImgs.filter(function(x){return rm.indexOf(x)<0})})
+ .catch(function(e){if(retry&&(e.status===409||e.status===422))return publish(false);throw e})}
+function ogImage(id){var w=el('div'),f=el('input');f.type='file';f.accept='image/*';
+ f.onchange=function(){var file=f.files[0];f.value='';if(!file)return;msg('Wysyłam obrazek…');
+  createImageBitmap(file).then(function(bm){var r=Math.min(1,1200/bm.width),c=document.createElement('canvas');c.width=Math.round(bm.width*r);c.height=Math.round(bm.height*r);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85).split(',')[1]})
+  .then(function(b64){var path='assets/og/'+vid()+'.jpg';return put(path,b64,null,'Obrazek podglądu linku (panel)').then(function(r){if(!r.ok)throw new Error(r.status);(C.meta[id]=C.meta[id]||{}).i='/'+path;ch();msg('Obrazek wysłany. Kliknij „Zapisz zmiany”.')})})
+  .catch(function(e){msg('Nie udało się wysłać obrazka ('+e.message+')','err')})};
+ w.append(el('label',null,'Obrazek w podglądzie linku (opcjonalnie)'),f);return w}
+function allPagesCard(){var c=el('section','card'),box=el('div'),open={};
+ c.append(el('h2',null,'Wszystkie strony'),el('p',null,'Tu zmienisz adres każdej strony oraz tekst, który widać po wklejeniu linku na Discordzie. Po „Zapisz zmiany” poczekaj około minuty. Discord pamięta stare podglądy: żeby od razu zobaczyć nowy, wklej link z dopiskiem, np. ?v=2 na końcu.'),box);
+ function row(p){var d=el('details','item'),s=el('summary'),body=el('div'),made=false;s.style.cursor='pointer';
+  function head(){s.textContent='';s.append(el('strong',null,p.n),document.createTextNode('  '+pubp(p.id)))}
+  head();d.append(s,body);
+  function fill(){if(made)return;made=true;var m=C.meta[p.id]||{};
+   if(p.id==='/')body.append(el('p',null,'Strona główna ma zawsze adres „/”.'));
+   else{var w=fld('Adres strony po letz.media.pl/',pubp(p.id).slice(1,-1),function(v){var x=cleanAddr(v),to=x?'/'+x+'/':p.id;if(p.type==='page'||p.type==='art')p.it.slug=slugify(p.it.slug||p.it.h);if(to===p.id)delete C.routes[p.id];else C.routes[p.id]=to;head()}),i=w.querySelector('input');i.onblur=function(){i.value=pubp(p.id).slice(1,-1)};body.append(w)}
+   function set(k,v){var o=C.meta[p.id]=C.meta[p.id]||{};o[k]=v;if(k==='t'&&!v)delete o.t}
+   var t=fld('Tytuł w podglądzie linku i na karcie przeglądarki',m.t,function(v){set('t',v)}),de=fld('Opis w podglądzie linku (skasuj cały, żeby nie było opisu)',m.d,function(v){set('d',v)},1);
+   body.append(t,de,ogImage(p.id));
+   var a=el('a',null,'Otwórz stronę');a.href=APPLIED[p.id]||p.id;a.target='_blank';a.style.color='inherit';body.append(a);
+   fetch((APPLIED[p.id]||p.id)+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(h){if(!h)return;var doc=new DOMParser().parseFromString(h,'text/html'),md=doc.querySelector('meta[name="description"]'),ti=t.querySelector('input'),ta=de.querySelector('textarea'),now=C.meta[p.id]||{};
+    if(now.t==null)ti.value=doc.title;if(now.d==null)ta.value=md?md.content:''}).catch(function(){})}
+  d.ontoggle=function(){open[p.id]=d.open;if(d.open)fill()};if(open[p.id]){d.open=true;fill()}return d}
+ function draw(){box.textContent='';pageList(C).forEach(function(p){box.append(row(p))});
+  box.append(el('p',null,'Panele administracyjne (/admin/, /go/admin/, /listen/admin/, /vote/admin/) mają stałe adresy, żeby nie dało się przypadkiem odciąć sobie dostępu.'))}
+ draw();var rf=el('button','g s','Odśwież listę (po dodaniu strony lub artykułu)');rf.onclick=draw;c.append(rf);
+ c.redraw=draw;PAGESBOX=c;return c}
 function photo(it){var w=el('div'),l=el('label',null,'Zdjęcie (opcjonalne)'),im=el('img'),f=el('input'),rm=el('button','g s','Usuń zdjęcie');
  im.alt='';im.style.cssText='width:120px;height:120px;object-fit:cover;border-radius:12px;margin:6px 0';rm.style.marginTop='6px';
  function sync(src){var on=!!it.img;im.style.display=on?'block':'none';rm.style.display=on?'inline-block':'none';if(on)im.src=src||it.img}
@@ -251,8 +333,8 @@ function closeBox(two,call){var w=el('div'),ek=two?'letsVoteEnd':'voteEnd',url=t
      C.results=C.results.filter(function(x){return x.slug!==slug}).concat(r);C[ek]={slug:slug,redirect:redirect};dirty=true;draw();return save()
     }).catch(function(e){go.disabled=false;msg((e&&e.message)||'Nie udało się pobrać wyników.','err')})};
    w.append(go)}
-  C.results.filter(function(r){return !!r.two===!!two}).forEach(function(r){var d=el('div','item'),a=el('a',null,r.h+' (/'+r.slug+'/)'),x=el('button','g s','Usuń stronę z wynikami');
-   a.href='/'+r.slug+'/';a.target='_blank';a.style.color='inherit';
+  C.results.filter(function(r){return !!r.two===!!two}).forEach(function(r){var d=el('div','item'),a=el('a',null,r.h+' ('+pubp('/'+r.slug+'/')+')'),x=el('button','g s','Usuń stronę z wynikami');
+   a.href=pubp('/'+r.slug+'/');a.target='_blank';a.style.color='inherit';
    x.onclick=function(){if(!confirm('Usunąć stronę /'+r.slug+'/?'))return;C.results=C.results.filter(function(y){return y!==r});dirty=true;draw();save()};
    d.append(a,el('br'),x);w.append(d)})}
  draw();w.redraw=draw;return w}
@@ -267,14 +349,15 @@ function castCard(){var c=el('section','card'),out=el('div'),k=el('input'),kl=el
   a.forEach(function(x){var d=el('div','item'),b=el('button','g s','Usuń');d.append(el('strong',null,x.discord+' · '+x.age+' lat'),el('div',null,new Date(x.t).toLocaleString('pl-PL')),el('p',null,x.about),b);
    b.onclick=function(){if(!confirm('Usunąć to zgłoszenie?'))return;call('/delete',{id:x.id}).then(show).catch(function(e){if(e)out.textContent=e.message})};out.append(d)})}).catch(function(e){if(e)out.textContent=e.message||'Nie udało się pobrać zgłoszeń.'})}
  sh.onclick=show;return c}
+function lockSlug(d,slug,id){if(!(C.routes[id]||slug==='vote'||slug==='looking-for-you'))return;var i=d.querySelectorAll('input[type=text]')[1];i.disabled=true;i.title='Adres zmienisz wyżej, w liście „Wszystkie strony”';i.previousSibling.textContent+=' (zmienisz go w zakładce „Strony”, lista „Wszystkie strony”)'}
 function pagesCard(){var c=el('section','card'),box=el('div');c.append(el('h2',null,'Własne strony'),el('p',null,'Nowa strona dostaje wygląd pozostałych podstron. W treści pusta linia zaczyna nowy akapit, a „## ” na początku linii robi śródtytuł. Po zapisaniu strona pojawi się po około minucie. Stronę możesz w każdej chwili wyłączyć w polu „Status”: nikt nie ma wtedy do niej dostępu, znika z menu, klocków i paska informacyjnego, a po ponownym włączeniu wszystko wraca.'),box);
  function changed(){dirty=true;msg('Niezapisane zmiany')}
  function draw(){box.textContent='';C.pages.forEach(function(p,i){var d=el('div','item'),a=el('p');
-  function addr(){a.textContent='Adres: '+location.host.replace('xn--ltz-jma','lëtz')+'/'+(slugify(p.slug||p.h)||'…')+'/';refreshLinks()}
-  d.append(fld('Tytuł',p.h,function(v){p.h=v;addr()}),fld('Adres po ukośniku, np. nowastrona',p.slug,function(v){p.slug=v;addr()}),a,fld('Opis pod tytułem',p.p,function(v){p.p=v}),fld('Treść',p.body,function(v){p.body=v},1));addr();
+  function addr(){a.textContent='Adres: '+location.host.replace('xn--ltz-jma','lëtz')+pubp('/'+(slugify(p.slug||p.h)||'…')+'/');refreshLinks()}
+  d.append(fld('Tytuł',p.h,function(v){p.h=v;addr()}),fld('Adres po ukośniku, np. nowastrona',p.slug,function(v){p.slug=v;addr()}),a,fld('Opis pod tytułem',p.p,function(v){p.p=v}),fld('Treść',p.body,function(v){p.body=v},1));addr();lockSlug(d,p.slug,'/'+slugify(p.slug||p.h)+'/');
   var l=el('label'),x=el('input');x.type='checkbox';x.checked=!!p.menu;x.onchange=function(){p.menu=x.checked;changed()};l.append(x,' Pokaż w menu');
   var r=el('div','row'),dl=el('button','g s','Usuń stronę');dl.onclick=function(){if(confirm('Usunąć tę stronę?')){C.pages.splice(i,1);changed();draw()}};
-  if(live.indexOf(pagePath(p))>=0&&!p.off){var o=el('a',null,'Otwórz stronę');o.href='/'+p.slug+'/';o.target='_blank';o.style.color='inherit';r.append(o)}
+  if(live.indexOf(pagePath(p))>=0&&!p.off){var o=el('a',null,'Otwórz stronę');o.href=pubp('/'+p.slug+'/');o.target='_blank';o.style.color='inherit';r.append(o)}
   r.append(dl);d.append(statusSel(p,'Włączona (widoczna dla wszystkich)','Wyłączona (nikt nie ma dostępu, treść zostaje zapisana)'),l,r);box.append(d)})}
  draw();var add=el('button','p','+ Dodaj stronę');add.onclick=function(){C.pages.push({h:'Nowa strona',slug:'',p:'',body:'',menu:true});changed();draw()};c.append(add);return c}
 function statusSel(it,on,off){var w=el('div'),l=el('label',null,'Status'),s=el('select');s.style.cssText='width:100%;font:inherit;padding:10px;border-radius:10px;background:var(--bg);color:inherit;border:1px solid var(--line)';
@@ -304,24 +387,24 @@ function articlesCard(){var c=el('section','card'),box=el('div'),ml=el('label'),
  mx.type='checkbox';mx.checked=!!C.artMenu;mx.onchange=function(){C.artMenu=mx.checked;dirty=true;msg('Niezapisane zmiany')};ml.append(mx,' Pokaż „Artykuły” w menu na górze strony');c.append(ml,box);
  function changed(){dirty=true;msg('Niezapisane zmiany')}
  function draw(){box.textContent='';C.articles.forEach(function(a,i){var d=el('div','item'),ad=el('p');
-  function addr(){ad.textContent='Adres: '+location.host.replace('xn--ltz-jma','lëtz')+'/artykuly/'+(slugify(a.slug||a.h)||'…')+'/';refreshLinks()}
+  function addr(){ad.textContent='Adres: '+location.host.replace('xn--ltz-jma','lëtz')+pubp('/artykuly/'+(slugify(a.slug||a.h)||'…')+'/');refreshLinks()}
   d.append(fld('Tytuł',a.h,function(v){a.h=v;addr()}),fld('Adres po /artykuly/, np. moj-tekst',a.slug,function(v){a.slug=v;addr()}),ad,dtfld('Data i godzina publikacji (na stronie: Dziś, Wczoraj, 11 grudnia…)',a.d,function(v){a.d=v}),fld('Data jako tekst (używana tylko gdy nie wybrano daty z kalendarza)',a.t,function(v){a.t=v}),fld('Autor (opcjonalnie)',a.by,function(v){a.by=v}),fld('Zajawka (krótki opis pod tytułem)',a.p,function(v){a.p=v},1),artPhoto(a));
   var tx=fld('Treść artykułu',a.body,function(v){a.body=v},1);tx.querySelector('textarea').style.minHeight='260px';
-  d.append(tx,statusSel(a,'Włączony (publiczny)','Wyłączony (szkic: nikt nie ma dostępu)'));addr();
+  d.append(tx,statusSel(a,'Włączony (publiczny)','Wyłączony (szkic: nikt nie ma dostępu)'));addr();lockSlug(d,a.slug,'/artykuly/'+slugify(a.slug||a.h)+'/');
   var r=el('div','row');
   [['↑ Wyżej',-1],['↓ Niżej',1]].forEach(function(b){var x=el('button','g s',b[0]);x.onclick=function(){var j=i+b[1],ar=C.articles;if(j<0||j>=ar.length)return;var t=ar[i];ar[i]=ar[j];ar[j]=t;changed();draw()};r.append(x)});
-  if(live.indexOf(artPath(a))>=0&&!a.off){var o=el('a',null,'Otwórz artykuł');o.href='/artykuly/'+slugify(a.slug||a.h)+'/';o.target='_blank';o.style.color='inherit';r.append(o)}
+  if(live.indexOf(artPath(a))>=0&&!a.off){var o=el('a',null,'Otwórz artykuł');o.href=pubp('/artykuly/'+slugify(a.slug||a.h)+'/');o.target='_blank';o.style.color='inherit';r.append(o)}
   var dl=el('button','g s','Usuń artykuł');dl.onclick=function(){if(confirm('Usunąć ten artykuł razem ze zdjęciem?')){removedImgs.push('assets/articles/'+a.id+'.jpg');C.articles.splice(i,1);changed();draw();refreshLinks()}};
   r.append(dl);d.append(r);box.append(d)})}
  draw();var add=el('button','p','+ Dodaj artykuł');add.onclick=function(){C.articles.unshift({id:vid(),h:'Nowy artykuł',slug:'',d:nowLocal(),t:'',by:'',p:'',img:'',body:'',off:true});changed();draw();refreshLinks()};c.append(add);return c}
 function where(it,label){var w=el('div'),s=el('select');s.style.cssText='width:100%;font:inherit;padding:10px;border-radius:10px';
  [['','Wszystkie strony'],['/','Tylko strona główna'],['/ramowka/','Tylko Ramówka'],['/wiadomosci/','Tylko Wiadomości'],['/programy/','Tylko Programy'],['/kontakt/','Tylko Kontakt']].concat((C.pages||[]).filter(function(p){return slugify(p.slug||p.h)}).map(function(p){return ['/'+slugify(p.slug||p.h)+'/','Tylko: '+p.h]})).forEach(function(o){var x=el('option',null,o[1]);x.value=o[0];s.append(x)});
  s.value=it.page||'';s.onchange=function(){it.page=s.value;dirty=true;msg('Niezapisane zmiany')};w.append(el('label',null,label),s);return w}
-var TABS=[['glowna','Strona główna'],['ramowka','Ramówka'],['biblioteka','Programy ramówki'],['wiadomosci','Wiadomości'],['artykuly','Artykuły'],['programy','Programy'],['glosowanie','Głosowanie'],['glosowanie2','Głosowanie 2'],['casting','Casting'],['kontakt','Kontakt i stopka'],['strony','Własne strony'],['obrazy','Obrazy']],
+var TABS=[['glowna','Strona główna'],['ramowka','Ramówka'],['biblioteka','Programy ramówki'],['wiadomosci','Wiadomości'],['artykuly','Artykuły'],['programy','Programy'],['glosowanie','Głosowanie'],['glosowanie2','Głosowanie 2'],['casting','Casting'],['kontakt','Kontakt i stopka'],['strony','Strony'],['obrazy','Obrazy']],
 LT={bars:'glowna',tiles:'glowna',sched:'ramowka',news:'wiadomosci',shows:'programy',votes:'glosowanie',letsVotes:'glosowanie2'};
 function tabsUI(ed){var nav=el('nav'),T={},btn={};nav.id='tabs';nav.setAttribute('aria-label','Kategorie');ed.append(nav);
  TABS.forEach(function(t){var b=el('button',null,t[1]);b.type='button';b.onclick=function(){pick(t[0],true)};nav.append(b);btn[t[0]]=b;var d=el('div','tab');d.hidden=true;ed.append(d);T[t[0]]=d});
- function pick(id,scroll){TABS.forEach(function(t){var on=t[0]===id;T[t[0]].hidden=!on;if(on)btn[t[0]].setAttribute('aria-current','true');else btn[t[0]].removeAttribute('aria-current')});
+ function pick(id,scroll){if(id==='strony'&&PAGESBOX)PAGESBOX.redraw();TABS.forEach(function(t){var on=t[0]===id;T[t[0]].hidden=!on;if(on)btn[t[0]].setAttribute('aria-current','true');else btn[t[0]].removeAttribute('aria-current')});
   try{history.replaceState(null,'','#'+id)}catch(e){}
   if(scroll){var y=ed.getBoundingClientRect().top+window.pageYOffset;if(window.pageYOffset>y)window.scrollTo(0,y)}
   nav.scrollLeft=btn[id].offsetLeft-nav.clientWidth/2+btn[id].offsetWidth/2}
@@ -532,23 +615,20 @@ function build(){var ed=$('ed');ed.textContent='';var T=tabsUI(ed);
    var dl=el('button','g s','Usuń');dl.onclick=function(){if(confirm('Usunąć tę pozycję?')){C[L[0]].splice(i,1);dirty=true;msg('Niezapisane zmiany');draw()}};r.append(dl);d.append(r);box.append(d)})}
   draw();var add=el('button','p','+ Dodaj');add.onclick=function(){var nw=JSON.parse(JSON.stringify(L[3]));if(L[0]==='votes'||L[0]==='letsVotes')nw.id=vid();if(L[0]==='news')nw.d=nowLocal();C[L[0]].push(nw);dirty=true;msg('Niezapisane zmiany');draw()};c.append(add);T[LT[L[0]]].append(c)});
  T.glosowanie.append(voteCard());
- var lc=el('section','card'),lg=el('div','imgs'),la=el('a',null,'Otwórz /lets/vote/');la.href='/lets/vote/';la.target='_blank';la.style.color='inherit';
+ var lc=el('section','card'),lg=el('div','imgs'),la=el('a',null,'Otwórz /lets/vote/');la.href=pubp('/lets/vote/');la.target='_blank';la.style.color='inherit';
  lc.append(el('h2',null,'Drugie głosowanie: wygląd'),fld('Tytuł',C.letsTitle,function(v){C.letsTitle=v}),fld('Opis pod tytułem',C.letsDesc,function(v){C.letsDesc=v}),el('p',null,'Nowe logo i tło zapisują się od razu i widać je po około minucie.'),lg,la);
  [['lets/logo.png','Logo','image/png',640],['lets/bg.jpg','Tło i pasek na dole','image/jpeg',1500]].forEach(function(m){lg.append(imgBox(m))});
- T.glosowanie2.prepend(lc);T.glosowanie2.prepend(offCard('letsvote','Głosowanie 2 (/lets/vote/)'));T.glosowanie2.append(voteCard(true));T.casting.append(castCard());T.strony.append(pagesCard());
+ T.glosowanie2.prepend(lc);T.glosowanie2.prepend(offCard('letsvote','Głosowanie 2 (/lets/vote/)'));T.glosowanie2.append(voteCard(true));T.casting.append(castCard());T.strony.append(allPagesCard(),pagesCard());
  T.artykuly.prepend(articlesCard());T.biblioteka.append(libCard());T.ramowka.prepend(ramCard());loadGo();
  [['ramowka','Ramówka'],['wiadomosci','Wiadomości'],['programy','Programy'],['kontakt','Kontakt'],['artykuly','Artykuły']].forEach(function(o){T[o[0]].prepend(offCard(o[0],o[1]))});refreshLinks();
  var c=el('section','card');c.append(el('h2',null,'Obrazy'),el('p',null,'Wybierz nowy plik, aby podmienić obraz. Zapisuje się od razu i widać go na stronie po około minucie.'));
  var g=el('div','imgs');IM.forEach(function(m){g.append(imgBox(m))});c.append(g);T.obrazy.append(c);T.start()}
 function imgBox(m){var d=el('div'),im=el('img');im.src='/assets/'+m[0]+'?'+Date.now();im.alt='';var l=el('label',null,m[1]),f=el('input');f.type='file';f.accept='image/*';
   f.onchange=function(){upload(m,f.files[0],im);f.value=''};d.append(im,l,f);return d}
-function load(){return gh('content.json?ts='+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){sha=j.sha;C=JSON.parse(dec(j.content));C.texts=C.texts||{};['news','sched','shows','tiles','bars','votes','letsVotes'].forEach(function(k){C[k]=C[k]||[]});C.voteApi=C.voteApi||'';C.castingApi=C.castingApi||'';C.votes.concat(C.letsVotes).forEach(function(v){if(!v.id)v.id=vid()});C.pages=C.pages||[];C.off=C.off||{};C.lib=C.lib||[];C.results=C.results||[];C.lib.forEach(function(p){if(!p.id)p.id=vid();if(p.on==null)p.on=true});C.ram=C.ram||{};C.ram.on=!!C.ram.on;C.ram.daily=!!C.ram.daily;C.ram.seed=C.ram.seed||'letz';C.ram.order=C.ram.order||[];C.ram.slots=C.ram.slots||[];C.artMenu=!!C.artMenu;C.articles=C.articles||[];C.articles.forEach(function(a){if(!a.id)a.id=vid()});live=C.pages.map(pagePath).concat(C.articles.map(artPath),C.results.map(resPath))})}
+function load(){return gh('content.json?ts='+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){sha=j.sha;C=JSON.parse(dec(j.content));C.texts=C.texts||{};['news','sched','shows','tiles','bars','votes','letsVotes'].forEach(function(k){C[k]=C[k]||[]});C.voteApi=C.voteApi||'';C.castingApi=C.castingApi||'';C.votes.concat(C.letsVotes).forEach(function(v){if(!v.id)v.id=vid()});C.pages=C.pages||[];C.routes=C.routes||{};C.meta=C.meta||{};C.off=C.off||{};C.lib=C.lib||[];C.results=C.results||[];C.lib.forEach(function(p){if(!p.id)p.id=vid();if(p.on==null)p.on=true});C.ram=C.ram||{};C.ram.on=!!C.ram.on;C.ram.daily=!!C.ram.daily;C.ram.seed=C.ram.seed||'letz';C.ram.order=C.ram.order||[];C.ram.slots=C.ram.slots||[];C.artMenu=!!C.artMenu;C.articles=C.articles||[];C.articles.forEach(function(a){if(!a.id)a.id=vid()});APPLIED=copy(C.routes);live=C.pages.map(pagePath).concat(C.articles.map(artPath),C.results.map(resPath))})}
 function put(path,b64,s,note){var body={message:note,content:b64};if(s)body.sha=s;return gh(path,{method:'PUT',body:JSON.stringify(body)})}
 function save(){var b=$('save');b.disabled=true;msg('Zapisuję…');
- function go(retry){return put('content.json',enc(JSON.stringify(C,null,1)),sha,'Aktualizacja treści (panel)').then(function(r){
-  if((r.status===409||r.status===422)&&retry){return gh('content.json?ts='+Date.now()).then(function(x){return x.json()}).then(function(j){sha=j.sha;return go(false)})}
-  if(!r.ok)throw new Error(r.status);return r.json().then(function(j){sha=j.content.sha;dirty=false;msg('Zapisano. Zmiany będą widoczne na stronie za ok. minutę.','ok')})})}
- return syncPages().then(function(){return go(true)}).catch(function(e){msg(/^\d+$/.test(e.message)?'Nie udało się zapisać (błąd '+e.message+'). Sprawdź token i uprawnienia.':e.message,'err')}).then(function(){b.disabled=false})}
+ return publish(true).then(function(){dirty=false;msg('Zapisano. Zmiany będą widoczne na stronie za ok. minutę.','ok')}).catch(function(e){msg(/^\d+$/.test(e.message)?'Nie udało się zapisać (błąd '+e.message+'). Sprawdź token i uprawnienia.':e.message,'err')}).then(function(){b.disabled=false})}
 function upload(m,f,im){if(!f)return;msg('Wysyłam obraz…');
  createImageBitmap(f).then(function(bm){var r=Math.min(1,m[3]/bm.width),c=document.createElement('canvas');c.width=Math.round(bm.width*r);c.height=Math.round(bm.height*r);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL(m[2],.85).split(',')[1]})
  .then(function(b64){return gh('assets/'+m[0]+'?ts='+Date.now()).then(function(r){return r.ok?r.json():{}}).then(function(j){return put('assets/'+m[0],b64,j.sha,'Nowy obraz: '+m[0]+' (panel)')})})

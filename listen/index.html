@@ -2,12 +2,12 @@
 <html lang="pl"><head><meta charset="utf-8"><title>Lëtz Listen</title>
 <meta name="description" content="Lëtz Listen: radio z muzyką non stop i ramówką godzinową. Włącz i słuchaj tego, co leci teraz.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" href="icon.png"><meta property="og:title" content="Lëtz Listen"><meta property="og:image" content="https://letz.media.pl/listen/cover.jpg">
+<link rel="icon" href="/listen/icon.png"><meta property="og:title" content="Lëtz Listen"><meta property="og:image" content="https://letz.media.pl/listen/cover.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap">
 <style>
 :root{--card:#fff;--ink:#2A1213;--muted:#7A5A5C;--line:#F2D3D3;--red:#FF0050;--pink:#FFA3A3;--mar:#5E2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html,body{margin:0}
-body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);min-height:100vh;background:var(--mar) url(pattern.jpg) center top/cover fixed}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);min-height:100vh;background:var(--mar) url(/listen/pattern.jpg) center top/cover fixed}
 body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(40,12,14,.15),rgba(40,12,14,.72));pointer-events:none}
 @keyframes rise{from{opacity:0;filter:blur(14px);transform:translateY(28px)}to{opacity:1;filter:blur(0);transform:none}}
 .wrap{position:relative;max-width:720px;margin:0 auto;padding:28px 18px 60px}
@@ -27,13 +27,13 @@ li time{font-weight:700;min-width:52px;color:var(--muted)}li.slot strong{backgro
 .note{color:var(--muted);font-size:14px;margin:6px 0 0}
 details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;font-weight:600;color:var(--muted)}details ul{margin-top:6px;max-height:60vh;overflow:auto}
 </style></head><body><div class="wrap">
-<header><img src="logo.png" alt="Lëtz Listen"><span class="live">NA ŻYWO</span></header>
+<header><img src="/listen/logo.png" alt="Lëtz Listen"><span class="live">NA ŻYWO</span></header>
 <section class="card now"><small id="lab">Teraz gra</small><h1 id="ti">Ładuję…</h1>
 <div class="row"><button id="pb" aria-label="Włącz radio"></button><div class="bar"><i id="pr"></i></div><input id="vol" type="range" min="0" max="1" step=".05" value=".8" aria-label="Głośność"></div>
 <p class="note" id="nt"></p></section>
 <section class="card"><h2>Ramówka</h2><ol id="nx"></ol><details id="dy"><summary>Pokaż całą dobę</summary><ul id="sc"></ul></details></section>
 </div>
-<script src="plan.js"></script>
+<script src="/listen/plan.js"></script>
 <script>
 var D=null,P=null,raw='',au=new Audio(),on=false,key=null,done=null,vol=.8,lastI=-2,$=function(i){return document.getElementById(i)};
 var PLY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',PA='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
@@ -60,7 +60,7 @@ $('pb').innerHTML=PLY;
 $('pb').onclick=function(){on=!on;$('pb').innerHTML=on?PA:PLY;$('nt').textContent='';if(on){key=null;tick()}else au.pause()};
 $('vol').oninput=function(){vol=+this.value;au.volume=vol};au.volume=vol;
 au.onended=function(){done=key};au.onerror=function(){done=key};
-function load(){return fetch('radio.json?'+Date.now()).then(function(r){return r.text()}).then(function(txt){
+function load(){return fetch('/listen/radio.json?'+Date.now()).then(function(r){return r.text()}).then(function(txt){
  if(txt===raw)return;var j=JSON.parse(txt);raw=txt;D=j;
  if(!(D.tracks||[]).some(function(t){return t.f&&t.d>0})){P=null;$('ti').textContent='Radio wkrótce wystartuje';return}
  P=Plan.build(D);lastI=-2;if($('dy').open)full();tick()}).catch(function(){if(!D)$('ti').textContent='Nie udało się wczytać radia'})}
